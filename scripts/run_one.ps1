@@ -19,7 +19,7 @@ param(
     [string]$Stage = "S0",
     [ValidateSet("E1", "E2", "E3", "E4", "E5")] [string]$Block = "E1",
     [ValidateSet("H0", "H1", "H2", "H2-min", "H2-full", "H2-strict", "H3", "H4", "H4-blind")] [string]$Harness = "H2",
-    [ValidateSet("haiku", "sonnet", "opus")] [string]$Model = "sonnet",
+    [ValidateSet("haiku", "sonnet", "opus", "fable")] [string]$Model = "sonnet",
     [ValidateSet("aes", "aria", "seed")] [string]$Alg = "aes",
     [ValidateSet("plain", "avx2", "masked")] [string]$Target = "plain",
     [int]$Seed = 0,
@@ -36,7 +36,7 @@ $RunsRoot = if ($env:LLMCH_RUNS_DIR) { $env:LLMCH_RUNS_DIR } else { Join-Path $R
 if (-not $Csv) { $Csv = Join-Path $Root "results\results.csv" }
 $Python = "python"
 
-$ModelId = @{ haiku = "claude-haiku-5-5"; sonnet = "claude-sonnet-5-5"; opus = "claude-opus-5-5" }[$Model]
+$ModelId = @{ haiku = "claude-haiku-5-5"; sonnet = "claude-sonnet-5-5"; opus = "claude-opus-5-5"; fable = "claude-fable-5-2" }[$Model]
 $MaxTurns = if ($Harness -eq "H0") { 1 } elseif ($Target -in @("avx2", "masked")) { 60 } else { 30 }
 # AVX2 / masked runs write more code and iterate on the bench / leak sensor: longer budget
 # (decisions 2026-11-12, 2026-11-28)

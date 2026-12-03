@@ -503,48 +503,56 @@ transcripts are available at [repository URL].
 # References
 
 [1] C. E. Jimenez, J. Yang, A. Wettig, S. Yao, K. Pei, O. Press, K. Narasimhan. SWE-bench:
-Can language models resolve real-world GitHub issues? ICLR 2024. arXiv:2310.06770.
+Can language models resolve real-world GitHub issues? ICLR 2024 (oral).
+<https://arxiv.org/abs/2310.06770>
 
 [2] J. Yang, C. E. Jimenez, A. Wettig, K. Lieret, S. Yao, K. Narasimhan, O. Press.
 SWE-agent: Agent-computer interfaces enable automated software engineering. NeurIPS 2024.
-arXiv:2405.15793.
+<https://arxiv.org/abs/2405.15793>
 
 [3] C. S. Xia, Y. Deng, S. Dunn, L. Zhang. Agentless: Demystifying LLM-based software
-engineering agents. FSE 2025. arXiv:2407.01489.
+engineering agents. FSE 2025. <https://arxiv.org/abs/2407.01489>
 
 [4] Z. Mousavi, C. Islam, K. Moore, A. Abuadbba, M. A. Babar. An investigation into misuse
-of Java security APIs by large language models. ACM ASIACCS 2024. arXiv:2404.03823.
+of Java security APIs by large language models. ACM ASIACCS 2024.
+<https://doi.org/10.1145/3634737.3661134>, <https://arxiv.org/abs/2404.03823>
 
 [5] M. Manolov, T. Gao, S. Shukla, C.-T. Chou, R. Lagasse. CIPHER: Cryptographic
-insecurity profiling via hybrid evaluation of responses. arXiv:2602.01438, 2026.
+insecurity profiling via hybrid evaluation of responses. arXiv preprint, 2026.
+<https://arxiv.org/abs/2602.01438>
 
-[6] Elsayed, Fulton. An empirical security evaluation of LLM-generated cryptographic Rust
-code. arXiv:2604.27001, 2026.
+[6] M. Elsayed, K. Fulton, J. Yang. An empirical security evaluation of LLM-generated
+cryptographic Rust code. arXiv preprint, 2026. <https://arxiv.org/abs/2604.27001>
 
 [7] M. C. Tol, B. Sunar. ZeroLeak: Using LLMs for scalable and cost effective side-channel
-patching. arXiv:2308.13062, 2023.
+patching. arXiv preprint, 2023. <https://arxiv.org/abs/2308.13062>
 
 [8] G. Goodwill, B. Jun, J. Jaffe, P. Rohatgi. A testing methodology for side-channel
-resistance validation. NIST Non-Invasive Attack Testing Workshop, 2011.
+resistance validation. NIST Non-Invasive Attack Testing Workshop (NIAT), Nara, 2011.
+<https://csrc.nist.gov/events/2011/non-invasive-attack-testing-workshop>,
+<https://www.rambus.com/wp-content/uploads/2015/08/a-testing-methodology-for-side-channel-resistance-validation.pdf>
 
 [9] D. McCann, E. Oswald, C. Whitnall. Towards practical tools for side channel aware
-software engineering: 'grey box' modelling for instruction leakages. USENIX Security 2017.
+software engineering: 'grey box' modelling for instruction leakages. USENIX Security 2017,
+pp. 199-216. <https://www.usenix.org/conference/usenixsecurity17/technical-sessions/presentation/mccann>
 
 [10] O. Reparaz, J. Balasch, I. Verbauwhede. Dude, is my code constant time? DATE 2017.
-IACR ePrint 2016/1123.
+<https://eprint.iacr.org/2016/1123>
 
 [11] Y. Ishai, A. Sahai, D. Wagner. Private circuits: Securing hardware against probing
-attacks. CRYPTO 2003.
+attacks. CRYPTO 2003, LNCS 2729, pp. 463-481. <https://doi.org/10.1007/978-3-540-45146-4_27>
 
-[12] NIST. Advanced Encryption Standard (AES). FIPS PUB 197, 2001 (updated 2023).
+[12] NIST. Advanced Encryption Standard (AES). FIPS PUB 197 (update 1), 2023.
+<https://doi.org/10.6028/NIST.FIPS.197-upd1>
 
 [13] J. Lee, J. Lee, J. Kim, D. Kwon, C. Kim. A description of the ARIA encryption
-algorithm. RFC 5794, 2010.
+algorithm. RFC 5794, 2010. <https://www.rfc-editor.org/rfc/rfc5794>
 
 [14] H. J. Lee, S. J. Lee, J. H. Yoon, D. H. Cheon, J. I. Lee. The SEED encryption
-algorithm. RFC 4269, 2005.
+algorithm. RFC 4269, 2005. <https://www.rfc-editor.org/rfc/rfc4269>
 
 [15] Anthropic. Claude Code, version 2.1.321 (command-line coding agent), 2026.
+<https://code.claude.com/docs>
 
 # Appendix A - Reproduction
 
