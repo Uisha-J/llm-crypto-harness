@@ -1,8 +1,9 @@
 ---
 title: "Does the Harness Matter? Sensor Layers for LLM Coding Agents Implementing AES, ARIA and SEED"
 author:
-  - "[Author name], [affiliation], [e-mail]  <!-- ePrint requires the e-mail inside the PDF -->"
-date: "Draft v0.3, 2026-12-03"
+  - "Uijae Kim, Hansung University"
+  - "Hwajeong Seo (corresponding author), Hansung University, chrisvt424@gmail.com"
+date: "Draft v0.4, 2026-12-03"
 abstract: |
   Coding agents such as Claude Code do not work from a prompt alone: they work inside a
   *harness* of files, build targets and tools that the operator places in the working
@@ -33,8 +34,8 @@ abstract: |
 ---
 
 <!-- DRAFT NOTES (삭제 전 체크)
-  * 저자/소속/이메일 채우기. ePrint는 PDF 안에 이메일이 있어야 한다.
-  * [repository URL] 채우기.
+  * 저자 영문 표기(Uijae Kim) 확인. ePrint는 PDF 안에 이메일이 있어야 한다 (들어 있음).
+  * 저장소는 제출 전에 public으로 전환.
   * 참고문헌은 모두 arXiv/DBLP/학회 페이지로 확인한 것만 넣었다 (2026-12-03).
 -->
 
@@ -498,7 +499,7 @@ property; first-order masking is wrong in 9 % of KAT-passing implementations and
 telling the agent what will be measured. Hide the source and the agents' first drafts leak
 about as often as without the sensor, but the sensor catches every one of them, so the
 outcome is the same by a different route. The testbed, oracle, sensor and all 430
-transcripts are available at [repository URL].
+transcripts are available at <https://github.com/Uisha-J/llm-crypto-harness>.
 
 # References
 

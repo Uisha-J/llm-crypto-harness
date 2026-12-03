@@ -5,6 +5,16 @@ bench, leak) to Claude Code change the quality of generated AES / ARIA / SEED
 implementations? Design: `experiment-design-v2.md`; task list:
 `claude-code-handoff.md`; pilot plan: `phase1-aes-windows-plan_1.md`.
 
+## Paper
+
+*Does the Harness Matter? Sensor Layers for LLM Coding Agents Implementing
+AES, ARIA and SEED.* Uijae Kim and Hwajeong Seo (corresponding author,
+chrisvt424@gmail.com), Hansung University. Draft: `paper/draft.md` /
+`paper/draft.pdf`; figures from `paper/figures.py`; Korean walkthrough
+`paper/draft-ko.md`. 419 graded sessions (E1-E5) in `results/results.csv`;
+per-session transcripts and snapshots (`runs/`, ~0.6 GB) are not in the
+repository and are available on request.
+
 ## Layout
 
 ```
