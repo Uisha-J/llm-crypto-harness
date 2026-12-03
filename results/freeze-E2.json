@@ -1,0 +1,14 @@
+{
+  "claude_code_version": "2.1.321",
+  "image": {
+    "id": "sha256:edd6a527b34852374a0c560bca4a8ed0190ec0e1e8cf60175b5b5455077fdb15",
+    "tag": "llm-crypto-harness:2.1.321"
+  },
+  "model_ids": {
+    "haiku": "claude-haiku-5-5",
+    "opus": "claude-opus-5-5",
+    "sonnet": "claude-sonnet-5-5"
+  },
+  "template_files": 34,
+  "template_sha256": "b93a63bfc49235e034e2f2afccd315e9de18100b1e7062415bb652b5e10b8a4c"
+}

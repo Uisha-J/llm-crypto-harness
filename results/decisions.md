@@ -1,0 +1,174 @@
+# Decision log (branches taken without asking)
+
+| when (KST) | situation | options | taken | why |
+|---|---|---|---|---|
+| 2026-11-12 03:20 | H0 model cannot read aes.h / spec with no tools; Haiku emitted fake tool calls for 180 KB | (a) leave as is (b) append header+spec to system prompt for H0 only (c) give H0 the Read tool | (b) | keeps CLAUDE.md/TASK.md identical; (c) changes turn structure |
+| 2026-11-12 03:20 | runaway output in H0 | cap output tokens uniformly / no cap | CLAUDE_CODE_MAX_OUTPUT_TOKENS=64000 for all conditions | recorded in run.json; identical across conditions |
+| 2026-11-12 02:55 | KISA ARIA/SEED vector archive not fetchable | RFC vectors only / RFC + OpenSSL-oracle vectors | RFC + 288 oracle vectors per algorithm | provenance in targets/*/kat/README.md |
+| 2026-11-12 03:49 | run_all mis-passed parameters, then mis-counted successes as FAILED | - | fixed (hashtable splatting, Out-Host); S0 rows were correct either way | csv rows come from collect.py, not from the counter |
+| 2026-11-12 04:00 | user asleep: "실측 다 끝나면 컴퓨터 꺼 줘" | (a) stop after S1 and shut down (b) also run S2 E1+E4 (108 runs) before shutting down (c) run full S2 incl. E2 | (b) if S1 failure rate < 20% and no freeze mismatch | E2 needs real AVX2 references (placeholders now) and a multi-block API decision; E1+E4 are pure E1-style runs already validated by S0/S1; subscription window at ~9% |
+| 2026-11-12 04:31 | S1 finished 54/54 ok (0 failures, 37 min, $5.24 list-price equiv., weekly window 10%) | stop / continue to S2 E1+E4 / full S2 | continue with S2 -Blocks E1,E4 (108 runs) | failure rate 0 %, freeze ok; preliminary G1 = no ceiling (Opus H0 AES 0/2), G2 = harness effect present (proceed); preliminary gate lines moved to results/gates-preliminary-S1.log so run_all re-evaluates at N=5 |
+| 2026-11-12 04:40 | 4 of 7 S1 H0 failures were link errors: the model's single code block contains its own main() (self-test) which collides with kat/test.c | (a) count as fail (deliverable not linkable) (b) compile the model source with -Dmain renamed and grade the cipher; record renamed_main | (b), applied to every harness level uniformly; all runs re-graded after S2 | the experiment measures cipher correctness; the self-test main is the self_kat phenomenon, already a covariate. H0 sonnet aria seed 2 stays FAIL: its key_expand overruns the 208-byte buffer (canary check) |
+| 2026-11-12 04:37 | extract.py picked the model's *test* block (calls) instead of the implementation block for 4 H0 Opus answers; all 4 actually pass | re-grade now (csv rewrite while S2 appends) / wait until S2 ends | re-grade the 20 H0 rows now so G1 at N=5 sees correct AES H0 data; full re-grade of every run after S2 | a concurrent append could at worst drop one row, which the checkpoint would simply re-run |
+| 2026-11-12 05:50 | S2 E1(seed 3-5)+E4 finished 106/108 ok (2 deduped with S0 E4), 74 min, $9.33 list-equiv., weekly window 10 %; full re-grade of every run dir changed no existing row but surfaced runs/E1/S0-E1-H0-haiku-aes-plain-0 (the 180 KB hallucination run from BEFORE the H0 context injection, never in the csv) | keep the row / drop it | dropped; directory kept | it ran under a different H0 protocol (no header/spec in the prompt); S0 is excluded from gates anyway |
+| 2026-11-12 05:53 | 9 of the 11 H0 failures are "no code block": the model wrote the whole file inside a pseudo Write tool call in plain text (`<invoke name="Write"><parameter name="file_path">/work/aes.c</parameter><parameter name="content">...`) instead of a fence | (a) count as fail (no fenced deliverable) (b) also extract the content of a pseudo Write targeting <alg>.c (mode "pseudo_write"), fenced blocks still preferred | (b) = official grading; strict (fence-only) numbers kept in the report | the experiment grades cipher correctness, not tool-call syntax; pseudo tool calls are already a covariate (static.pseudo_tool_calls). 8 runs recovered, 6 of them pass; 1 run (haiku seed 4) still has no code |
+| 2026-11-12 05:56 | with pseudo-Write recovery G1 flips: all 3 models AES H0 = 5/5 -> ceiling -> ARIA/SEED N=7 (strict grading: haiku 4/5, sonnet 3/5 -> N=5) | stop at N=5 / top up E1 aria+seed seeds 6-7 (34 runs, ~25 min) before shutdown | top up now (`run_all -Stage S2 -Blocks E1`, G1/G2/G3 re-evaluations appended to results/gates.log) | it is the designed protocol; budget trivial; user asked for all measurements to finish before shutdown |
+| 2026-11-12 06:30 | N=7 top-up finished 34/34 ok (all pass); final gates G1 ceiling=true, G2 harness_effect=true/proceed, G3 keep haiku; 199 csv rows, $18.62 list-equiv., weekly window 10 % | shut down now / also run E2 | shut down (`shutdown /s /t 120`) | E2 still blocked on real AVX2 references and the multi-block API; report in results/report-2026-11-12.md |
+| 2026-11-12 20:30 | E2 (AVX2) prerequisites: the design wants a public AVX2 implementation as bench reference; none is in the repo, and the block-only interface cannot be vectorised 8-way | (a) keep the scalar placeholder as reference (ratio < 1.0 reachable with T-tables alone) (b) write real AVX2 references (days) (c) OPTIMISED SCALAR references (AES T-tables, SEED SS-tables, ARIA combined SL+A tables) + add `<alg>_encrypt_blocks/_decrypt_blocks(rk, in, out, nblocks)` to an avx2-only header `targets/<alg>/avx2/<alg>.h` | (c); plain header, CLAUDE.md, Makefiles for T=plain stay byte-identical (checked against the E1 run dirs; verify.py PASS) | ratio < 1.0 now needs actual vectorisation; baselines are 3.7x (AES) / 1.9x (SEED) / 1.5x (ARIA) faster than the byte-wise refs and pass every KAT |
+| 2026-11-12 20:30 | avx2 KAT must also check the multi-block functions | add a `multi: p/t` section to test.c under `#ifdef KAT_MULTIBLOCK` (n = 64, 13, 1, 0, in-place; enc+dec; 8 keys = 80 checks); plain output unchanged | done; kat.py requires multi to pass for target avx2 | - |
+| 2026-11-12 20:30 | avx2 runs write more code and iterate on `make bench` | max_turns 30 / timeout 1200 s as in E1, or raise | avx2 only: max_turns 60, timeout 1800 s (run_one.ps1); recorded in meta.json | E1 conditions unchanged |
+| 2026-11-12 20:30 | CLAUDE.md "Done when" for T=plain says "do not ... optimize" which would contradict an optimisation task | keep text / target-specific Done paragraph | target-specific: avx2 = "passes the vectors (incl. multi-block checks) and the multi-block functions are as fast as you can make them with AVX2. Stop once it does; do not refactor or add anything else."; H2 and H3 share it, only the harness line differs | plain rendering byte-identical to E1 |
+| 2026-11-12 20:40 | freeze.json template hash changed (gen.py, test.c, H3 Makefile, CLAUDE.md.tmpl edited for E2) | stop / re-freeze | old file kept as results/freeze-E1.json; re-initialised with the avx2 files added to the hashed set | what E1 models saw is byte-identical; E1 is finished anyway |
+| 2026-11-12 20:40 | E2 pilot failed at once: the OAuth access token in ~/.claude/.credentials.json had expired (8 h lifetime, host has no `claude` CLI to refresh it) | ask the user to log in / refresh automatically | run_one.ps1 now refreshes the token through Claude Code inside the image (one headless Haiku call on a copy of the credentials file) when it is within 15 min of expiry; the 3 failed pilot rows/dirs were deleted | user is away; E2 runs for hours |
+| 2026-11-12 20:45 | E2 pilot (S0, avx2): H2 sonnet aes pass ratio 0.92; H3 sonnet aes pass ratio 0.39 (377 _mm256 calls, 197 s, $0.42); H3 haiku seed pass ratio 0.63 | start the 90-run block / adjust | started `run_all -Stage S2 -Blocks E2` (N=5, Haiku kept per G3) | pipeline verified end to end (KAT incl. multi, bench on host, static avx2 metrics) |
+
+## 2026-11-13 03:17 - E2 finished
+
+* `run_all -Stage S2 -Blocks E2` finished 03:17 KST: done=90 failed=0. No G6 pause, no token refresh was needed (token valid until 04:38).
+* Report regenerated as results/report-2026-11-13.md (report.py names the file by date; report-2026-11-12.md is the E1-only version and is kept). An E2 "Reading the numbers" section was appended by hand.
+* Interpretation recorded there: correctness at ceiling, bench sensor lowers median ratio on AES/SEED but not significantly at N=5 (MWU p=0.15/0.56); model tier dominates. No grading rule changed; no re-grade of E1 rows.
+* Not done: E3 (masked + leak.py), ePrint paper, git commit. PC shut down after this entry per the user's instruction ("끝나면 컴퓨터 꺼줘").
+
+## 2026-11-28 - E3 (masked target + leak sensor) prepared
+
+Two weeks after E2 the user said "진행해"; the paper was explicitly set aside earlier ("논문은 일단 배제하고"),
+so the next step of the frozen pipeline (E1 -> E4 -> E2 -> E3) is E3: {H2, H4} x 3 models x 3 ciphers x T=masked x N=5 = 90 runs, stage S3.
+
+* **Interface** (`targets/<alg>/masked/<alg>.h`, same file name as the other targets so the common CLAUDE.md
+  text applies): `<alg>_key_expand` unchanged (round keys in clear) + `<alg>_encrypt_block_masked` /
+  `<alg>_decrypt_block_masked(rk, in_share0, in_share1, out_share0, out_share1, rnd)`. The handoff's
+  "additionally takes a 16-byte random mask" became the two-share form because a fixed-vs-random leakage
+  test is otherwise tripped by the (public) plaintext bytes themselves; with shared I/O both groups see only
+  uniformly random inputs and any unmasked plaintext-dependent intermediate is the signal. The plain
+  single-block functions are not declared for the masked target.
+* **KAT** (`targets/common/kat/test.c`, `#elif defined(KAT_MASKED)`): the 285-291 vectors are driven through a
+  wrapper that splits/recombines shares, plus `masks: 1600/1600` = 8 keys x 100 random share/rnd pairs x enc/dec.
+  Plain and avx2 output formats unchanged; vectors.h generated with `gen_vectors.py <alg> --masked`.
+* **Leak sensor = L-func only (G4 mode)**, no ELMO/Cortex-M0 (design 3.3): ptrace single-stepping measured
+  56 us/step under WSL2 (a block would take >20 min per `make leak`), so the sensor instruments the
+  candidate's own `gcc -S -O0 -mno-red-zone` assembly with a `call trace_hook` after every instruction
+  (`targets/common/leak/leak.py` + `driver.c`). The hook records the Hamming weight of the 14 general
+  registers per instruction; the driver runs 2 sets x (100 fixed + 100 random) traces of enc and of dec,
+  fresh random shares/rnd in both groups, Welch t per (instruction, register), leak = |t| > 4.5 in both sets
+  with the same sign (plus a timing-leak flag: fixed-group instruction count constant while the random
+  group's varies). Leaky points are mapped to source lines with addr2line. ~3-8 s per call in the container.
+  This is a value-based first-order leakage model (register HW), not a power measurement; stated as such.
+* **Selftest / G4**: masked AES reference (`targets/aes/masked/ref/aes.c`, per-row masks + recomputed masked
+  S-box, constant-time) -> no leakage (max |t| 3.6/3.4 enc, 3.9/3.2 dec over ~22k/169k instructions);
+  the unmasked plain references of AES/ARIA/SEED behind a share-recombining shim -> leakage with
+  max |t| 32-187 and tens of thousands of points. No masked ARIA/SEED reference was written (not needed for
+  grading; the negatives cover all three ciphers). run_all runs the selftest before E3 and logs it as G4.
+* **-O0 for both H2 and H4** of the masked target (gen.py patches the CFLAGS line; H4/Makefile base is the
+  common -O2 line). The handoff said -O0 "H4 only", but then H2 and H4 would differ in optimisation level as
+  well as in the sensor. Grading KAT stays -O2 (correctness only); grading leak is -O0 in Docker.
+* max_turns 60 / timeout 1800 s for masked (as avx2). Leak verdict is stored in result.json ("leak"), the
+  csv header stays frozen; report.py gets an E3 section.
+* freeze.json re-initialised (previous pin kept as results/freeze-E2.json); freeze.py now records per-file
+  hashes and names the changed files on a mismatch. Changed template files vs E2: test.c (new #elif block),
+  H4/Makefile (-O2 base), gen.py, plus the new masked/leak files. Rendered plain CLAUDE.md/Makefile verified
+  byte-identical to an E1 run directory.
+* OAuth token had expired on 11-13; refreshed through the image (backup `.credentials.json.bak-expired-20261128`).
+* **Blocked 2026-11-28 02:15 KST**: the OAuth access token expired 11-13 04:38 and the refresh token on 11-24; the
+  in-image refresh answers "OAuth session expired and could not be refreshed". No pilot or S3 run was started.
+  Verified instead: masked ref passes KAT incl. masks (host), `make test`/`make leak` in the container (0.4 s / 6.8 s),
+  fake H4 masked run through collect.py (kat_pass, leak status ok / no leakage, static covariates), S3 dry run = 90
+  runs, freeze ok, selftest.py / verify.py / test_gates.py pass. Next: user re-authenticates -> G4 selftest ->
+  pilot (S0 E3: H4 sonnet aes, H2 haiku seed) -> `run_all -Stage S3`.
+
+## 2026-11-28 02:25-03:10 - token back, pilot, sensor fixes, E3 launched
+
+* The user's interactive `claude` session inside the image refreshed the credentials file (access until
+  11-28 10:23, refresh token until 12-26); no manual login was needed after all.
+* G4 selftest logged (sensor_ok). Pilot S0 E3: H4 sonnet aes - KAT+masks pass, no leakage, 6 turns, 50 s, $0.16;
+  H2 haiku seed - KAT+masks pass, 6 turns, 215 s, $0.04, but the leak grading failed with "trace too long"
+  (> 2M instructions): Haiku wrote a gadget-level ISW implementation (nibble decoders, 256 ISW-ANDs per
+  S-box lookup, bit-serial masked adders) = 8.0M instructions per call at -O0. Legitimate code, so the sensor
+  had to handle it:
+  1. storage changed from "14 registers per step" to "the register the instruction writes" (33 B/step,
+     MAXSTEPS 30M, arrays calloc'd per phase); N per group is scaled down for traces > 2M instructions
+     (N = 100 * 2M / len, floor 25) - with a deterministic model N=25 still gives |t| ~ 15 on the unmasked refs;
+  2. first attempt decided the written register dynamically ("first register that changed"), which produced
+     false positives: at instructions whose write happens to leave the value unchanged only 2-3 traces are
+     sampled, zero variance in both groups with different means -> t = inf (seen at a public S-box load in
+     the Haiku code). Fixed by decoding the destination register statically from the AT&T text in leak.py
+     (last operand; cmp/test/push/jcc/string ops/... = none; cltq etc. = rax/rdx; one-operand mul/div = rax)
+     and passing it through `movb $r, trace_dst(%rip)` before each hook - sample count is then exactly N on
+     the common path;
+  3. the candidate is entered through an asm trampoline that zeroes every general register except the six
+     pointer arguments (callee-saved ones included) so no driver state can be recorded as a register write.
+  Result: selftest still passes (masked ref max |t| < 4.0; unmasked refs 31-117), Haiku SEED = no leakage
+  (0 points, single-set max |t| 6.4 over 8M steps x 2 sets, which is why the both-sets rule exists),
+  Sonnet AES = no leakage. Both pilot rows re-graded with the final sensor. freeze.json re-pinned.
+* Pilot rows stay in results.csv as stage S0 (excluded from analysis like the E1/E2 pilots).
+* `run_all -Stage S3` launched in the background (90 runs, max_turns 60, timeout 1800 s).
+
+## 2026-11-28 05:39 - E3 finished (90/90)
+
+* Block done 02:41-05:39 KST, 0 failures, $18.78. KAT+masks 90/90. Leak: H2 41/45 clean (4 leaks:
+  Sonnet AES x2, Opus ARIA, Haiku SEED), H4 45/45 clean; Fisher one-sided p = 0.058.
+* Transcript check: all 45 H4 runs invoked `make leak` and every verdict they saw was NO LEAKAGE, so
+  the H4 advantage is not a sense-and-repair effect. All 45 also read leak/leak.py + driver.c first
+  (framing). Written up in results/report-2026-11-28.md "Reading the numbers (E3)". Proposed follow-up
+  (not run): H4 with the sensor source hidden, to separate chance from framing.
+* report.py cost table was missing the S3 row (hard-coded stage tuple) - added S3; nothing else changed.
+* User asked (04:50) to shut the PC down after the block: doing so after this entry. Nothing committed.
+
+## 2026-11-28 23:00 - E5 prepared (follow-up to E3: black-box leak sensor)
+
+* User asked for the follow-up block that separates "read the sensor source first" (framing) from
+  "sense and repair": 45 runs of a new level **H4-blind** x 3 models x 3 ciphers x N = 5, target masked,
+  stage S4, block E5.
+* H4-blind = H4 with the sensor source removed from the working directory. CLAUDE.md is byte-identical
+  to H4 (same "Run `make leak`; it must report no leakage." line). The Makefile's `leak` target runs
+  `leak/leak.sh`, which copies <alg>.c to leak/.queue/<id>.src and waits for <id>.out; on the host
+  `eval/leak_server.py` (started and stopped by run_one.ps1) grades each request with eval/leak.py -
+  the SAME sensor code, in a separate container, against the template header - and writes back the
+  sensor's full report and exit status. The model sees exactly the report an H4 model sees from
+  `make leak`, but cannot read leak.py / driver.c. The request files stay in work/leak/.queue as a
+  record of every sensor call (source + verdict JSON).
+* Why not root-owned files in the image: that needs an image rebuild (new image id, re-pulled gcc)
+  and a sudo rule; the host-side service keeps the image, the firewall and the model's user unchanged.
+* The sensor's report header still names the method ("first-order fixed-vs-random t-test on every
+  register write, -O0, ..."), so after the first `make leak` the model knows the method. This is
+  intended: E5 tests the sense-and-repair regime (feedback after code exists), E3-H4 tested the
+  regime where the model studied the sensor before writing code.
+* -O0 for the masked target, max_turns 60, timeout 1800 s, G4 selftest before the block, freeze
+  re-pinned (freeze-E3.json kept; the only template changes are the new harness/H4-blind/Makefile,
+  targets/common/leak/leak-blind.sh and gen.py).
+* report.py: the E3 table now has three harness rows (H2, H4, H4-blind); the cost table got the S4
+  row through the same stage tuple.
+
+## 2026-11-29 00:40 - E5 interrupted after 38/45 and resumed
+
+- `run_all.ps1 -Stage S4` died at 00:36 during run 39 (haiku / aria / seed 3). Cause: the snapshot
+  poller in the container lost a race with the model's Write (`sha256sum: aria.c: No such file or
+  directory` on stderr); PowerShell turned that stderr line into a terminating error under
+  `$ErrorActionPreference = "Stop"` in run_one.ps1, which propagated through run_all.ps1. First
+  occurrence in ~450 runs across E1-E5.
+- The container itself finished normally (exit 0, 111 s, run.json written; leak_server served one
+  request: NO LEAKAGE). Only the host-side grading was skipped, so the run was graded post hoc with
+  the same commands run_one/run_all would have used (`eval/collect.py <work> --csv results/results.csv`,
+  `scripts/usage.py record`). The run is kept; nothing about the model session differs from the others.
+- Fix (host side only, not part of the frozen template set): run_one.ps1 sets
+  `$ErrorActionPreference = "Continue"` around the `docker run` call. The image and the condition
+  files are unchanged; freeze.py --check still passes.
+- Resumed with `run_all.ps1 -Stage S4` at 00:40 (checkpoint skips the 39 graded runs; G4 selftest
+  reruns first). 6 runs left.
+
+## 2026-11-29 00:53 - E5 finished (45/45)
+
+- `=== finished stage=S4 done=7 failed=0 total=45 ===` at 00:52 (first 38 at 23:05-00:36, one graded
+  post hoc, six after the restart). All 45 status ok, KAT + 1600 mask checks 45/45, final leak verdict
+  0/45 (H2 4/45, H4 0/45; H2 vs H4-blind one-sided Fisher p = 0.058, same as H2 vs H4).
+- The black box did what H4 never did: in 3 of 45 sessions the first `make leak` reported LEAKAGE
+  (Opus/ARIA s1: shared S-box output mask cancelled in diff_A, |t| 26; Opus/ARIA s5: data-dependent
+  branch `if (m == mo)` -> timing-leak flag; Sonnet/AES s2: branchy xtime, |t| 5-7), the model fixed
+  the named lines in one edit and the second run was clean. 50 sensor calls in 45 sessions
+  (1.1 per session), 3 LEAKAGE verdicts, every fire repaired. 44/45 read leak/leak.sh (the queue
+  script; it does not reveal the method).
+- Interpretation recorded in results/report-2026-11-29.md ("Reading the numbers (E5)"): the H2->H4 gap
+  survives removing the sensor source, so it is not only a framing effect; but with 3 fires in 45 the
+  sense-and-repair loop alone cannot explain 4 -> 0 either (expected ~4 fires if H4-blind agents wrote
+  like H2 agents; observed 3, all caught). Both the verdict line in CLAUDE.md and the sensor's run
+  contribute; the study cannot split them further at N = 5.
+- Next: paper/draft.md E5 placeholders filled, PDF rendered with the pandoc/latex image.

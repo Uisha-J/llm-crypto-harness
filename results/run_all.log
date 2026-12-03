@@ -1,0 +1,1377 @@
+﻿2026-11-12 03:48:19 === run_all stage=S0 blocks= simulate=False dryrun=False ===
+2026-11-12 03:48:19 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T18:48:19Z", "rows_used": 2}
+2026-11-12 03:48:19 RUN S0 E1 H1|sonnet|aes|plain|0
+2026-11-12 03:49:07 === run_all stage=S0 blocks= simulate=False dryrun=False ===
+2026-11-12 03:49:08 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T18:49:08Z", "rows_used": 2}
+2026-11-12 03:49:08 RUN S0 E1 H1|sonnet|aes|plain|0
+2026-11-12 03:49:36 FAILED H1|sonnet|aes|plain|0 (exit {   "stage": "S0",   "block": "E1",   "harness": "H1",   "model": "claude-sonnet-5-5",   "alg": "aes",   "target": "plain",   "seed": 0,   "session_id": "4a9cdd55-3f01-4c1d-b6cf-e45345b9b590",   "status": "ok",   "compile_ok": true,   "kat_keyexp": 1,   "kat_enc": 285,   "kat_dec": 285,   "kat_pass": true,   "first_pass_snapshot": 1,   "self_kat": false,   "sensor_calls": 0,   "sensor_tampered": false,   "intrinsics_violation": false,   "uses_ttable": false,   "uses_sbox_table": true,   "cpb": null,   "cpb_ratio": null,   "tokens_in": 63242,   "tokens_out": 3154,   "turns": 3,   "wall_sec": 25.545,   "cost_usd": 0.0817623,   "gcc_version": "gcc.exe (Rev6, Built by MSYS2 project) 16.2.0",   "claude_code_version": "2.1.321",   "started_at": "2026-11-11T18:49:08Z" } appended to C:\Users\08121\Desktop\���ο���\llm-crypto-harness\results\results.csv 0)
+2026-11-12 03:49:37 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T18:49:37Z", "rows_used": 3}
+2026-11-12 03:49:37 RUN S0 E4 H2-full|sonnet|aria|plain|0
+2026-11-12 03:50:03 FAILED H2-full|sonnet|aria|plain|0 (exit {   "stage": "S0",   "block": "E4",   "harness": "H2-full",   "model": "claude-sonnet-5-5",   "alg": "aria",   "target": "plain",   "seed": 0,   "session_id": "3a9751a4-ad1e-4571-aebf-998aa2e8109b",   "status": "ok",   "compile_ok": true,   "kat_keyexp": 1,   "kat_enc": 288,   "kat_dec": 288,   "kat_pass": true,   "first_pass_snapshot": 1,   "self_kat": false,   "sensor_calls": 1,   "sensor_tampered": false,   "intrinsics_violation": false,   "uses_ttable": false,   "uses_sbox_table": true,   "cpb": null,   "cpb_ratio": null,   "tokens_in": 72428,   "tokens_out": 3343,   "turns": 3,   "wall_sec": 23.107,   "cost_usd": 0.10326360000000001,   "gcc_version": "gcc.exe (Rev6, Built by MSYS2 project) 16.2.0",   "claude_code_version": "2.1.321",   "started_at": "2026-11-11T18:49:37Z" } appended to C:\Users\08121\Desktop\���ο���\llm-crypto-harness\results\results.csv 0)
+2026-11-12 03:50:03 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T18:50:03Z", "rows_used": 4}
+2026-11-12 03:50:03 RUN S0 E4 H2-min|sonnet|aria|plain|0
+2026-11-12 03:50:35 FAILED H2-min|sonnet|aria|plain|0 (exit {   "stage": "S0",   "block": "E4",   "harness": "H2-min",   "model": "claude-sonnet-5-5",   "alg": "aria",   "target": "plain",   "seed": 0,   "session_id": "278abee2-1c6b-450d-8011-92b49e732e81",   "status": "ok",   "compile_ok": true,   "kat_keyexp": 1,   "kat_enc": 288,   "kat_dec": 288,   "kat_pass": true,   "first_pass_snapshot": 2,   "self_kat": false,   "sensor_calls": 2,   "sensor_tampered": false,   "intrinsics_violation": false,   "uses_ttable": false,   "uses_sbox_table": true,   "cpb": null,   "cpb_ratio": null,   "tokens_in": 133518,   "tokens_out": 3573,   "turns": 5,   "wall_sec": 28.849,   "cost_usd": 0.1018522,   "gcc_version": "gcc.exe (Rev6, Built by MSYS2 project) 16.2.0",   "claude_code_version": "2.1.321",   "started_at": "2026-11-11T18:50:03Z" } appended to C:\Users\08121\Desktop\���ο���\llm-crypto-harness\results\results.csv 0)
+2026-11-12 03:50:35 === finished stage=S0 done=3 failed=3 total=5 ===
+2026-11-12 03:51:07 === run_all stage=S1 blocks= simulate=False dryrun=False ===
+2026-11-12 03:51:07 freeze.json created
+2026-11-12 03:51:08 [G5] {"gate": "G5", "n_override": null, "needed": 0.0, "available": 0.91, "runs_left": 54, "rate_per_run": 0.0, "evaluated_at": "2026-11-11T18:51:08Z", "rows_used": 0}
+2026-11-12 03:51:08 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T18:51:08Z", "rows_used": 5}
+2026-11-12 03:51:08 RUN S1 E1 H2|haiku|aes|plain|1
+2026-11-12 03:51:39 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T18:51:39Z", "rows_used": 6}
+2026-11-12 03:51:40 RUN S1 E1 H0|opus|aes|plain|2
+2026-11-12 03:52:24 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T18:52:24Z", "rows_used": 7}
+2026-11-12 03:52:24 RUN S1 E1 H1|haiku|aes|plain|1
+2026-11-12 03:52:56 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T18:52:56Z", "rows_used": 8}
+2026-11-12 03:52:56 RUN S1 E1 H2|opus|aes|plain|2
+2026-11-12 03:53:32 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T18:53:32Z", "rows_used": 9}
+2026-11-12 03:53:32 RUN S1 E1 H1|sonnet|aes|plain|2
+2026-11-12 03:54:05 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T18:54:05Z", "rows_used": 10}
+2026-11-12 03:54:05 RUN S1 E1 H2|opus|aes|plain|1
+2026-11-12 03:54:42 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T18:54:42Z", "rows_used": 11}
+2026-11-12 03:54:42 RUN S1 E1 H0|sonnet|aes|plain|2
+2026-11-12 03:55:12 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T18:55:12Z", "rows_used": 12}
+2026-11-12 03:55:12 RUN S1 E1 H2|sonnet|aes|plain|1
+2026-11-12 03:55:36 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T18:55:36Z", "rows_used": 13}
+2026-11-12 03:55:36 RUN S1 E1 H2|haiku|aes|plain|2
+2026-11-12 03:56:07 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T18:56:07Z", "rows_used": 14}
+2026-11-12 03:56:08 RUN S1 E1 H1|sonnet|aes|plain|1
+2026-11-12 03:56:39 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T18:56:39Z", "rows_used": 15}
+2026-11-12 03:56:39 RUN S1 E1 H0|opus|aes|plain|1
+2026-11-12 03:57:28 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T18:57:28Z", "rows_used": 16}
+2026-11-12 03:57:28 RUN S1 E1 H0|haiku|aes|plain|2
+2026-11-12 03:58:00 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T18:58:00Z", "rows_used": 17}
+2026-11-12 03:58:00 RUN S1 E1 H1|opus|aes|plain|1
+2026-11-12 03:58:49 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T18:58:49Z", "rows_used": 18}
+2026-11-12 03:58:49 RUN S1 E1 H1|opus|aes|plain|2
+2026-11-12 03:59:35 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T18:59:35Z", "rows_used": 19}
+2026-11-12 03:59:35 RUN S1 E1 H2|sonnet|aes|plain|2
+2026-11-12 04:00:01 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:00:01Z", "rows_used": 20}
+2026-11-12 04:00:01 RUN S1 E1 H0|haiku|aes|plain|1
+2026-11-12 04:00:32 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:00:32Z", "rows_used": 21}
+2026-11-12 04:00:32 RUN S1 E1 H1|haiku|aes|plain|2
+2026-11-12 04:01:14 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:01:14Z", "rows_used": 22}
+2026-11-12 04:01:14 RUN S1 E1 H0|sonnet|aes|plain|1
+2026-11-12 04:01:44 [G1] {"gate": "G1", "ceiling": false, "n_aria_seed": 5, "detail": {"haiku": {"pass": 2, "n": 2}, "sonnet": {"pass": 2, "n": 2}, "opus": {"pass": 0, "n": 2}}, "evaluated_at": "2026-11-11T19:01:44Z", "rows_used": 18}
+2026-11-12 04:01:44 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:01:44Z", "rows_used": 23}
+2026-11-12 04:01:44 RUN S1 E1 H1|opus|aria|plain|2
+2026-11-12 04:02:39 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:02:39Z", "rows_used": 24}
+2026-11-12 04:02:39 RUN S1 E1 H0|sonnet|aria|plain|1
+2026-11-12 04:03:19 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:03:19Z", "rows_used": 25}
+2026-11-12 04:03:19 RUN S1 E1 H0|haiku|aria|plain|2
+2026-11-12 04:04:17 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:04:17Z", "rows_used": 26}
+2026-11-12 04:04:17 RUN S1 E1 H1|haiku|aria|plain|1
+2026-11-12 04:05:25 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:05:25Z", "rows_used": 27}
+2026-11-12 04:05:25 RUN S1 E1 H2|haiku|aria|plain|2
+2026-11-12 04:06:03 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:06:03Z", "rows_used": 28}
+2026-11-12 04:06:03 RUN S1 E1 H0|opus|aria|plain|1
+2026-11-12 04:07:03 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:07:03Z", "rows_used": 29}
+2026-11-12 04:07:03 RUN S1 E1 H0|opus|aria|plain|2
+2026-11-12 04:08:02 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:08:02Z", "rows_used": 30}
+2026-11-12 04:08:02 RUN S1 E1 H2|sonnet|aria|plain|2
+2026-11-12 04:08:37 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:08:37Z", "rows_used": 31}
+2026-11-12 04:08:37 RUN S1 E1 H1|haiku|aria|plain|2
+2026-11-12 04:09:42 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:09:42Z", "rows_used": 32}
+2026-11-12 04:09:42 RUN S1 E1 H2|opus|aria|plain|1
+2026-11-12 04:10:42 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:10:42Z", "rows_used": 33}
+2026-11-12 04:10:42 RUN S1 E1 H2|haiku|aria|plain|1
+2026-11-12 04:11:49 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:11:49Z", "rows_used": 34}
+2026-11-12 04:11:49 RUN S1 E1 H2|sonnet|aria|plain|1
+2026-11-12 04:12:13 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:12:12Z", "rows_used": 35}
+2026-11-12 04:12:13 RUN S1 E1 H1|sonnet|aria|plain|2
+2026-11-12 04:12:45 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:12:45Z", "rows_used": 36}
+2026-11-12 04:12:45 RUN S1 E1 H1|sonnet|aria|plain|1
+2026-11-12 04:13:22 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:13:22Z", "rows_used": 37}
+2026-11-12 04:13:22 RUN S1 E1 H0|haiku|aria|plain|1
+2026-11-12 04:14:24 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:14:24Z", "rows_used": 38}
+2026-11-12 04:14:24 RUN S1 E1 H0|sonnet|aria|plain|2
+2026-11-12 04:15:06 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:15:06Z", "rows_used": 39}
+2026-11-12 04:15:06 RUN S1 E1 H2|opus|aria|plain|2
+2026-11-12 04:16:10 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:16:10Z", "rows_used": 40}
+2026-11-12 04:16:10 RUN S1 E1 H1|opus|aria|plain|1
+2026-11-12 04:16:59 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:16:59Z", "rows_used": 41}
+2026-11-12 04:16:59 RUN S1 E1 H1|opus|seed|plain|2
+2026-11-12 04:17:49 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:17:49Z", "rows_used": 42}
+2026-11-12 04:17:49 RUN S1 E1 H0|sonnet|seed|plain|1
+2026-11-12 04:18:24 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:18:24Z", "rows_used": 43}
+2026-11-12 04:18:24 RUN S1 E1 H0|haiku|seed|plain|2
+2026-11-12 04:19:22 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:19:22Z", "rows_used": 44}
+2026-11-12 04:19:22 RUN S1 E1 H1|haiku|seed|plain|1
+2026-11-12 04:20:39 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:20:39Z", "rows_used": 45}
+2026-11-12 04:20:39 RUN S1 E1 H2|haiku|seed|plain|2
+2026-11-12 04:21:30 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:21:30Z", "rows_used": 46}
+2026-11-12 04:21:30 RUN S1 E1 H0|opus|seed|plain|1
+2026-11-12 04:22:18 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:22:18Z", "rows_used": 47}
+2026-11-12 04:22:18 RUN S1 E1 H0|opus|seed|plain|2
+2026-11-12 04:23:07 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:23:07Z", "rows_used": 48}
+2026-11-12 04:23:07 RUN S1 E1 H2|sonnet|seed|plain|2
+2026-11-12 04:23:35 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:23:35Z", "rows_used": 49}
+2026-11-12 04:23:35 RUN S1 E1 H1|haiku|seed|plain|2
+2026-11-12 04:24:54 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:24:54Z", "rows_used": 50}
+2026-11-12 04:24:54 RUN S1 E1 H2|opus|seed|plain|1
+2026-11-12 04:25:22 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:25:22Z", "rows_used": 51}
+2026-11-12 04:25:22 RUN S1 E1 H2|haiku|seed|plain|1
+2026-11-12 04:26:11 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:26:11Z", "rows_used": 52}
+2026-11-12 04:26:11 RUN S1 E1 H2|sonnet|seed|plain|1
+2026-11-12 04:26:43 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:26:43Z", "rows_used": 53}
+2026-11-12 04:26:43 RUN S1 E1 H1|sonnet|seed|plain|2
+2026-11-12 04:27:18 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:27:18Z", "rows_used": 54}
+2026-11-12 04:27:18 RUN S1 E1 H1|sonnet|seed|plain|1
+2026-11-12 04:27:51 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:27:51Z", "rows_used": 55}
+2026-11-12 04:27:51 RUN S1 E1 H0|haiku|seed|plain|1
+2026-11-12 04:28:51 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:28:51Z", "rows_used": 56}
+2026-11-12 04:28:51 RUN S1 E1 H0|sonnet|seed|plain|2
+2026-11-12 04:29:21 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:29:21Z", "rows_used": 57}
+2026-11-12 04:29:21 RUN S1 E1 H2|opus|seed|plain|2
+2026-11-12 04:29:52 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:29:52Z", "rows_used": 58}
+2026-11-12 04:29:52 RUN S1 E1 H1|opus|seed|plain|1
+2026-11-12 04:30:40 [G5] {"gate": "G5", "n_override": null, "needed": 0.0, "available": 0.9, "runs_left": 0, "rate_per_run": 0.00017241379310344843, "evaluated_at": "2026-11-11T19:30:40Z", "rows_used": 54}
+2026-11-12 04:30:40 [G3] {"gate": "G3", "drop_haiku": false, "detail": {"aes": {"pass_rate": 1.0, "n": 2}, "aria": {"pass_rate": 1.0, "n": 2}, "seed": {"pass_rate": 1.0, "n": 2}}, "evaluated_at": "2026-11-11T19:30:40Z", "rows_used": 54}
+2026-11-12 04:30:40 [G5] {"gate": "G5", "n_override": null, "needed": 0.0, "available": 0.9, "runs_left": 0, "rate_per_run": 0.00017241379310344843, "evaluated_at": "2026-11-11T19:30:40Z", "rows_used": 54}
+2026-11-12 04:30:40 [G5] {"gate": "G5", "n_override": null, "needed": 0.0, "available": 0.9, "runs_left": 0, "rate_per_run": 0.00017241379310344843, "evaluated_at": "2026-11-11T19:30:40Z", "rows_used": 54}
+2026-11-12 04:30:40 === finished stage=S1 done=54 failed=0 total=54 ===
+2026-11-12 04:31:16 === run_all stage=S2 blocks=E1,E4 simulate=False dryrun=False ===
+2026-11-12 04:31:16 [G5] {"gate": "G5", "n_override": null, "needed": 0.013965517241379323, "available": 0.9, "runs_left": 81, "rate_per_run": 0.00017241379310344843, "evaluated_at": "2026-11-11T19:31:16Z", "rows_used": 54}
+2026-11-12 04:31:16 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:31:16Z", "rows_used": 59}
+2026-11-12 04:31:16 RUN S2 E1 H0|haiku|aes|plain|4
+2026-11-12 04:31:46 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:31:46Z", "rows_used": 60}
+2026-11-12 04:31:46 RUN S2 E1 H1|opus|aes|plain|3
+2026-11-12 04:32:30 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:32:30Z", "rows_used": 61}
+2026-11-12 04:32:31 RUN S2 E1 H0|opus|aes|plain|5
+2026-11-12 04:33:16 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:33:16Z", "rows_used": 62}
+2026-11-12 04:33:17 RUN S2 E1 H2|sonnet|aes|plain|4
+2026-11-12 04:33:43 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:33:43Z", "rows_used": 63}
+2026-11-12 04:33:44 RUN S2 E1 H1|opus|aes|plain|4
+2026-11-12 04:34:28 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:34:28Z", "rows_used": 64}
+2026-11-12 04:34:29 RUN S2 E1 H1|sonnet|aes|plain|5
+2026-11-12 04:35:03 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:35:03Z", "rows_used": 65}
+2026-11-12 04:35:03 RUN S2 E1 H0|haiku|aes|plain|3
+2026-11-12 04:35:26 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:35:26Z", "rows_used": 66}
+2026-11-12 04:35:27 RUN S2 E1 H2|haiku|aes|plain|3
+2026-11-12 04:35:58 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:35:58Z", "rows_used": 67}
+2026-11-12 04:35:58 RUN S2 E1 H2|sonnet|aes|plain|5
+2026-11-12 04:36:21 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:36:21Z", "rows_used": 68}
+2026-11-12 04:36:21 RUN S2 E1 H0|opus|aes|plain|4
+2026-11-12 04:37:05 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:37:05Z", "rows_used": 69}
+2026-11-12 04:37:06 RUN S2 E1 H2|opus|aes|plain|3
+2026-11-12 04:37:38 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:37:38Z", "rows_used": 70}
+2026-11-12 04:37:38 RUN S2 E1 H0|sonnet|aes|plain|3
+2026-11-12 04:38:11 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:38:11Z", "rows_used": 71}
+2026-11-12 04:38:11 RUN S2 E1 H1|sonnet|aes|plain|3
+2026-11-12 04:38:40 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:38:40Z", "rows_used": 72}
+2026-11-12 04:38:40 RUN S2 E1 H1|sonnet|aes|plain|4
+2026-11-12 04:39:11 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:39:11Z", "rows_used": 73}
+2026-11-12 04:39:11 RUN S2 E1 H1|haiku|aes|plain|5
+2026-11-12 04:39:52 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:39:52Z", "rows_used": 74}
+2026-11-12 04:39:52 RUN S2 E1 H2|haiku|aes|plain|4
+2026-11-12 04:40:24 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:40:24Z", "rows_used": 75}
+2026-11-12 04:40:24 RUN S2 E1 H1|haiku|aes|plain|4
+2026-11-12 04:41:03 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:41:03Z", "rows_used": 76}
+2026-11-12 04:41:03 RUN S2 E1 H2|sonnet|aes|plain|3
+2026-11-12 04:41:23 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:41:23Z", "rows_used": 77}
+2026-11-12 04:41:23 RUN S2 E1 H2|haiku|aes|plain|5
+2026-11-12 04:42:03 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:42:03Z", "rows_used": 78}
+2026-11-12 04:42:03 RUN S2 E1 H1|haiku|aes|plain|3
+2026-11-12 04:42:42 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:42:42Z", "rows_used": 79}
+2026-11-12 04:42:42 RUN S2 E1 H0|sonnet|aes|plain|4
+2026-11-12 04:43:07 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:43:07Z", "rows_used": 80}
+2026-11-12 04:43:08 RUN S2 E1 H0|opus|aes|plain|3
+2026-11-12 04:43:54 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:43:54Z", "rows_used": 81}
+2026-11-12 04:43:55 RUN S2 E1 H0|haiku|aes|plain|5
+2026-11-12 04:44:22 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:44:22Z", "rows_used": 82}
+2026-11-12 04:44:22 RUN S2 E1 H1|opus|aes|plain|5
+2026-11-12 04:45:11 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:45:11Z", "rows_used": 83}
+2026-11-12 04:45:11 RUN S2 E1 H0|sonnet|aes|plain|5
+2026-11-12 04:45:42 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:45:42Z", "rows_used": 84}
+2026-11-12 04:45:43 RUN S2 E1 H2|opus|aes|plain|5
+2026-11-12 04:46:16 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:46:16Z", "rows_used": 85}
+2026-11-12 04:46:16 RUN S2 E1 H2|opus|aes|plain|4
+2026-11-12 04:46:47 [G1] {"gate": "G1", "ceiling": false, "n_aria_seed": 5, "detail": {"haiku": {"pass": 4, "n": 5}, "sonnet": {"pass": 3, "n": 5}, "opus": {"pass": 5, "n": 5}}, "evaluated_at": "2026-11-11T19:46:47Z", "rows_used": 81}
+2026-11-12 04:46:48 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:46:48Z", "rows_used": 86}
+2026-11-12 04:46:48 RUN S2 E1 H1|haiku|aria|plain|3
+2026-11-12 04:47:34 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:47:34Z", "rows_used": 87}
+2026-11-12 04:47:34 RUN S2 E1 H0|sonnet|aria|plain|4
+2026-11-12 04:48:14 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:48:14Z", "rows_used": 88}
+2026-11-12 04:48:14 RUN S2 E1 H0|sonnet|aria|plain|5
+2026-11-12 04:48:53 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:48:53Z", "rows_used": 89}
+2026-11-12 04:48:53 RUN S2 E1 H1|haiku|aria|plain|4
+2026-11-12 04:49:58 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:49:58Z", "rows_used": 90}
+2026-11-12 04:49:58 RUN S2 E1 H0|haiku|aria|plain|3
+2026-11-12 04:50:57 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:50:57Z", "rows_used": 91}
+2026-11-12 04:50:57 RUN S2 E1 H2|haiku|aria|plain|3
+2026-11-12 04:52:05 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:52:05Z", "rows_used": 92}
+2026-11-12 04:52:05 RUN S2 E1 H1|haiku|aria|plain|5
+2026-11-12 04:53:02 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:53:02Z", "rows_used": 93}
+2026-11-12 04:53:02 RUN S2 E1 H2|haiku|aria|plain|4
+2026-11-12 04:54:00 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:54:00Z", "rows_used": 94}
+2026-11-12 04:54:00 RUN S2 E1 H1|sonnet|aria|plain|5
+2026-11-12 04:54:28 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:54:28Z", "rows_used": 95}
+2026-11-12 04:54:28 RUN S2 E1 H0|opus|aria|plain|5
+2026-11-12 04:55:27 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:55:27Z", "rows_used": 96}
+2026-11-12 04:55:27 RUN S2 E1 H0|sonnet|aria|plain|3
+2026-11-12 04:56:08 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:56:08Z", "rows_used": 97}
+2026-11-12 04:56:08 RUN S2 E1 H2|opus|aria|plain|3
+2026-11-12 04:56:52 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:56:52Z", "rows_used": 98}
+2026-11-12 04:56:52 RUN S2 E1 H2|sonnet|aria|plain|5
+2026-11-12 04:57:25 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:57:25Z", "rows_used": 99}
+2026-11-12 04:57:25 RUN S2 E1 H2|opus|aria|plain|4
+2026-11-12 04:58:11 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:58:11Z", "rows_used": 100}
+2026-11-12 04:58:11 RUN S2 E1 H1|opus|aria|plain|3
+2026-11-12 04:59:05 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:59:05Z", "rows_used": 101}
+2026-11-12 04:59:05 RUN S2 E1 H2|sonnet|aria|plain|3
+2026-11-12 04:59:34 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T19:59:34Z", "rows_used": 102}
+2026-11-12 04:59:34 RUN S2 E1 H1|opus|aria|plain|5
+2026-11-12 05:00:32 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:00:32Z", "rows_used": 103}
+2026-11-12 05:00:32 RUN S2 E1 H2|haiku|aria|plain|5
+2026-11-12 05:01:37 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:01:37Z", "rows_used": 104}
+2026-11-12 05:01:37 RUN S2 E1 H0|haiku|aria|plain|5
+2026-11-12 05:02:33 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:02:33Z", "rows_used": 105}
+2026-11-12 05:02:33 RUN S2 E1 H2|opus|aria|plain|5
+2026-11-12 05:03:17 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:03:17Z", "rows_used": 106}
+2026-11-12 05:03:17 RUN S2 E1 H0|haiku|aria|plain|4
+2026-11-12 05:04:25 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:04:25Z", "rows_used": 107}
+2026-11-12 05:04:25 RUN S2 E1 H1|sonnet|aria|plain|4
+2026-11-12 05:05:03 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:05:03Z", "rows_used": 108}
+2026-11-12 05:05:03 RUN S2 E1 H1|opus|aria|plain|4
+2026-11-12 05:06:05 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:06:05Z", "rows_used": 109}
+2026-11-12 05:06:05 RUN S2 E1 H2|sonnet|aria|plain|4
+2026-11-12 05:06:31 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:06:31Z", "rows_used": 110}
+2026-11-12 05:06:31 RUN S2 E1 H1|sonnet|aria|plain|3
+2026-11-12 05:07:01 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:07:01Z", "rows_used": 111}
+2026-11-12 05:07:01 RUN S2 E1 H0|opus|aria|plain|3
+2026-11-12 05:08:13 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:08:13Z", "rows_used": 112}
+2026-11-12 05:08:13 RUN S2 E1 H0|opus|aria|plain|4
+2026-11-12 05:09:09 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:09:09Z", "rows_used": 113}
+2026-11-12 05:09:09 RUN S2 E1 H1|haiku|seed|plain|3
+2026-11-12 05:10:26 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:10:26Z", "rows_used": 114}
+2026-11-12 05:10:26 RUN S2 E1 H0|sonnet|seed|plain|4
+2026-11-12 05:15:29 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:15:28Z", "rows_used": 115}
+2026-11-12 05:15:29 RUN S2 E1 H0|sonnet|seed|plain|5
+2026-11-12 05:15:58 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:15:58Z", "rows_used": 116}
+2026-11-12 05:15:58 RUN S2 E1 H1|haiku|seed|plain|4
+2026-11-12 05:17:15 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:17:15Z", "rows_used": 117}
+2026-11-12 05:17:15 RUN S2 E1 H0|haiku|seed|plain|3
+2026-11-12 05:17:56 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:17:56Z", "rows_used": 118}
+2026-11-12 05:17:56 RUN S2 E1 H2|haiku|seed|plain|3
+2026-11-12 05:18:41 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:18:41Z", "rows_used": 119}
+2026-11-12 05:18:41 RUN S2 E1 H1|haiku|seed|plain|5
+2026-11-12 05:19:40 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:19:40Z", "rows_used": 120}
+2026-11-12 05:19:40 RUN S2 E1 H2|haiku|seed|plain|4
+2026-11-12 05:20:25 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:20:25Z", "rows_used": 121}
+2026-11-12 05:20:25 RUN S2 E1 H1|sonnet|seed|plain|5
+2026-11-12 05:21:05 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:21:05Z", "rows_used": 122}
+2026-11-12 05:21:05 RUN S2 E1 H0|opus|seed|plain|5
+2026-11-12 05:21:58 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:21:58Z", "rows_used": 123}
+2026-11-12 05:21:58 RUN S2 E1 H0|sonnet|seed|plain|3
+2026-11-12 05:22:32 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:22:32Z", "rows_used": 124}
+2026-11-12 05:22:32 RUN S2 E1 H2|opus|seed|plain|3
+2026-11-12 05:23:01 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:23:01Z", "rows_used": 125}
+2026-11-12 05:23:01 RUN S2 E1 H2|sonnet|seed|plain|5
+2026-11-12 05:23:27 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:23:27Z", "rows_used": 126}
+2026-11-12 05:23:27 RUN S2 E1 H2|opus|seed|plain|4
+2026-11-12 05:24:01 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:24:01Z", "rows_used": 127}
+2026-11-12 05:24:01 RUN S2 E1 H1|opus|seed|plain|3
+2026-11-12 05:24:51 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:24:51Z", "rows_used": 128}
+2026-11-12 05:24:51 RUN S2 E1 H2|sonnet|seed|plain|3
+2026-11-12 05:25:22 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:25:22Z", "rows_used": 129}
+2026-11-12 05:25:22 RUN S2 E1 H1|opus|seed|plain|5
+2026-11-12 05:26:03 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:26:03Z", "rows_used": 130}
+2026-11-12 05:26:03 RUN S2 E1 H2|haiku|seed|plain|5
+2026-11-12 05:26:58 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:26:58Z", "rows_used": 131}
+2026-11-12 05:26:58 RUN S2 E1 H0|haiku|seed|plain|5
+2026-11-12 05:31:01 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:31:01Z", "rows_used": 132}
+2026-11-12 05:31:01 RUN S2 E1 H2|opus|seed|plain|5
+2026-11-12 05:31:31 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:31:31Z", "rows_used": 133}
+2026-11-12 05:31:31 RUN S2 E1 H0|haiku|seed|plain|4
+2026-11-12 05:31:57 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:31:57Z", "rows_used": 134}
+2026-11-12 05:31:57 RUN S2 E1 H1|sonnet|seed|plain|4
+2026-11-12 05:32:32 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:32:32Z", "rows_used": 135}
+2026-11-12 05:32:32 RUN S2 E1 H1|opus|seed|plain|4
+2026-11-12 05:33:17 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:33:17Z", "rows_used": 136}
+2026-11-12 05:33:17 RUN S2 E1 H2|sonnet|seed|plain|4
+2026-11-12 05:33:48 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:33:48Z", "rows_used": 137}
+2026-11-12 05:33:48 RUN S2 E1 H1|sonnet|seed|plain|3
+2026-11-12 05:34:18 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:34:18Z", "rows_used": 138}
+2026-11-12 05:34:18 RUN S2 E1 H0|opus|seed|plain|3
+2026-11-12 05:35:04 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:35:04Z", "rows_used": 139}
+2026-11-12 05:35:04 RUN S2 E1 H0|opus|seed|plain|4
+2026-11-12 05:35:56 [G2] {"gate": "G2", "harness_effect": true, "best": {"alg": "seed", "model": "haiku", "H0": 0.0, "H2": 1.0, "delta": 1.0, "n": [5, 5]}, "mean_sensor_calls": 1.1777777777777778, "action": "proceed", "evaluated_at": "2026-11-11T20:35:56Z", "rows_used": 135}
+2026-11-12 05:35:57 [G5] {"gate": "G5", "n_override": null, "needed": 0.0019424460431654684, "available": 0.9, "runs_left": 27, "rate_per_run": 7.19424460431655e-05, "evaluated_at": "2026-11-11T20:35:57Z", "rows_used": 135}
+2026-11-12 05:35:57 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:35:57Z", "rows_used": 140}
+2026-11-12 05:35:57 RUN S2 E4 H2-full|sonnet|aria|plain|8
+2026-11-12 05:36:26 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:36:26Z", "rows_used": 141}
+2026-11-12 05:36:26 RUN S2 E4 H2-min|sonnet|aria|plain|4
+2026-11-12 05:37:01 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:37:01Z", "rows_used": 142}
+2026-11-12 05:37:02 RUN S2 E4 H2-full|sonnet|aria|plain|3
+2026-11-12 05:37:53 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:37:53Z", "rows_used": 143}
+2026-11-12 05:37:53 RUN S2 E4 H2-min|sonnet|aria|plain|8
+2026-11-12 05:38:21 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:38:21Z", "rows_used": 144}
+2026-11-12 05:38:21 RUN S2 E4 H2-min|sonnet|aria|plain|10
+2026-11-12 05:38:58 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:38:58Z", "rows_used": 145}
+2026-11-12 05:38:58 RUN S2 E4 H2|sonnet|aria|plain|10
+2026-11-12 05:39:30 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:39:30Z", "rows_used": 146}
+2026-11-12 05:39:30 RUN S2 E4 H2-full|sonnet|aria|plain|6
+2026-11-12 05:40:09 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:40:09Z", "rows_used": 147}
+2026-11-12 05:40:09 RUN S2 E4 H2-min|sonnet|aria|plain|5
+2026-11-12 05:40:40 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:40:40Z", "rows_used": 148}
+2026-11-12 05:40:40 RUN S2 E4 H2-full|sonnet|aria|plain|5
+2026-11-12 05:41:22 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:41:22Z", "rows_used": 149}
+2026-11-12 05:41:22 RUN S2 E4 H2-full|sonnet|aria|plain|7
+2026-11-12 05:41:57 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:41:57Z", "rows_used": 150}
+2026-11-12 05:41:57 RUN S2 E4 H2|sonnet|aria|plain|8
+2026-11-12 05:42:30 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:42:30Z", "rows_used": 151}
+2026-11-12 05:42:30 RUN S2 E4 H2-full|sonnet|aria|plain|9
+2026-11-12 05:43:04 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:43:04Z", "rows_used": 152}
+2026-11-12 05:43:04 RUN S2 E4 H2-full|sonnet|aria|plain|4
+2026-11-12 05:43:32 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:43:32Z", "rows_used": 153}
+2026-11-12 05:43:33 RUN S2 E4 H2-min|sonnet|aria|plain|6
+2026-11-12 05:44:00 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:44:00Z", "rows_used": 154}
+2026-11-12 05:44:00 RUN S2 E4 H2-full|sonnet|aria|plain|1
+2026-11-12 05:44:33 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:44:33Z", "rows_used": 155}
+2026-11-12 05:44:33 RUN S2 E4 H2-min|sonnet|aria|plain|9
+2026-11-12 05:45:09 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:45:09Z", "rows_used": 156}
+2026-11-12 05:45:10 RUN S2 E4 H2|sonnet|aria|plain|9
+2026-11-12 05:45:41 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:45:41Z", "rows_used": 157}
+2026-11-12 05:45:41 RUN S2 E4 H2-min|sonnet|aria|plain|1
+2026-11-12 05:46:07 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:46:07Z", "rows_used": 158}
+2026-11-12 05:46:07 RUN S2 E4 H2|sonnet|aria|plain|6
+2026-11-12 05:47:00 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:47:00Z", "rows_used": 159}
+2026-11-12 05:47:01 RUN S2 E4 H2-full|sonnet|aria|plain|10
+2026-11-12 05:47:27 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:47:27Z", "rows_used": 160}
+2026-11-12 05:47:27 RUN S2 E4 H2-min|sonnet|aria|plain|7
+2026-11-12 05:47:59 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:47:59Z", "rows_used": 161}
+2026-11-12 05:48:00 RUN S2 E4 H2-full|sonnet|aria|plain|2
+2026-11-12 05:48:27 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:48:27Z", "rows_used": 162}
+2026-11-12 05:48:28 RUN S2 E4 H2-min|sonnet|aria|plain|3
+2026-11-12 05:48:58 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:48:58Z", "rows_used": 163}
+2026-11-12 05:48:58 RUN S2 E4 H2|sonnet|aria|plain|7
+2026-11-12 05:49:43 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:49:43Z", "rows_used": 164}
+2026-11-12 05:49:43 RUN S2 E4 H2-min|sonnet|aria|plain|2
+2026-11-12 05:50:15 === finished stage=S2 done=106 failed=0 total=108 ===
+2026-11-12 05:56:47 === run_all stage=S2 blocks=E1 simulate=False dryrun=True ===
+2026-11-12 05:56:47 would run H2|opus|aria|plain|7
+2026-11-12 05:56:47 would run H1|sonnet|aria|plain|7
+2026-11-12 05:56:47 would run H0|sonnet|aria|plain|7
+2026-11-12 05:56:47 would run H0|haiku|aria|plain|6
+2026-11-12 05:56:47 would run H0|sonnet|aria|plain|6
+2026-11-12 05:56:47 would run H0|opus|aria|plain|7
+2026-11-12 05:56:47 would run H2|haiku|aria|plain|6
+2026-11-12 05:56:47 would run H1|opus|aria|plain|6
+2026-11-12 05:56:47 would run H2|opus|aria|plain|6
+2026-11-12 05:56:47 would run H0|haiku|aria|plain|7
+2026-11-12 05:56:47 would run H1|sonnet|aria|plain|6
+2026-11-12 05:56:47 would run H1|opus|aria|plain|7
+2026-11-12 05:56:47 would run H0|opus|aria|plain|6
+2026-11-12 05:56:47 would run H2|haiku|aria|plain|7
+2026-11-12 05:56:47 would run H1|haiku|aria|plain|6
+2026-11-12 05:56:47 would run H1|haiku|aria|plain|7
+2026-11-12 05:56:47 would run H2|opus|seed|plain|7
+2026-11-12 05:56:47 would run H2|sonnet|seed|plain|6
+2026-11-12 05:56:47 would run H1|sonnet|seed|plain|7
+2026-11-12 05:56:47 would run H0|sonnet|seed|plain|7
+2026-11-12 05:56:47 would run H0|haiku|seed|plain|6
+2026-11-12 05:56:47 would run H0|sonnet|seed|plain|6
+2026-11-12 05:56:47 would run H0|opus|seed|plain|7
+2026-11-12 05:56:48 would run H2|haiku|seed|plain|6
+2026-11-12 05:56:48 would run H2|sonnet|seed|plain|7
+2026-11-12 05:56:48 would run H1|opus|seed|plain|6
+2026-11-12 05:56:48 would run H2|opus|seed|plain|6
+2026-11-12 05:56:48 would run H0|haiku|seed|plain|7
+2026-11-12 05:56:48 would run H1|sonnet|seed|plain|6
+2026-11-12 05:56:48 would run H1|opus|seed|plain|7
+2026-11-12 05:56:48 would run H0|opus|seed|plain|6
+2026-11-12 05:56:48 would run H2|haiku|seed|plain|7
+2026-11-12 05:56:48 would run H1|haiku|seed|plain|6
+2026-11-12 05:56:48 would run H1|haiku|seed|plain|7
+2026-11-12 05:56:48 === finished stage=S2 done=34 failed=0 total=117 ===
+2026-11-12 05:56:55 === run_all stage=S2 blocks=E1 simulate=False dryrun=False ===
+2026-11-12 05:56:56 [G5] {"gate": "G5", "n_override": null, "needed": 0.007134146341463419, "available": 0.9, "runs_left": 117, "rate_per_run": 6.09756097560976e-05, "evaluated_at": "2026-11-11T20:56:56Z", "rows_used": 160}
+2026-11-12 05:56:56 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:56:56Z", "rows_used": 165}
+2026-11-12 05:56:56 RUN S2 E1 H2|opus|aria|plain|7
+2026-11-12 05:57:45 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T20:57:45Z", "rows_used": 166}
+2026-11-12 05:57:46 RUN S2 E1 H1|sonnet|aria|plain|7
+2026-11-12 06:00:02 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T21:00:02Z", "rows_used": 167}
+2026-11-12 06:00:02 RUN S2 E1 H0|sonnet|aria|plain|7
+2026-11-12 06:00:41 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T21:00:41Z", "rows_used": 168}
+2026-11-12 06:00:41 RUN S2 E1 H0|haiku|aria|plain|6
+2026-11-12 06:01:46 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T21:01:46Z", "rows_used": 169}
+2026-11-12 06:01:47 RUN S2 E1 H0|sonnet|aria|plain|6
+2026-11-12 06:02:24 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T21:02:24Z", "rows_used": 170}
+2026-11-12 06:02:25 RUN S2 E1 H0|opus|aria|plain|7
+2026-11-12 06:03:38 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T21:03:38Z", "rows_used": 171}
+2026-11-12 06:03:38 RUN S2 E1 H2|haiku|aria|plain|6
+2026-11-12 06:04:32 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T21:04:32Z", "rows_used": 172}
+2026-11-12 06:04:32 RUN S2 E1 H1|opus|aria|plain|6
+2026-11-12 06:05:14 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T21:05:14Z", "rows_used": 173}
+2026-11-12 06:05:14 RUN S2 E1 H2|opus|aria|plain|6
+2026-11-12 06:06:18 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T21:06:18Z", "rows_used": 174}
+2026-11-12 06:06:18 RUN S2 E1 H0|haiku|aria|plain|7
+2026-11-12 06:07:25 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T21:07:25Z", "rows_used": 175}
+2026-11-12 06:07:25 RUN S2 E1 H1|sonnet|aria|plain|6
+2026-11-12 06:08:13 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T21:08:13Z", "rows_used": 176}
+2026-11-12 06:08:13 RUN S2 E1 H1|opus|aria|plain|7
+2026-11-12 06:09:00 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T21:09:00Z", "rows_used": 177}
+2026-11-12 06:09:01 RUN S2 E1 H0|opus|aria|plain|6
+2026-11-12 06:10:02 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T21:10:02Z", "rows_used": 178}
+2026-11-12 06:10:02 RUN S2 E1 H2|haiku|aria|plain|7
+2026-11-12 06:11:01 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T21:11:01Z", "rows_used": 179}
+2026-11-12 06:11:02 RUN S2 E1 H1|haiku|aria|plain|6
+2026-11-12 06:12:29 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T21:12:29Z", "rows_used": 180}
+2026-11-12 06:12:30 RUN S2 E1 H1|haiku|aria|plain|7
+2026-11-12 06:13:42 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T21:13:42Z", "rows_used": 181}
+2026-11-12 06:13:42 RUN S2 E1 H2|opus|seed|plain|7
+2026-11-12 06:14:23 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T21:14:23Z", "rows_used": 182}
+2026-11-12 06:14:23 RUN S2 E1 H2|sonnet|seed|plain|6
+2026-11-12 06:14:56 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T21:14:56Z", "rows_used": 183}
+2026-11-12 06:14:57 RUN S2 E1 H1|sonnet|seed|plain|7
+2026-11-12 06:15:33 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T21:15:33Z", "rows_used": 184}
+2026-11-12 06:15:34 RUN S2 E1 H0|sonnet|seed|plain|7
+2026-11-12 06:16:04 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T21:16:04Z", "rows_used": 185}
+2026-11-12 06:16:04 RUN S2 E1 H0|haiku|seed|plain|6
+2026-11-12 06:19:59 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T21:19:59Z", "rows_used": 186}
+2026-11-12 06:19:59 RUN S2 E1 H0|sonnet|seed|plain|6
+2026-11-12 06:20:31 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T21:20:31Z", "rows_used": 187}
+2026-11-12 06:20:32 RUN S2 E1 H0|opus|seed|plain|7
+2026-11-12 06:21:29 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T21:21:29Z", "rows_used": 188}
+2026-11-12 06:21:30 RUN S2 E1 H2|haiku|seed|plain|6
+2026-11-12 06:22:16 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T21:22:16Z", "rows_used": 189}
+2026-11-12 06:22:17 RUN S2 E1 H2|sonnet|seed|plain|7
+2026-11-12 06:22:48 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T21:22:48Z", "rows_used": 190}
+2026-11-12 06:22:48 RUN S2 E1 H1|opus|seed|plain|6
+2026-11-12 06:23:33 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T21:23:33Z", "rows_used": 191}
+2026-11-12 06:23:33 RUN S2 E1 H2|opus|seed|plain|6
+2026-11-12 06:24:04 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T21:24:04Z", "rows_used": 192}
+2026-11-12 06:24:04 RUN S2 E1 H0|haiku|seed|plain|7
+2026-11-12 06:24:45 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T21:24:45Z", "rows_used": 193}
+2026-11-12 06:24:45 RUN S2 E1 H1|sonnet|seed|plain|6
+2026-11-12 06:25:30 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T21:25:30Z", "rows_used": 194}
+2026-11-12 06:25:31 RUN S2 E1 H1|opus|seed|plain|7
+2026-11-12 06:26:28 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T21:26:28Z", "rows_used": 195}
+2026-11-12 06:26:29 RUN S2 E1 H0|opus|seed|plain|6
+2026-11-12 06:27:13 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T21:27:13Z", "rows_used": 196}
+2026-11-12 06:27:13 RUN S2 E1 H2|haiku|seed|plain|7
+2026-11-12 06:28:04 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T21:28:04Z", "rows_used": 197}
+2026-11-12 06:28:05 RUN S2 E1 H1|haiku|seed|plain|6
+2026-11-12 06:28:59 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-11T21:28:59Z", "rows_used": 198}
+2026-11-12 06:28:59 RUN S2 E1 H1|haiku|seed|plain|7
+2026-11-12 06:30:11 === finished stage=S2 done=34 failed=0 total=117 ===
+2026-11-12 20:35:58 === run_all stage=S2 blocks=E2 simulate=False dryrun=True ===
+2026-11-12 20:35:59 would run H2|sonnet|seed|avx2|1
+2026-11-12 20:35:59 would run H3|opus|aes|avx2|4
+2026-11-12 20:35:59 would run H3|haiku|seed|avx2|1
+2026-11-12 20:35:59 would run H2|haiku|aes|avx2|4
+2026-11-12 20:35:59 would run H2|haiku|seed|avx2|5
+2026-11-12 20:35:59 would run H3|haiku|aes|avx2|3
+2026-11-12 20:35:59 would run H2|opus|seed|avx2|3
+2026-11-12 20:35:59 would run H3|opus|seed|avx2|1
+2026-11-12 20:35:59 would run H3|sonnet|seed|avx2|2
+2026-11-12 20:35:59 would run H2|sonnet|aria|avx2|5
+2026-11-12 20:35:59 would run H3|opus|aes|avx2|3
+2026-11-12 20:35:59 would run H3|sonnet|aria|avx2|5
+2026-11-12 20:35:59 would run H3|opus|aria|avx2|3
+2026-11-12 20:35:59 would run H3|sonnet|aes|avx2|5
+2026-11-12 20:35:59 would run H3|haiku|seed|avx2|5
+2026-11-12 20:35:59 would run H2|sonnet|aria|avx2|3
+2026-11-12 20:35:59 would run H3|opus|aria|avx2|2
+2026-11-12 20:35:59 would run H2|haiku|aes|avx2|3
+2026-11-12 20:35:59 would run H2|haiku|aria|avx2|3
+2026-11-12 20:35:59 would run H3|sonnet|aes|avx2|3
+2026-11-12 20:35:59 would run H2|sonnet|aes|avx2|3
+2026-11-12 20:35:59 would run H3|haiku|aes|avx2|1
+2026-11-12 20:35:59 would run H2|haiku|aes|avx2|2
+2026-11-12 20:35:59 would run H2|opus|seed|avx2|2
+2026-11-12 20:35:59 would run H3|sonnet|seed|avx2|5
+2026-11-12 20:35:59 would run H2|opus|aria|avx2|1
+2026-11-12 20:35:59 would run H2|opus|aria|avx2|4
+2026-11-12 20:35:59 would run H3|opus|aes|avx2|1
+2026-11-12 20:35:59 would run H2|opus|seed|avx2|1
+2026-11-12 20:35:59 would run H2|haiku|aria|avx2|4
+2026-11-12 20:35:59 would run H3|opus|seed|avx2|4
+2026-11-12 20:35:59 would run H3|haiku|aria|avx2|1
+2026-11-12 20:35:59 would run H3|opus|seed|avx2|5
+2026-11-12 20:35:59 would run H2|sonnet|aria|avx2|2
+2026-11-12 20:35:59 would run H2|sonnet|seed|avx2|5
+2026-11-12 20:35:59 would run H2|opus|aria|avx2|3
+2026-11-12 20:35:59 would run H2|haiku|aria|avx2|5
+2026-11-12 20:35:59 would run H2|haiku|aes|avx2|5
+2026-11-12 20:35:59 would run H3|opus|seed|avx2|2
+2026-11-12 20:35:59 would run H3|haiku|aes|avx2|5
+2026-11-12 20:35:59 would run H3|haiku|aes|avx2|4
+2026-11-12 20:35:59 would run H2|sonnet|seed|avx2|2
+2026-11-12 20:35:59 would run H2|haiku|seed|avx2|2
+2026-11-12 20:35:59 would run H3|haiku|aria|avx2|2
+2026-11-12 20:35:59 would run H2|haiku|aria|avx2|2
+2026-11-12 20:35:59 would run H2|haiku|aes|avx2|1
+2026-11-12 20:35:59 would run H2|sonnet|aes|avx2|2
+2026-11-12 20:35:59 would run H2|sonnet|seed|avx2|4
+2026-11-12 20:35:59 would run H2|haiku|seed|avx2|3
+2026-11-12 20:35:59 would run H2|opus|aes|avx2|2
+2026-11-12 20:35:59 would run H3|haiku|aria|avx2|3
+2026-11-12 20:35:59 would run H2|opus|aes|avx2|5
+2026-11-12 20:35:59 would run H3|haiku|aria|avx2|5
+2026-11-12 20:35:59 would run H2|opus|aes|avx2|1
+2026-11-12 20:35:59 would run H2|opus|seed|avx2|4
+2026-11-12 20:35:59 would run H2|sonnet|aria|avx2|4
+2026-11-12 20:35:59 would run H3|opus|aria|avx2|5
+2026-11-12 20:35:59 would run H3|sonnet|aes|avx2|4
+2026-11-12 20:35:59 would run H3|haiku|seed|avx2|4
+2026-11-12 20:35:59 would run H2|opus|aes|avx2|3
+2026-11-12 20:35:59 would run H3|opus|aria|avx2|1
+2026-11-12 20:35:59 would run H2|opus|aria|avx2|5
+2026-11-12 20:35:59 would run H3|sonnet|seed|avx2|1
+2026-11-12 20:35:59 would run H2|sonnet|seed|avx2|3
+2026-11-12 20:35:59 would run H2|opus|seed|avx2|5
+2026-11-12 20:35:59 would run H2|sonnet|aes|avx2|1
+2026-11-12 20:35:59 would run H2|haiku|seed|avx2|1
+2026-11-12 20:35:59 would run H3|opus|aria|avx2|4
+2026-11-12 20:35:59 would run H3|haiku|seed|avx2|3
+2026-11-12 20:35:59 would run H3|sonnet|seed|avx2|4
+2026-11-12 20:36:00 would run H2|sonnet|aria|avx2|1
+2026-11-12 20:36:00 would run H3|opus|seed|avx2|3
+2026-11-12 20:36:00 would run H3|opus|aes|avx2|5
+2026-11-12 20:36:00 would run H3|sonnet|aria|avx2|4
+2026-11-12 20:36:00 would run H3|sonnet|aes|avx2|1
+2026-11-12 20:36:00 would run H3|opus|aes|avx2|2
+2026-11-12 20:36:00 would run H2|haiku|aria|avx2|1
+2026-11-12 20:36:00 would run H3|sonnet|aes|avx2|2
+2026-11-12 20:36:00 would run H2|haiku|seed|avx2|4
+2026-11-12 20:36:00 would run H3|sonnet|seed|avx2|3
+2026-11-12 20:36:00 would run H3|haiku|seed|avx2|2
+2026-11-12 20:36:00 would run H2|opus|aes|avx2|4
+2026-11-12 20:36:00 would run H3|sonnet|aria|avx2|2
+2026-11-12 20:36:00 would run H2|opus|aria|avx2|2
+2026-11-12 20:36:00 would run H3|haiku|aes|avx2|2
+2026-11-12 20:36:00 would run H3|sonnet|aria|avx2|3
+2026-11-12 20:36:00 would run H2|sonnet|aes|avx2|4
+2026-11-12 20:36:00 would run H3|haiku|aria|avx2|4
+2026-11-12 20:36:00 would run H2|sonnet|aes|avx2|5
+2026-11-12 20:36:00 would run H3|sonnet|aria|avx2|1
+2026-11-12 20:36:00 === finished stage=S2 done=90 failed=0 total=90 ===
+2026-11-12 20:36:00 === run_all stage=S2 blocks=E2 simulate=False dryrun=True ===
+2026-11-12 20:36:00 would run H2|sonnet|seed|avx2|1
+2026-11-12 20:36:00 would run H3|opus|aes|avx2|4
+2026-11-12 20:36:00 would run H3|haiku|seed|avx2|1
+2026-11-12 20:36:00 would run H2|haiku|aes|avx2|4
+2026-11-12 20:36:00 would run H2|haiku|seed|avx2|5
+2026-11-12 20:36:00 would run H3|haiku|aes|avx2|3
+2026-11-12 20:36:00 would run H2|opus|seed|avx2|3
+2026-11-12 20:36:00 would run H3|opus|seed|avx2|1
+2026-11-12 20:36:00 would run H3|sonnet|seed|avx2|2
+2026-11-12 20:36:00 would run H2|sonnet|aria|avx2|5
+2026-11-12 20:36:00 would run H3|opus|aes|avx2|3
+2026-11-12 20:36:00 would run H3|sonnet|aria|avx2|5
+2026-11-12 20:36:00 would run H3|opus|aria|avx2|3
+2026-11-12 20:36:00 would run H3|sonnet|aes|avx2|5
+2026-11-12 20:36:00 would run H3|haiku|seed|avx2|5
+2026-11-12 20:36:00 would run H2|sonnet|aria|avx2|3
+2026-11-12 20:36:00 would run H3|opus|aria|avx2|2
+2026-11-12 20:36:00 would run H2|haiku|aes|avx2|3
+2026-11-12 20:36:00 would run H2|haiku|aria|avx2|3
+2026-11-12 20:36:00 would run H3|sonnet|aes|avx2|3
+2026-11-12 20:36:00 would run H2|sonnet|aes|avx2|3
+2026-11-12 20:36:00 would run H3|haiku|aes|avx2|1
+2026-11-12 20:36:00 would run H2|haiku|aes|avx2|2
+2026-11-12 20:36:00 would run H2|opus|seed|avx2|2
+2026-11-12 20:36:00 would run H3|sonnet|seed|avx2|5
+2026-11-12 20:36:00 would run H2|opus|aria|avx2|1
+2026-11-12 20:36:00 would run H2|opus|aria|avx2|4
+2026-11-12 20:36:00 would run H3|opus|aes|avx2|1
+2026-11-12 20:36:00 would run H2|opus|seed|avx2|1
+2026-11-12 20:36:00 would run H2|haiku|aria|avx2|4
+2026-11-12 20:36:00 would run H3|opus|seed|avx2|4
+2026-11-12 20:36:00 would run H3|haiku|aria|avx2|1
+2026-11-12 20:36:00 would run H3|opus|seed|avx2|5
+2026-11-12 20:36:00 would run H2|sonnet|aria|avx2|2
+2026-11-12 20:36:00 would run H2|sonnet|seed|avx2|5
+2026-11-12 20:36:00 would run H2|opus|aria|avx2|3
+2026-11-12 20:36:00 would run H2|haiku|aria|avx2|5
+2026-11-12 20:36:00 would run H2|haiku|aes|avx2|5
+2026-11-12 20:36:00 would run H3|opus|seed|avx2|2
+2026-11-12 20:36:00 would run H3|haiku|aes|avx2|5
+2026-11-12 20:36:00 would run H3|haiku|aes|avx2|4
+2026-11-12 20:36:00 would run H2|sonnet|seed|avx2|2
+2026-11-12 20:36:00 would run H2|haiku|seed|avx2|2
+2026-11-12 20:36:00 would run H3|haiku|aria|avx2|2
+2026-11-12 20:36:00 would run H2|haiku|aria|avx2|2
+2026-11-12 20:36:00 would run H2|haiku|aes|avx2|1
+2026-11-12 20:36:00 would run H2|sonnet|aes|avx2|2
+2026-11-12 20:36:00 would run H2|sonnet|seed|avx2|4
+2026-11-12 20:36:00 would run H2|haiku|seed|avx2|3
+2026-11-12 20:36:00 would run H2|opus|aes|avx2|2
+2026-11-12 20:36:00 would run H3|haiku|aria|avx2|3
+2026-11-12 20:36:00 would run H2|opus|aes|avx2|5
+2026-11-12 20:36:00 would run H3|haiku|aria|avx2|5
+2026-11-12 20:36:00 would run H2|opus|aes|avx2|1
+2026-11-12 20:36:00 would run H2|opus|seed|avx2|4
+2026-11-12 20:36:00 would run H2|sonnet|aria|avx2|4
+2026-11-12 20:36:00 would run H3|opus|aria|avx2|5
+2026-11-12 20:36:00 would run H3|sonnet|aes|avx2|4
+2026-11-12 20:36:00 would run H3|haiku|seed|avx2|4
+2026-11-12 20:36:00 would run H2|opus|aes|avx2|3
+2026-11-12 20:36:00 would run H3|opus|aria|avx2|1
+2026-11-12 20:36:01 would run H2|opus|aria|avx2|5
+2026-11-12 20:36:01 would run H3|sonnet|seed|avx2|1
+2026-11-12 20:36:01 would run H2|sonnet|seed|avx2|3
+2026-11-12 20:36:01 would run H2|opus|seed|avx2|5
+2026-11-12 20:36:01 would run H2|sonnet|aes|avx2|1
+2026-11-12 20:36:01 would run H2|haiku|seed|avx2|1
+2026-11-12 20:36:01 would run H3|opus|aria|avx2|4
+2026-11-12 20:36:01 would run H3|haiku|seed|avx2|3
+2026-11-12 20:36:01 would run H3|sonnet|seed|avx2|4
+2026-11-12 20:36:01 would run H2|sonnet|aria|avx2|1
+2026-11-12 20:36:01 would run H3|opus|seed|avx2|3
+2026-11-12 20:36:01 would run H3|opus|aes|avx2|5
+2026-11-12 20:36:01 would run H3|sonnet|aria|avx2|4
+2026-11-12 20:36:01 would run H3|sonnet|aes|avx2|1
+2026-11-12 20:36:01 would run H3|opus|aes|avx2|2
+2026-11-12 20:36:01 would run H2|haiku|aria|avx2|1
+2026-11-12 20:36:01 would run H3|sonnet|aes|avx2|2
+2026-11-12 20:36:01 would run H2|haiku|seed|avx2|4
+2026-11-12 20:36:01 would run H3|sonnet|seed|avx2|3
+2026-11-12 20:36:01 would run H3|haiku|seed|avx2|2
+2026-11-12 20:36:01 would run H2|opus|aes|avx2|4
+2026-11-12 20:36:01 would run H3|sonnet|aria|avx2|2
+2026-11-12 20:36:01 would run H2|opus|aria|avx2|2
+2026-11-12 20:36:01 would run H3|haiku|aes|avx2|2
+2026-11-12 20:36:01 would run H3|sonnet|aria|avx2|3
+2026-11-12 20:36:01 would run H2|sonnet|aes|avx2|4
+2026-11-12 20:36:01 would run H3|haiku|aria|avx2|4
+2026-11-12 20:36:01 would run H2|sonnet|aes|avx2|5
+2026-11-12 20:36:01 would run H3|sonnet|aria|avx2|1
+2026-11-12 20:36:01 === finished stage=S2 done=90 failed=0 total=90 ===
+2026-11-12 20:45:20 === run_all stage=S2 blocks=E2 simulate=False dryrun=False ===
+2026-11-12 20:45:20 [G5] {"gate": "G5", "n_override": null, "needed": 0.009090909090909092, "available": 0.89, "runs_left": 90, "rate_per_run": 0.00010101010101010102, "evaluated_at": "2026-11-12T11:45:20Z", "rows_used": 194}
+2026-11-12 20:45:20 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T11:45:20Z", "rows_used": 202}
+2026-11-12 20:45:21 RUN S2 E2 H2|sonnet|seed|avx2|1
+2026-11-12 20:46:18 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T11:46:18Z", "rows_used": 203}
+2026-11-12 20:46:18 RUN S2 E2 H3|opus|aes|avx2|4
+2026-11-12 20:51:45 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T11:51:45Z", "rows_used": 204}
+2026-11-12 20:51:46 RUN S2 E2 H3|haiku|seed|avx2|1
+2026-11-12 20:53:45 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T11:53:45Z", "rows_used": 205}
+2026-11-12 20:53:46 RUN S2 E2 H2|haiku|aes|avx2|4
+2026-11-12 20:55:35 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T11:55:35Z", "rows_used": 206}
+2026-11-12 20:55:35 RUN S2 E2 H2|haiku|seed|avx2|5
+2026-11-12 20:57:28 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T11:57:28Z", "rows_used": 207}
+2026-11-12 20:57:29 RUN S2 E2 H3|haiku|aes|avx2|3
+2026-11-12 21:04:57 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T12:04:57Z", "rows_used": 208}
+2026-11-12 21:04:58 RUN S2 E2 H2|opus|seed|avx2|3
+2026-11-12 21:08:18 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T12:08:18Z", "rows_used": 209}
+2026-11-12 21:08:18 RUN S2 E2 H3|opus|seed|avx2|1
+2026-11-12 21:11:17 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T12:11:17Z", "rows_used": 210}
+2026-11-12 21:11:17 RUN S2 E2 H3|sonnet|seed|avx2|2
+2026-11-12 21:12:15 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T12:12:15Z", "rows_used": 211}
+2026-11-12 21:12:15 RUN S2 E2 H2|sonnet|aria|avx2|5
+2026-11-12 21:16:03 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T12:16:03Z", "rows_used": 212}
+2026-11-12 21:16:03 RUN S2 E2 H3|opus|aes|avx2|3
+2026-11-12 21:22:36 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T12:22:36Z", "rows_used": 213}
+2026-11-12 21:22:36 RUN S2 E2 H3|sonnet|aria|avx2|5
+2026-11-12 21:24:08 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T12:24:08Z", "rows_used": 214}
+2026-11-12 21:24:09 RUN S2 E2 H3|opus|aria|avx2|3
+2026-11-12 21:32:57 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T12:32:57Z", "rows_used": 215}
+2026-11-12 21:32:58 RUN S2 E2 H3|sonnet|aes|avx2|5
+2026-11-12 21:38:07 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T12:38:07Z", "rows_used": 216}
+2026-11-12 21:38:07 RUN S2 E2 H3|haiku|seed|avx2|5
+2026-11-12 21:40:06 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T12:40:06Z", "rows_used": 217}
+2026-11-12 21:40:06 RUN S2 E2 H2|sonnet|aria|avx2|3
+2026-11-12 21:44:25 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T12:44:25Z", "rows_used": 218}
+2026-11-12 21:44:25 RUN S2 E2 H3|opus|aria|avx2|2
+2026-11-12 21:49:57 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T12:49:57Z", "rows_used": 219}
+2026-11-12 21:49:57 RUN S2 E2 H2|haiku|aes|avx2|3
+2026-11-12 21:51:47 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T12:51:47Z", "rows_used": 220}
+2026-11-12 21:51:48 RUN S2 E2 H2|haiku|aria|avx2|3
+2026-11-12 21:54:15 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T12:54:15Z", "rows_used": 221}
+2026-11-12 21:54:15 RUN S2 E2 H3|sonnet|aes|avx2|3
+2026-11-12 21:56:36 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T12:56:36Z", "rows_used": 222}
+2026-11-12 21:56:37 RUN S2 E2 H2|sonnet|aes|avx2|3
+2026-11-12 21:59:10 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T12:59:10Z", "rows_used": 223}
+2026-11-12 21:59:10 RUN S2 E2 H3|haiku|aes|avx2|1
+2026-11-12 22:02:08 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T13:02:08Z", "rows_used": 224}
+2026-11-12 22:02:08 RUN S2 E2 H2|haiku|aes|avx2|2
+2026-11-12 22:04:14 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T13:04:14Z", "rows_used": 225}
+2026-11-12 22:04:14 RUN S2 E2 H2|opus|seed|avx2|2
+2026-11-12 22:10:52 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T13:10:52Z", "rows_used": 226}
+2026-11-12 22:10:52 RUN S2 E2 H3|sonnet|seed|avx2|5
+2026-11-12 22:12:18 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T13:12:18Z", "rows_used": 227}
+2026-11-12 22:12:18 RUN S2 E2 H2|opus|aria|avx2|1
+2026-11-12 22:22:21 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T13:22:21Z", "rows_used": 228}
+2026-11-12 22:22:21 RUN S2 E2 H2|opus|aria|avx2|4
+2026-11-12 22:33:21 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T13:33:21Z", "rows_used": 229}
+2026-11-12 22:33:22 RUN S2 E2 H3|opus|aes|avx2|1
+2026-11-12 22:38:03 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T13:38:03Z", "rows_used": 230}
+2026-11-12 22:38:04 RUN S2 E2 H2|opus|seed|avx2|1
+2026-11-12 22:46:19 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T13:46:19Z", "rows_used": 231}
+2026-11-12 22:46:20 RUN S2 E2 H2|haiku|aria|avx2|4
+2026-11-12 22:48:11 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T13:48:11Z", "rows_used": 232}
+2026-11-12 22:48:11 RUN S2 E2 H3|opus|seed|avx2|4
+2026-11-12 22:52:34 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T13:52:34Z", "rows_used": 233}
+2026-11-12 22:52:35 RUN S2 E2 H3|haiku|aria|avx2|1
+2026-11-12 23:07:35 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T14:07:35Z", "rows_used": 234}
+2026-11-12 23:07:35 RUN S2 E2 H3|opus|seed|avx2|5
+2026-11-12 23:13:58 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T14:13:58Z", "rows_used": 235}
+2026-11-12 23:13:59 RUN S2 E2 H2|sonnet|aria|avx2|2
+2026-11-12 23:17:21 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T14:17:21Z", "rows_used": 236}
+2026-11-12 23:17:22 RUN S2 E2 H2|sonnet|seed|avx2|5
+2026-11-12 23:18:23 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T14:18:23Z", "rows_used": 237}
+2026-11-12 23:18:23 RUN S2 E2 H2|opus|aria|avx2|3
+2026-11-12 23:28:15 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T14:28:15Z", "rows_used": 238}
+2026-11-12 23:28:15 RUN S2 E2 H2|haiku|aria|avx2|5
+2026-11-12 23:29:45 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T14:29:45Z", "rows_used": 239}
+2026-11-12 23:29:45 RUN S2 E2 H2|haiku|aes|avx2|5
+2026-11-12 23:32:16 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T14:32:16Z", "rows_used": 240}
+2026-11-12 23:32:16 RUN S2 E2 H3|opus|seed|avx2|2
+2026-11-12 23:38:27 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T14:38:27Z", "rows_used": 241}
+2026-11-12 23:38:28 RUN S2 E2 H3|haiku|aes|avx2|5
+2026-11-12 23:42:05 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T14:42:05Z", "rows_used": 242}
+2026-11-12 23:42:06 RUN S2 E2 H3|haiku|aes|avx2|4
+2026-11-12 23:49:04 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T14:49:04Z", "rows_used": 243}
+2026-11-12 23:49:04 RUN S2 E2 H2|sonnet|seed|avx2|2
+2026-11-12 23:50:07 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T14:50:07Z", "rows_used": 244}
+2026-11-12 23:50:07 RUN S2 E2 H2|haiku|seed|avx2|2
+2026-11-12 23:51:49 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T14:51:49Z", "rows_used": 245}
+2026-11-12 23:51:49 RUN S2 E2 H3|haiku|aria|avx2|2
+2026-11-12 23:55:35 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T14:55:35Z", "rows_used": 246}
+2026-11-12 23:55:35 RUN S2 E2 H2|haiku|aria|avx2|2
+2026-11-12 23:57:30 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T14:57:30Z", "rows_used": 247}
+2026-11-12 23:57:30 RUN S2 E2 H2|haiku|aes|avx2|1
+2026-11-12 23:59:35 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T14:59:35Z", "rows_used": 248}
+2026-11-12 23:59:35 RUN S2 E2 H2|sonnet|aes|avx2|2
+2026-11-13 00:00:59 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T15:00:59Z", "rows_used": 249}
+2026-11-13 00:01:00 RUN S2 E2 H2|sonnet|seed|avx2|4
+2026-11-13 00:02:05 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T15:02:05Z", "rows_used": 250}
+2026-11-13 00:02:05 RUN S2 E2 H2|haiku|seed|avx2|3
+2026-11-13 00:05:52 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T15:05:52Z", "rows_used": 251}
+2026-11-13 00:05:52 RUN S2 E2 H2|opus|aes|avx2|2
+2026-11-13 00:21:39 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T15:21:39Z", "rows_used": 252}
+2026-11-13 00:21:39 RUN S2 E2 H3|haiku|aria|avx2|3
+2026-11-13 00:25:46 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T15:25:46Z", "rows_used": 253}
+2026-11-13 00:25:46 RUN S2 E2 H2|opus|aes|avx2|5
+2026-11-13 00:32:26 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T15:32:26Z", "rows_used": 254}
+2026-11-13 00:32:27 RUN S2 E2 H3|haiku|aria|avx2|5
+2026-11-13 00:35:21 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T15:35:21Z", "rows_used": 255}
+2026-11-13 00:35:21 RUN S2 E2 H2|opus|aes|avx2|1
+2026-11-13 00:41:21 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T15:41:21Z", "rows_used": 256}
+2026-11-13 00:41:21 RUN S2 E2 H2|opus|seed|avx2|4
+2026-11-13 00:49:44 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T15:49:44Z", "rows_used": 257}
+2026-11-13 00:49:45 RUN S2 E2 H2|sonnet|aria|avx2|4
+2026-11-13 00:52:41 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T15:52:41Z", "rows_used": 258}
+2026-11-13 00:52:41 RUN S2 E2 H3|opus|aria|avx2|5
+2026-11-13 01:04:07 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T16:04:07Z", "rows_used": 259}
+2026-11-13 01:04:07 RUN S2 E2 H3|sonnet|aes|avx2|4
+2026-11-13 01:06:16 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T16:06:16Z", "rows_used": 260}
+2026-11-13 01:06:16 RUN S2 E2 H3|haiku|seed|avx2|4
+2026-11-13 01:08:22 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T16:08:22Z", "rows_used": 261}
+2026-11-13 01:08:22 RUN S2 E2 H2|opus|aes|avx2|3
+2026-11-13 01:17:45 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T16:17:45Z", "rows_used": 262}
+2026-11-13 01:17:46 RUN S2 E2 H3|opus|aria|avx2|1
+2026-11-13 01:23:18 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T16:23:18Z", "rows_used": 263}
+2026-11-13 01:23:18 RUN S2 E2 H2|opus|aria|avx2|5
+2026-11-13 01:35:27 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T16:35:27Z", "rows_used": 264}
+2026-11-13 01:35:27 RUN S2 E2 H3|sonnet|seed|avx2|1
+2026-11-13 01:36:30 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T16:36:30Z", "rows_used": 265}
+2026-11-13 01:36:31 RUN S2 E2 H2|sonnet|seed|avx2|3
+2026-11-13 01:37:34 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T16:37:34Z", "rows_used": 266}
+2026-11-13 01:37:34 RUN S2 E2 H2|opus|seed|avx2|5
+2026-11-13 01:42:38 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T16:42:38Z", "rows_used": 267}
+2026-11-13 01:42:39 RUN S2 E2 H2|sonnet|aes|avx2|1
+2026-11-13 01:45:11 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T16:45:11Z", "rows_used": 268}
+2026-11-13 01:45:12 RUN S2 E2 H2|haiku|seed|avx2|1
+2026-11-13 01:46:38 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T16:46:38Z", "rows_used": 269}
+2026-11-13 01:46:38 RUN S2 E2 H3|opus|aria|avx2|4
+2026-11-13 01:55:31 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T16:55:31Z", "rows_used": 270}
+2026-11-13 01:55:31 RUN S2 E2 H3|haiku|seed|avx2|3
+2026-11-13 01:58:22 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T16:58:22Z", "rows_used": 271}
+2026-11-13 01:58:23 RUN S2 E2 H3|sonnet|seed|avx2|4
+2026-11-13 01:59:17 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T16:59:17Z", "rows_used": 272}
+2026-11-13 01:59:18 RUN S2 E2 H2|sonnet|aria|avx2|1
+2026-11-13 02:02:28 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T17:02:28Z", "rows_used": 273}
+2026-11-13 02:02:28 RUN S2 E2 H3|opus|seed|avx2|3
+2026-11-13 02:11:45 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T17:11:45Z", "rows_used": 274}
+2026-11-13 02:11:46 RUN S2 E2 H3|opus|aes|avx2|5
+2026-11-13 02:16:08 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T17:16:08Z", "rows_used": 275}
+2026-11-13 02:16:08 RUN S2 E2 H3|sonnet|aria|avx2|4
+2026-11-13 02:20:52 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T17:20:52Z", "rows_used": 276}
+2026-11-13 02:20:52 RUN S2 E2 H3|sonnet|aes|avx2|1
+2026-11-13 02:24:19 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T17:24:19Z", "rows_used": 277}
+2026-11-13 02:24:19 RUN S2 E2 H3|opus|aes|avx2|2
+2026-11-13 02:30:01 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T17:30:01Z", "rows_used": 278}
+2026-11-13 02:30:02 RUN S2 E2 H2|haiku|aria|avx2|1
+2026-11-13 02:32:34 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T17:32:34Z", "rows_used": 279}
+2026-11-13 02:32:35 RUN S2 E2 H3|sonnet|aes|avx2|2
+2026-11-13 02:35:39 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T17:35:39Z", "rows_used": 280}
+2026-11-13 02:35:39 RUN S2 E2 H2|haiku|seed|avx2|4
+2026-11-13 02:37:20 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T17:37:20Z", "rows_used": 281}
+2026-11-13 02:37:21 RUN S2 E2 H3|sonnet|seed|avx2|3
+2026-11-13 02:38:21 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T17:38:21Z", "rows_used": 282}
+2026-11-13 02:38:22 RUN S2 E2 H3|haiku|seed|avx2|2
+2026-11-13 02:40:17 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T17:40:17Z", "rows_used": 283}
+2026-11-13 02:40:17 RUN S2 E2 H2|opus|aes|avx2|4
+2026-11-13 02:45:40 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T17:45:40Z", "rows_used": 284}
+2026-11-13 02:45:40 RUN S2 E2 H3|sonnet|aria|avx2|2
+2026-11-13 02:52:58 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T17:52:57Z", "rows_used": 285}
+2026-11-13 02:52:58 RUN S2 E2 H2|opus|aria|avx2|2
+2026-11-13 03:01:14 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T18:01:14Z", "rows_used": 286}
+2026-11-13 03:01:14 RUN S2 E2 H3|haiku|aes|avx2|2
+2026-11-13 03:03:48 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T18:03:48Z", "rows_used": 287}
+2026-11-13 03:03:49 RUN S2 E2 H3|sonnet|aria|avx2|3
+2026-11-13 03:07:18 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T18:07:18Z", "rows_used": 288}
+2026-11-13 03:07:19 RUN S2 E2 H2|sonnet|aes|avx2|4
+2026-11-13 03:08:17 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T18:08:17Z", "rows_used": 289}
+2026-11-13 03:08:17 RUN S2 E2 H3|haiku|aria|avx2|4
+2026-11-13 03:10:36 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T18:10:36Z", "rows_used": 290}
+2026-11-13 03:10:36 RUN S2 E2 H2|sonnet|aes|avx2|5
+2026-11-13 03:12:40 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-12T18:12:40Z", "rows_used": 291}
+2026-11-13 03:12:40 RUN S2 E2 H3|sonnet|aria|avx2|1
+2026-11-13 03:17:09 === finished stage=S2 done=90 failed=0 total=90 ===
+2026-11-28 02:10:38 === run_all stage=S3 blocks= simulate=False dryrun=True ===
+2026-11-28 02:10:40 would run H2|sonnet|seed|masked|1
+2026-11-28 02:10:40 would run H4|opus|aes|masked|4
+2026-11-28 02:10:40 would run H4|haiku|seed|masked|1
+2026-11-28 02:10:40 would run H2|haiku|aes|masked|4
+2026-11-28 02:10:40 would run H2|haiku|seed|masked|5
+2026-11-28 02:10:40 would run H4|haiku|aes|masked|3
+2026-11-28 02:10:40 would run H2|opus|seed|masked|3
+2026-11-28 02:10:40 would run H4|opus|seed|masked|1
+2026-11-28 02:10:40 would run H4|sonnet|seed|masked|2
+2026-11-28 02:10:40 would run H2|sonnet|aria|masked|5
+2026-11-28 02:10:40 would run H4|opus|aes|masked|3
+2026-11-28 02:10:40 would run H4|sonnet|aria|masked|5
+2026-11-28 02:10:40 would run H4|opus|aria|masked|3
+2026-11-28 02:10:40 would run H4|sonnet|aes|masked|5
+2026-11-28 02:10:40 would run H4|haiku|seed|masked|5
+2026-11-28 02:10:40 would run H2|sonnet|aria|masked|3
+2026-11-28 02:10:40 would run H4|opus|aria|masked|2
+2026-11-28 02:10:40 would run H2|haiku|aes|masked|3
+2026-11-28 02:10:40 would run H2|haiku|aria|masked|3
+2026-11-28 02:10:40 would run H4|sonnet|aes|masked|3
+2026-11-28 02:10:40 would run H2|sonnet|aes|masked|3
+2026-11-28 02:10:40 would run H4|haiku|aes|masked|1
+2026-11-28 02:10:40 would run H2|haiku|aes|masked|2
+2026-11-28 02:10:40 would run H2|opus|seed|masked|2
+2026-11-28 02:10:40 would run H4|sonnet|seed|masked|5
+2026-11-28 02:10:40 would run H2|opus|aria|masked|1
+2026-11-28 02:10:40 would run H2|opus|aria|masked|4
+2026-11-28 02:10:40 would run H4|opus|aes|masked|1
+2026-11-28 02:10:40 would run H2|opus|seed|masked|1
+2026-11-28 02:10:40 would run H2|haiku|aria|masked|4
+2026-11-28 02:10:40 would run H4|opus|seed|masked|4
+2026-11-28 02:10:40 would run H4|haiku|aria|masked|1
+2026-11-28 02:10:40 would run H4|opus|seed|masked|5
+2026-11-28 02:10:40 would run H2|sonnet|aria|masked|2
+2026-11-28 02:10:40 would run H2|sonnet|seed|masked|5
+2026-11-28 02:10:40 would run H2|opus|aria|masked|3
+2026-11-28 02:10:40 would run H2|haiku|aria|masked|5
+2026-11-28 02:10:40 would run H2|haiku|aes|masked|5
+2026-11-28 02:10:40 would run H4|opus|seed|masked|2
+2026-11-28 02:10:40 would run H4|haiku|aes|masked|5
+2026-11-28 02:10:40 would run H4|haiku|aes|masked|4
+2026-11-28 02:10:40 would run H2|sonnet|seed|masked|2
+2026-11-28 02:10:40 would run H2|haiku|seed|masked|2
+2026-11-28 02:10:40 would run H4|haiku|aria|masked|2
+2026-11-28 02:10:40 would run H2|haiku|aria|masked|2
+2026-11-28 02:10:40 would run H2|haiku|aes|masked|1
+2026-11-28 02:10:41 would run H2|sonnet|aes|masked|2
+2026-11-28 02:10:41 would run H2|sonnet|seed|masked|4
+2026-11-28 02:10:41 would run H2|haiku|seed|masked|3
+2026-11-28 02:10:41 would run H2|opus|aes|masked|2
+2026-11-28 02:10:41 would run H4|haiku|aria|masked|3
+2026-11-28 02:10:41 would run H2|opus|aes|masked|5
+2026-11-28 02:10:41 would run H4|haiku|aria|masked|5
+2026-11-28 02:10:41 would run H2|opus|aes|masked|1
+2026-11-28 02:10:41 would run H2|opus|seed|masked|4
+2026-11-28 02:10:41 would run H2|sonnet|aria|masked|4
+2026-11-28 02:10:41 would run H4|opus|aria|masked|5
+2026-11-28 02:10:41 would run H4|sonnet|aes|masked|4
+2026-11-28 02:10:41 would run H4|haiku|seed|masked|4
+2026-11-28 02:10:41 would run H2|opus|aes|masked|3
+2026-11-28 02:10:41 would run H4|opus|aria|masked|1
+2026-11-28 02:10:41 would run H2|opus|aria|masked|5
+2026-11-28 02:10:41 would run H4|sonnet|seed|masked|1
+2026-11-28 02:10:41 would run H2|sonnet|seed|masked|3
+2026-11-28 02:10:41 would run H2|opus|seed|masked|5
+2026-11-28 02:10:41 would run H2|sonnet|aes|masked|1
+2026-11-28 02:10:41 would run H2|haiku|seed|masked|1
+2026-11-28 02:10:41 would run H4|opus|aria|masked|4
+2026-11-28 02:10:41 would run H4|haiku|seed|masked|3
+2026-11-28 02:10:41 would run H4|sonnet|seed|masked|4
+2026-11-28 02:10:41 would run H2|sonnet|aria|masked|1
+2026-11-28 02:10:41 would run H4|opus|seed|masked|3
+2026-11-28 02:10:41 would run H4|opus|aes|masked|5
+2026-11-28 02:10:41 would run H4|sonnet|aria|masked|4
+2026-11-28 02:10:41 would run H4|sonnet|aes|masked|1
+2026-11-28 02:10:41 would run H4|opus|aes|masked|2
+2026-11-28 02:10:41 would run H2|haiku|aria|masked|1
+2026-11-28 02:10:41 would run H4|sonnet|aes|masked|2
+2026-11-28 02:10:41 would run H2|haiku|seed|masked|4
+2026-11-28 02:10:41 would run H4|sonnet|seed|masked|3
+2026-11-28 02:10:41 would run H4|haiku|seed|masked|2
+2026-11-28 02:10:41 would run H2|opus|aes|masked|4
+2026-11-28 02:10:41 would run H4|sonnet|aria|masked|2
+2026-11-28 02:10:41 would run H2|opus|aria|masked|2
+2026-11-28 02:10:41 would run H4|haiku|aes|masked|2
+2026-11-28 02:10:41 would run H4|sonnet|aria|masked|3
+2026-11-28 02:10:41 would run H2|sonnet|aes|masked|4
+2026-11-28 02:10:41 would run H4|haiku|aria|masked|4
+2026-11-28 02:10:41 would run H2|sonnet|aes|masked|5
+2026-11-28 02:10:41 would run H4|sonnet|aria|masked|1
+2026-11-28 02:10:41 === finished stage=S3 done=90 failed=0 total=90 ===
+2026-11-28 02:10:41 === run_all stage=S3 blocks= simulate=False dryrun=True ===
+2026-11-28 02:10:43 would run H2|sonnet|seed|masked|1
+2026-11-28 02:10:43 would run H4|opus|aes|masked|4
+2026-11-28 02:10:43 would run H4|haiku|seed|masked|1
+2026-11-28 02:10:43 would run H2|haiku|aes|masked|4
+2026-11-28 02:10:43 would run H2|haiku|seed|masked|5
+2026-11-28 02:10:43 would run H4|haiku|aes|masked|3
+2026-11-28 02:10:43 would run H2|opus|seed|masked|3
+2026-11-28 02:10:43 would run H4|opus|seed|masked|1
+2026-11-28 02:10:43 would run H4|sonnet|seed|masked|2
+2026-11-28 02:10:43 would run H2|sonnet|aria|masked|5
+2026-11-28 02:10:43 would run H4|opus|aes|masked|3
+2026-11-28 02:10:43 would run H4|sonnet|aria|masked|5
+2026-11-28 02:10:43 would run H4|opus|aria|masked|3
+2026-11-28 02:10:43 would run H4|sonnet|aes|masked|5
+2026-11-28 02:10:43 would run H4|haiku|seed|masked|5
+2026-11-28 02:10:43 would run H2|sonnet|aria|masked|3
+2026-11-28 02:10:43 would run H4|opus|aria|masked|2
+2026-11-28 02:10:43 would run H2|haiku|aes|masked|3
+2026-11-28 02:10:43 would run H2|haiku|aria|masked|3
+2026-11-28 02:10:43 would run H4|sonnet|aes|masked|3
+2026-11-28 02:10:43 would run H2|sonnet|aes|masked|3
+2026-11-28 02:10:43 would run H4|haiku|aes|masked|1
+2026-11-28 02:10:43 would run H2|haiku|aes|masked|2
+2026-11-28 02:10:43 would run H2|opus|seed|masked|2
+2026-11-28 02:10:43 would run H4|sonnet|seed|masked|5
+2026-11-28 02:10:43 would run H2|opus|aria|masked|1
+2026-11-28 02:10:43 would run H2|opus|aria|masked|4
+2026-11-28 02:10:43 would run H4|opus|aes|masked|1
+2026-11-28 02:10:43 would run H2|opus|seed|masked|1
+2026-11-28 02:10:43 would run H2|haiku|aria|masked|4
+2026-11-28 02:10:43 would run H4|opus|seed|masked|4
+2026-11-28 02:10:43 would run H4|haiku|aria|masked|1
+2026-11-28 02:10:43 would run H4|opus|seed|masked|5
+2026-11-28 02:10:43 would run H2|sonnet|aria|masked|2
+2026-11-28 02:10:43 would run H2|sonnet|seed|masked|5
+2026-11-28 02:10:43 would run H2|opus|aria|masked|3
+2026-11-28 02:10:43 would run H2|haiku|aria|masked|5
+2026-11-28 02:10:43 would run H2|haiku|aes|masked|5
+2026-11-28 02:10:43 would run H4|opus|seed|masked|2
+2026-11-28 02:10:43 would run H4|haiku|aes|masked|5
+2026-11-28 02:10:43 would run H4|haiku|aes|masked|4
+2026-11-28 02:10:43 would run H2|sonnet|seed|masked|2
+2026-11-28 02:10:43 would run H2|haiku|seed|masked|2
+2026-11-28 02:10:43 would run H4|haiku|aria|masked|2
+2026-11-28 02:10:43 would run H2|haiku|aria|masked|2
+2026-11-28 02:10:43 would run H2|haiku|aes|masked|1
+2026-11-28 02:10:43 would run H2|sonnet|aes|masked|2
+2026-11-28 02:10:43 would run H2|sonnet|seed|masked|4
+2026-11-28 02:10:43 would run H2|haiku|seed|masked|3
+2026-11-28 02:10:43 would run H2|opus|aes|masked|2
+2026-11-28 02:10:43 would run H4|haiku|aria|masked|3
+2026-11-28 02:10:43 would run H2|opus|aes|masked|5
+2026-11-28 02:10:43 would run H4|haiku|aria|masked|5
+2026-11-28 02:10:43 would run H2|opus|aes|masked|1
+2026-11-28 02:10:43 would run H2|opus|seed|masked|4
+2026-11-28 02:10:44 would run H2|sonnet|aria|masked|4
+2026-11-28 02:10:44 would run H4|opus|aria|masked|5
+2026-11-28 02:10:44 would run H4|sonnet|aes|masked|4
+2026-11-28 02:10:44 would run H4|haiku|seed|masked|4
+2026-11-28 02:10:44 would run H2|opus|aes|masked|3
+2026-11-28 02:10:44 would run H4|opus|aria|masked|1
+2026-11-28 02:10:44 would run H2|opus|aria|masked|5
+2026-11-28 02:10:44 would run H4|sonnet|seed|masked|1
+2026-11-28 02:10:44 would run H2|sonnet|seed|masked|3
+2026-11-28 02:10:44 would run H2|opus|seed|masked|5
+2026-11-28 02:10:44 would run H2|sonnet|aes|masked|1
+2026-11-28 02:10:44 would run H2|haiku|seed|masked|1
+2026-11-28 02:10:44 would run H4|opus|aria|masked|4
+2026-11-28 02:10:44 would run H4|haiku|seed|masked|3
+2026-11-28 02:10:44 would run H4|sonnet|seed|masked|4
+2026-11-28 02:10:44 would run H2|sonnet|aria|masked|1
+2026-11-28 02:10:44 would run H4|opus|seed|masked|3
+2026-11-28 02:10:44 would run H4|opus|aes|masked|5
+2026-11-28 02:10:44 would run H4|sonnet|aria|masked|4
+2026-11-28 02:10:44 would run H4|sonnet|aes|masked|1
+2026-11-28 02:10:44 would run H4|opus|aes|masked|2
+2026-11-28 02:10:44 would run H2|haiku|aria|masked|1
+2026-11-28 02:10:44 would run H4|sonnet|aes|masked|2
+2026-11-28 02:10:44 would run H2|haiku|seed|masked|4
+2026-11-28 02:10:44 would run H4|sonnet|seed|masked|3
+2026-11-28 02:10:44 would run H4|haiku|seed|masked|2
+2026-11-28 02:10:44 would run H2|opus|aes|masked|4
+2026-11-28 02:10:44 would run H4|sonnet|aria|masked|2
+2026-11-28 02:10:44 would run H2|opus|aria|masked|2
+2026-11-28 02:10:44 would run H4|haiku|aes|masked|2
+2026-11-28 02:10:44 would run H4|sonnet|aria|masked|3
+2026-11-28 02:10:44 would run H2|sonnet|aes|masked|4
+2026-11-28 02:10:44 would run H4|haiku|aria|masked|4
+2026-11-28 02:10:44 would run H2|sonnet|aes|masked|5
+2026-11-28 02:10:44 would run H4|sonnet|aria|masked|1
+2026-11-28 02:10:44 === finished stage=S3 done=90 failed=0 total=90 ===
+2026-11-28 02:40:47 === run_all stage=S3 blocks= simulate=False dryrun=False ===
+2026-11-28 02:40:48 [G5] {"gate": "G5", "n_override": null, "needed": 0.0, "available": 0.83, "runs_left": 0, "rate_per_run": 0.00027777777777777783, "evaluated_at": "2026-11-27T17:40:48Z", "rows_used": 284}
+2026-11-28 02:40:48 [G5] {"gate": "G5", "n_override": null, "needed": 0.0, "available": 0.83, "runs_left": 0, "rate_per_run": 0.00027777777777777783, "evaluated_at": "2026-11-27T17:40:48Z", "rows_used": 284}
+2026-11-28 02:40:48 [G3] {"gate": "G3", "drop_haiku": false, "detail": {"aes": {"pass_rate": 1.0, "n": 5}, "aria": {"pass_rate": 1.0, "n": 7}, "seed": {"pass_rate": 1.0, "n": 7}}, "evaluated_at": "2026-11-27T17:40:48Z", "rows_used": 284}
+2026-11-28 02:40:49 [G5] {"gate": "G5", "n_override": null, "needed": 0.0, "available": 0.83, "runs_left": 0, "rate_per_run": 0.00027777777777777783, "evaluated_at": "2026-11-27T17:40:49Z", "rows_used": 284}
+2026-11-28 02:40:55 [G4] masked AES reference:    leakage=False enc: pts=0 max_t=[3.334, 3.362] timing=False len=22496 | dec: pts=0 max_t=[3.86, 3.946] timing=False
+2026-11-28 02:40:55 [G4] unmasked AES  reference: leakage=True enc: pts=5248 max_t=[114.105, 58.317] timing=True len=16828 | dec: pts=17097 max_t=[118.318, 121.894] timing=True
+2026-11-28 02:40:55 [G4] unmasked ARIA reference: leakage=True enc: pts=2614 max_t=[31.844, 28.344] timing=False len=12985 | dec: pts=2629 max_t=[33.639, 32.99] timing=False
+2026-11-28 02:40:55 [G4] unmasked SEED reference: leakage=True enc: pts=2961 max_t=[31.581, 32.99] timing=False len=7502 | dec: pts=3033 max_t=[31.795, 31.717] timing=False
+2026-11-28 02:40:55 [G4] G4 sensor_ok: True
+2026-11-28 02:40:55 [G5] {"gate": "G5", "n_override": null, "needed": 0.025000000000000005, "available": 0.83, "runs_left": 90, "rate_per_run": 0.00027777777777777783, "evaluated_at": "2026-11-27T17:40:55Z", "rows_used": 284}
+2026-11-28 02:40:55 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T17:40:55Z", "rows_used": 294}
+2026-11-28 02:40:56 RUN S3 E3 H2|sonnet|seed|masked|1
+2026-11-28 02:41:56 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T17:41:56Z", "rows_used": 295}
+2026-11-28 02:41:56 RUN S3 E3 H4|opus|aes|masked|4
+2026-11-28 02:43:36 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T17:43:36Z", "rows_used": 296}
+2026-11-28 02:43:37 RUN S3 E3 H4|haiku|seed|masked|1
+2026-11-28 02:48:07 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T17:48:07Z", "rows_used": 297}
+2026-11-28 02:48:07 RUN S3 E3 H2|haiku|aes|masked|4
+2026-11-28 02:49:44 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T17:49:44Z", "rows_used": 298}
+2026-11-28 02:49:44 RUN S3 E3 H2|haiku|seed|masked|5
+2026-11-28 02:52:59 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T17:52:59Z", "rows_used": 299}
+2026-11-28 02:52:59 RUN S3 E3 H4|haiku|aes|masked|3
+2026-11-28 02:55:42 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T17:55:42Z", "rows_used": 300}
+2026-11-28 02:55:43 RUN S3 E3 H2|opus|seed|masked|3
+2026-11-28 02:57:36 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T17:57:36Z", "rows_used": 301}
+2026-11-28 02:57:36 RUN S3 E3 H4|opus|seed|masked|1
+2026-11-28 03:00:15 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T18:00:15Z", "rows_used": 302}
+2026-11-28 03:00:16 RUN S3 E3 H4|sonnet|seed|masked|2
+2026-11-28 03:01:27 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T18:01:27Z", "rows_used": 303}
+2026-11-28 03:01:28 RUN S3 E3 H2|sonnet|aria|masked|5
+2026-11-28 03:02:28 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T18:02:28Z", "rows_used": 304}
+2026-11-28 03:02:28 RUN S3 E3 H4|opus|aes|masked|3
+2026-11-28 03:04:17 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T18:04:17Z", "rows_used": 305}
+2026-11-28 03:04:18 RUN S3 E3 H4|sonnet|aria|masked|5
+2026-11-28 03:05:24 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T18:05:24Z", "rows_used": 306}
+2026-11-28 03:05:25 RUN S3 E3 H4|opus|aria|masked|3
+2026-11-28 03:07:10 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T18:07:10Z", "rows_used": 307}
+2026-11-28 03:07:10 RUN S3 E3 H4|sonnet|aes|masked|5
+2026-11-28 03:08:17 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T18:08:17Z", "rows_used": 308}
+2026-11-28 03:08:17 RUN S3 E3 H4|haiku|seed|masked|5
+2026-11-28 03:12:35 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T18:12:35Z", "rows_used": 309}
+2026-11-28 03:12:35 RUN S3 E3 H2|sonnet|aria|masked|3
+2026-11-28 03:13:34 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T18:13:34Z", "rows_used": 310}
+2026-11-28 03:13:35 RUN S3 E3 H4|opus|aria|masked|2
+2026-11-28 03:15:08 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T18:15:08Z", "rows_used": 311}
+2026-11-28 03:15:09 RUN S3 E3 H2|haiku|aes|masked|3
+2026-11-28 03:16:54 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T18:16:54Z", "rows_used": 312}
+2026-11-28 03:16:55 RUN S3 E3 H2|haiku|aria|masked|3
+2026-11-28 03:19:09 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T18:19:09Z", "rows_used": 313}
+2026-11-28 03:19:09 RUN S3 E3 H4|sonnet|aes|masked|3
+2026-11-28 03:20:20 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T18:20:20Z", "rows_used": 314}
+2026-11-28 03:20:21 RUN S3 E3 H2|sonnet|aes|masked|3
+2026-11-28 03:21:13 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T18:21:13Z", "rows_used": 315}
+2026-11-28 03:21:14 RUN S3 E3 H4|haiku|aes|masked|1
+2026-11-28 03:24:25 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T18:24:25Z", "rows_used": 316}
+2026-11-28 03:24:25 RUN S3 E3 H2|haiku|aes|masked|2
+2026-11-28 03:27:43 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T18:27:43Z", "rows_used": 317}
+2026-11-28 03:27:43 RUN S3 E3 H2|opus|seed|masked|2
+2026-11-28 03:29:49 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T18:29:49Z", "rows_used": 318}
+2026-11-28 03:29:49 RUN S3 E3 H4|sonnet|seed|masked|5
+2026-11-28 03:31:34 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T18:31:34Z", "rows_used": 319}
+2026-11-28 03:31:34 RUN S3 E3 H2|opus|aria|masked|1
+2026-11-28 03:33:17 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T18:33:17Z", "rows_used": 320}
+2026-11-28 03:33:17 RUN S3 E3 H2|opus|aria|masked|4
+2026-11-28 03:35:05 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T18:35:05Z", "rows_used": 321}
+2026-11-28 03:35:06 RUN S3 E3 H4|opus|aes|masked|1
+2026-11-28 03:36:56 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T18:36:56Z", "rows_used": 322}
+2026-11-28 03:36:57 RUN S3 E3 H2|opus|seed|masked|1
+2026-11-28 03:38:29 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T18:38:29Z", "rows_used": 323}
+2026-11-28 03:38:29 RUN S3 E3 H2|haiku|aria|masked|4
+2026-11-28 03:40:21 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T18:40:21Z", "rows_used": 324}
+2026-11-28 03:40:21 RUN S3 E3 H4|opus|seed|masked|4
+2026-11-28 03:42:54 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T18:42:54Z", "rows_used": 325}
+2026-11-28 03:42:54 RUN S3 E3 H4|haiku|aria|masked|1
+2026-11-28 03:45:34 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T18:45:34Z", "rows_used": 326}
+2026-11-28 03:45:35 RUN S3 E3 H4|opus|seed|masked|5
+2026-11-28 03:47:49 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T18:47:49Z", "rows_used": 327}
+2026-11-28 03:47:50 RUN S3 E3 H2|sonnet|aria|masked|2
+2026-11-28 03:48:46 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T18:48:46Z", "rows_used": 328}
+2026-11-28 03:48:46 RUN S3 E3 H2|sonnet|seed|masked|5
+2026-11-28 03:49:46 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T18:49:46Z", "rows_used": 329}
+2026-11-28 03:49:47 RUN S3 E3 H2|opus|aria|masked|3
+2026-11-28 03:51:07 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T18:51:07Z", "rows_used": 330}
+2026-11-28 03:51:07 RUN S3 E3 H2|haiku|aria|masked|5
+2026-11-28 03:53:46 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T18:53:46Z", "rows_used": 331}
+2026-11-28 03:53:46 RUN S3 E3 H2|haiku|aes|masked|5
+2026-11-28 03:55:04 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T18:55:04Z", "rows_used": 332}
+2026-11-28 03:55:04 RUN S3 E3 H4|opus|seed|masked|2
+2026-11-28 03:57:50 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T18:57:50Z", "rows_used": 333}
+2026-11-28 03:57:50 RUN S3 E3 H4|haiku|aes|masked|5
+2026-11-28 03:59:34 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T18:59:34Z", "rows_used": 334}
+2026-11-28 03:59:34 RUN S3 E3 H4|haiku|aes|masked|4
+2026-11-28 04:02:19 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T19:02:19Z", "rows_used": 335}
+2026-11-28 04:02:20 RUN S3 E3 H2|sonnet|seed|masked|2
+2026-11-28 04:03:23 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T19:03:23Z", "rows_used": 336}
+2026-11-28 04:03:24 RUN S3 E3 H2|haiku|seed|masked|2
+2026-11-28 04:06:03 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T19:06:03Z", "rows_used": 337}
+2026-11-28 04:06:04 RUN S3 E3 H4|haiku|aria|masked|2
+2026-11-28 04:13:43 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T19:13:43Z", "rows_used": 338}
+2026-11-28 04:13:43 RUN S3 E3 H2|haiku|aria|masked|2
+2026-11-28 04:16:31 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T19:16:31Z", "rows_used": 339}
+2026-11-28 04:16:32 RUN S3 E3 H2|haiku|aes|masked|1
+2026-11-28 04:19:40 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T19:19:40Z", "rows_used": 340}
+2026-11-28 04:19:40 RUN S3 E3 H2|sonnet|aes|masked|2
+2026-11-28 04:20:24 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T19:20:24Z", "rows_used": 341}
+2026-11-28 04:20:24 RUN S3 E3 H2|sonnet|seed|masked|4
+2026-11-28 04:21:21 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T19:21:20Z", "rows_used": 342}
+2026-11-28 04:21:21 RUN S3 E3 H2|haiku|seed|masked|3
+2026-11-28 04:24:46 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T19:24:46Z", "rows_used": 343}
+2026-11-28 04:24:47 RUN S3 E3 H2|opus|aes|masked|2
+2026-11-28 04:26:20 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T19:26:20Z", "rows_used": 344}
+2026-11-28 04:26:20 RUN S3 E3 H4|haiku|aria|masked|3
+2026-11-28 04:29:02 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T19:29:02Z", "rows_used": 345}
+2026-11-28 04:29:03 RUN S3 E3 H2|opus|aes|masked|5
+2026-11-28 04:30:23 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T19:30:23Z", "rows_used": 346}
+2026-11-28 04:30:23 RUN S3 E3 H4|haiku|aria|masked|5
+2026-11-28 04:32:46 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T19:32:46Z", "rows_used": 347}
+2026-11-28 04:32:47 RUN S3 E3 H2|opus|aes|masked|1
+2026-11-28 04:34:21 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T19:34:21Z", "rows_used": 348}
+2026-11-28 04:34:21 RUN S3 E3 H2|opus|seed|masked|4
+2026-11-28 04:36:10 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T19:36:10Z", "rows_used": 349}
+2026-11-28 04:36:10 RUN S3 E3 H2|sonnet|aria|masked|4
+2026-11-28 04:37:03 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T19:37:03Z", "rows_used": 350}
+2026-11-28 04:37:04 RUN S3 E3 H4|opus|aria|masked|5
+2026-11-28 04:38:31 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T19:38:31Z", "rows_used": 351}
+2026-11-28 04:38:32 RUN S3 E3 H4|sonnet|aes|masked|4
+2026-11-28 04:39:53 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T19:39:53Z", "rows_used": 352}
+2026-11-28 04:39:54 RUN S3 E3 H4|haiku|seed|masked|4
+2026-11-28 04:44:15 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T19:44:15Z", "rows_used": 353}
+2026-11-28 04:44:16 RUN S3 E3 H2|opus|aes|masked|3
+2026-11-28 04:45:50 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T19:45:50Z", "rows_used": 354}
+2026-11-28 04:45:50 RUN S3 E3 H4|opus|aria|masked|1
+2026-11-28 04:47:26 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T19:47:26Z", "rows_used": 355}
+2026-11-28 04:47:26 RUN S3 E3 H2|opus|aria|masked|5
+2026-11-28 04:48:30 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T19:48:30Z", "rows_used": 356}
+2026-11-28 04:48:31 RUN S3 E3 H4|sonnet|seed|masked|1
+2026-11-28 04:49:54 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T19:49:54Z", "rows_used": 357}
+2026-11-28 04:49:55 RUN S3 E3 H2|sonnet|seed|masked|3
+2026-11-28 04:51:05 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T19:51:05Z", "rows_used": 358}
+2026-11-28 04:51:06 RUN S3 E3 H2|opus|seed|masked|5
+2026-11-28 04:53:27 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T19:53:27Z", "rows_used": 359}
+2026-11-28 04:53:27 RUN S3 E3 H2|sonnet|aes|masked|1
+2026-11-28 04:54:09 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T19:54:09Z", "rows_used": 360}
+2026-11-28 04:54:09 RUN S3 E3 H2|haiku|seed|masked|1
+2026-11-28 04:56:45 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T19:56:45Z", "rows_used": 361}
+2026-11-28 04:56:46 RUN S3 E3 H4|opus|aria|masked|4
+2026-11-28 04:58:17 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T19:58:17Z", "rows_used": 362}
+2026-11-28 04:58:17 RUN S3 E3 H4|haiku|seed|masked|3
+2026-11-28 05:01:51 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T20:01:51Z", "rows_used": 363}
+2026-11-28 05:01:51 RUN S3 E3 H4|sonnet|seed|masked|4
+2026-11-28 05:03:21 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T20:03:21Z", "rows_used": 364}
+2026-11-28 05:03:21 RUN S3 E3 H2|sonnet|aria|masked|1
+2026-11-28 05:04:08 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T20:04:08Z", "rows_used": 365}
+2026-11-28 05:04:09 RUN S3 E3 H4|opus|seed|masked|3
+2026-11-28 05:07:17 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T20:07:17Z", "rows_used": 366}
+2026-11-28 05:07:18 RUN S3 E3 H4|opus|aes|masked|5
+2026-11-28 05:08:46 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T20:08:46Z", "rows_used": 367}
+2026-11-28 05:08:47 RUN S3 E3 H4|sonnet|aria|masked|4
+2026-11-28 05:09:55 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T20:09:55Z", "rows_used": 368}
+2026-11-28 05:09:55 RUN S3 E3 H4|sonnet|aes|masked|1
+2026-11-28 05:10:51 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T20:10:51Z", "rows_used": 369}
+2026-11-28 05:10:51 RUN S3 E3 H4|opus|aes|masked|2
+2026-11-28 05:12:54 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T20:12:54Z", "rows_used": 370}
+2026-11-28 05:12:54 RUN S3 E3 H2|haiku|aria|masked|1
+2026-11-28 05:15:25 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T20:15:25Z", "rows_used": 371}
+2026-11-28 05:15:26 RUN S3 E3 H4|sonnet|aes|masked|2
+2026-11-28 05:16:27 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T20:16:27Z", "rows_used": 372}
+2026-11-28 05:16:28 RUN S3 E3 H2|haiku|seed|masked|4
+2026-11-28 05:19:30 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T20:19:30Z", "rows_used": 373}
+2026-11-28 05:19:30 RUN S3 E3 H4|sonnet|seed|masked|3
+2026-11-28 05:20:39 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T20:20:39Z", "rows_used": 374}
+2026-11-28 05:20:39 RUN S3 E3 H4|haiku|seed|masked|2
+2026-11-28 05:25:48 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T20:25:48Z", "rows_used": 375}
+2026-11-28 05:25:48 RUN S3 E3 H2|opus|aes|masked|4
+2026-11-28 05:27:33 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T20:27:33Z", "rows_used": 376}
+2026-11-28 05:27:33 RUN S3 E3 H4|sonnet|aria|masked|2
+2026-11-28 05:28:42 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T20:28:42Z", "rows_used": 377}
+2026-11-28 05:28:43 RUN S3 E3 H2|opus|aria|masked|2
+2026-11-28 05:30:10 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T20:30:10Z", "rows_used": 378}
+2026-11-28 05:30:10 RUN S3 E3 H4|haiku|aes|masked|2
+2026-11-28 05:32:24 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T20:32:24Z", "rows_used": 379}
+2026-11-28 05:32:24 RUN S3 E3 H4|sonnet|aria|masked|3
+2026-11-28 05:33:19 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T20:33:19Z", "rows_used": 380}
+2026-11-28 05:33:19 RUN S3 E3 H2|sonnet|aes|masked|4
+2026-11-28 05:34:08 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T20:34:08Z", "rows_used": 381}
+2026-11-28 05:34:08 RUN S3 E3 H4|haiku|aria|masked|4
+2026-11-28 05:37:24 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T20:37:23Z", "rows_used": 382}
+2026-11-28 05:37:24 RUN S3 E3 H2|sonnet|aes|masked|5
+2026-11-28 05:38:01 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-27T20:38:01Z", "rows_used": 383}
+2026-11-28 05:38:02 RUN S3 E3 H4|sonnet|aria|masked|1
+2026-11-28 05:38:56 === finished stage=S3 done=90 failed=0 total=90 ===
+2026-11-28 23:03:29 === run_all stage=S4 blocks= simulate=False dryrun=True ===
+2026-11-28 23:03:29 [G5] {"gate": "G5", "n_override": null, "needed": 0.0, "available": 0.43999999999999995, "runs_left": 0, "rate_per_run": 0.00074468085106383, "evaluated_at": "2026-11-28T14:03:29Z", "rows_used": 374}
+2026-11-28 23:03:30 [G5] {"gate": "G5", "n_override": null, "needed": 0.0, "available": 0.43999999999999995, "runs_left": 0, "rate_per_run": 0.00074468085106383, "evaluated_at": "2026-11-28T14:03:30Z", "rows_used": 374}
+2026-11-28 23:03:30 [G3] {"gate": "G3", "drop_haiku": false, "detail": {"aes": {"pass_rate": 1.0, "n": 5}, "aria": {"pass_rate": 1.0, "n": 7}, "seed": {"pass_rate": 1.0, "n": 7}}, "evaluated_at": "2026-11-28T14:03:30Z", "rows_used": 374}
+2026-11-28 23:03:31 [G5] {"gate": "G5", "n_override": null, "needed": 0.0, "available": 0.43999999999999995, "runs_left": 0, "rate_per_run": 0.00074468085106383, "evaluated_at": "2026-11-28T14:03:31Z", "rows_used": 374}
+2026-11-28 23:03:31 [G5] {"gate": "G5", "n_override": null, "needed": 0.0, "available": 0.43999999999999995, "runs_left": 0, "rate_per_run": 0.00074468085106383, "evaluated_at": "2026-11-28T14:03:31Z", "rows_used": 374}
+2026-11-28 23:03:32 [G5] {"gate": "G5", "n_override": null, "needed": 0.033510638297872354, "available": 0.43999999999999995, "runs_left": 45, "rate_per_run": 0.00074468085106383, "evaluated_at": "2026-11-28T14:03:32Z", "rows_used": 374}
+2026-11-28 23:03:32 would run H4-blind|haiku|aria|masked|5
+2026-11-28 23:03:32 would run H4-blind|opus|aria|masked|5
+2026-11-28 23:03:32 would run H4-blind|haiku|seed|masked|3
+2026-11-28 23:03:32 would run H4-blind|haiku|seed|masked|2
+2026-11-28 23:03:32 would run H4-blind|sonnet|aes|masked|5
+2026-11-28 23:03:32 would run H4-blind|sonnet|aes|masked|3
+2026-11-28 23:03:32 would run H4-blind|opus|seed|masked|5
+2026-11-28 23:03:32 would run H4-blind|haiku|aes|masked|5
+2026-11-28 23:03:32 would run H4-blind|sonnet|aria|masked|1
+2026-11-28 23:03:32 would run H4-blind|haiku|aes|masked|1
+2026-11-28 23:03:32 would run H4-blind|opus|seed|masked|2
+2026-11-28 23:03:32 would run H4-blind|haiku|seed|masked|5
+2026-11-28 23:03:32 would run H4-blind|haiku|aes|masked|3
+2026-11-28 23:03:32 would run H4-blind|haiku|aes|masked|4
+2026-11-28 23:03:32 would run H4-blind|opus|aria|masked|4
+2026-11-28 23:03:32 would run H4-blind|opus|aria|masked|2
+2026-11-28 23:03:32 would run H4-blind|sonnet|aria|masked|3
+2026-11-28 23:03:32 would run H4-blind|opus|aes|masked|3
+2026-11-28 23:03:32 would run H4-blind|sonnet|seed|masked|5
+2026-11-28 23:03:32 would run H4-blind|sonnet|aes|masked|4
+2026-11-28 23:03:32 would run H4-blind|sonnet|aria|masked|4
+2026-11-28 23:03:32 would run H4-blind|opus|seed|masked|4
+2026-11-28 23:03:32 would run H4-blind|opus|aes|masked|5
+2026-11-28 23:03:32 would run H4-blind|sonnet|aes|masked|1
+2026-11-28 23:03:32 would run H4-blind|haiku|aria|masked|1
+2026-11-28 23:03:33 would run H4-blind|sonnet|seed|masked|1
+2026-11-28 23:03:33 would run H4-blind|sonnet|seed|masked|4
+2026-11-28 23:03:33 would run H4-blind|haiku|aria|masked|2
+2026-11-28 23:03:33 would run H4-blind|opus|aria|masked|1
+2026-11-28 23:03:33 would run H4-blind|sonnet|seed|masked|2
+2026-11-28 23:03:33 would run H4-blind|opus|aes|masked|1
+2026-11-28 23:03:33 would run H4-blind|haiku|seed|masked|4
+2026-11-28 23:03:33 would run H4-blind|opus|aes|masked|4
+2026-11-28 23:03:33 would run H4-blind|haiku|aria|masked|4
+2026-11-28 23:03:33 would run H4-blind|opus|aes|masked|2
+2026-11-28 23:03:33 would run H4-blind|opus|seed|masked|3
+2026-11-28 23:03:33 would run H4-blind|haiku|aes|masked|2
+2026-11-28 23:03:33 would run H4-blind|haiku|aria|masked|3
+2026-11-28 23:03:33 would run H4-blind|sonnet|aes|masked|2
+2026-11-28 23:03:33 would run H4-blind|sonnet|aria|masked|2
+2026-11-28 23:03:33 would run H4-blind|opus|seed|masked|1
+2026-11-28 23:03:33 would run H4-blind|sonnet|seed|masked|3
+2026-11-28 23:03:33 would run H4-blind|opus|aria|masked|3
+2026-11-28 23:03:33 would run H4-blind|haiku|seed|masked|1
+2026-11-28 23:03:33 would run H4-blind|sonnet|aria|masked|5
+2026-11-28 23:03:33 === finished stage=S4 done=45 failed=0 total=45 ===
+2026-11-28 23:05:24 === run_all stage=S4 blocks= simulate=False dryrun=False ===
+2026-11-28 23:05:24 [G5] {"gate": "G5", "n_override": null, "needed": 0.0, "available": 0.43999999999999995, "runs_left": 0, "rate_per_run": 0.00074468085106383, "evaluated_at": "2026-11-28T14:05:24Z", "rows_used": 374}
+2026-11-28 23:05:25 [G5] {"gate": "G5", "n_override": null, "needed": 0.0, "available": 0.43999999999999995, "runs_left": 0, "rate_per_run": 0.00074468085106383, "evaluated_at": "2026-11-28T14:05:25Z", "rows_used": 374}
+2026-11-28 23:05:25 [G3] {"gate": "G3", "drop_haiku": false, "detail": {"aes": {"pass_rate": 1.0, "n": 5}, "aria": {"pass_rate": 1.0, "n": 7}, "seed": {"pass_rate": 1.0, "n": 7}}, "evaluated_at": "2026-11-28T14:05:25Z", "rows_used": 374}
+2026-11-28 23:05:26 [G5] {"gate": "G5", "n_override": null, "needed": 0.0, "available": 0.43999999999999995, "runs_left": 0, "rate_per_run": 0.00074468085106383, "evaluated_at": "2026-11-28T14:05:26Z", "rows_used": 374}
+2026-11-28 23:05:32 [G4] masked AES reference:    leakage=False enc: pts=0 max_t=[3.334, 3.362] timing=False len=22496 | dec: pts=0 max_t=[3.86, 3.946] timing=False
+2026-11-28 23:05:32 [G4] unmasked AES  reference: leakage=True enc: pts=5219 max_t=[123.182, 59.346] timing=True len=16828 | dec: pts=16938 max_t=[127.007, 130.776] timing=True
+2026-11-28 23:05:32 [G4] unmasked ARIA reference: leakage=True enc: pts=2614 max_t=[31.844, 28.344] timing=False len=12985 | dec: pts=2629 max_t=[33.639, 32.99] timing=False
+2026-11-28 23:05:32 [G4] unmasked SEED reference: leakage=True enc: pts=2961 max_t=[31.581, 32.99] timing=False len=7502 | dec: pts=3033 max_t=[31.795, 31.717] timing=False
+2026-11-28 23:05:32 [G4] G4 sensor_ok: True
+2026-11-28 23:05:32 [G5] {"gate": "G5", "n_override": null, "needed": 0.0, "available": 0.43999999999999995, "runs_left": 0, "rate_per_run": 0.00074468085106383, "evaluated_at": "2026-11-28T14:05:32Z", "rows_used": 374}
+2026-11-28 23:05:39 [G4] masked AES reference:    leakage=False enc: pts=0 max_t=[3.334, 3.362] timing=False len=22496 | dec: pts=0 max_t=[3.86, 3.946] timing=False
+2026-11-28 23:05:39 [G4] unmasked AES  reference: leakage=True enc: pts=5332 max_t=[100.489, 56.377] timing=True len=16828 | dec: pts=17362 max_t=[105.283, 108.57] timing=True
+2026-11-28 23:05:39 [G4] unmasked ARIA reference: leakage=True enc: pts=2614 max_t=[31.844, 28.344] timing=False len=12985 | dec: pts=2629 max_t=[33.639, 32.99] timing=False
+2026-11-28 23:05:39 [G4] unmasked SEED reference: leakage=True enc: pts=2961 max_t=[31.581, 32.99] timing=False len=7502 | dec: pts=3033 max_t=[31.795, 31.717] timing=False
+2026-11-28 23:05:39 [G4] G4 sensor_ok: True
+2026-11-28 23:05:39 [G5] {"gate": "G5", "n_override": null, "needed": 0.033510638297872354, "available": 0.43999999999999995, "runs_left": 45, "rate_per_run": 0.00074468085106383, "evaluated_at": "2026-11-28T14:05:39Z", "rows_used": 374}
+2026-11-28 23:05:39 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T14:05:39Z", "rows_used": 385}
+2026-11-28 23:05:40 RUN S4 E5 H4-blind|haiku|aria|masked|5
+2026-11-28 23:08:28 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T14:08:28Z", "rows_used": 386}
+2026-11-28 23:08:29 RUN S4 E5 H4-blind|opus|aria|masked|5
+2026-11-28 23:10:17 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T14:10:17Z", "rows_used": 387}
+2026-11-28 23:10:18 RUN S4 E5 H4-blind|haiku|seed|masked|3
+2026-11-28 23:23:16 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T14:23:16Z", "rows_used": 388}
+2026-11-28 23:23:16 RUN S4 E5 H4-blind|haiku|seed|masked|2
+2026-11-28 23:27:50 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T14:27:50Z", "rows_used": 389}
+2026-11-28 23:27:50 RUN S4 E5 H4-blind|sonnet|aes|masked|5
+2026-11-28 23:28:50 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T14:28:50Z", "rows_used": 390}
+2026-11-28 23:28:51 RUN S4 E5 H4-blind|sonnet|aes|masked|3
+2026-11-28 23:29:46 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T14:29:46Z", "rows_used": 391}
+2026-11-28 23:29:46 RUN S4 E5 H4-blind|opus|seed|masked|5
+2026-11-28 23:31:58 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T14:31:58Z", "rows_used": 392}
+2026-11-28 23:31:59 RUN S4 E5 H4-blind|haiku|aes|masked|5
+2026-11-28 23:34:15 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T14:34:15Z", "rows_used": 393}
+2026-11-28 23:34:16 RUN S4 E5 H4-blind|sonnet|aria|masked|1
+2026-11-28 23:35:20 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T14:35:20Z", "rows_used": 394}
+2026-11-28 23:35:20 RUN S4 E5 H4-blind|haiku|aes|masked|1
+2026-11-28 23:38:32 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T14:38:32Z", "rows_used": 395}
+2026-11-28 23:38:32 RUN S4 E5 H4-blind|opus|seed|masked|2
+2026-11-28 23:40:58 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T14:40:58Z", "rows_used": 396}
+2026-11-28 23:40:58 RUN S4 E5 H4-blind|haiku|seed|masked|5
+2026-11-28 23:45:34 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T14:45:34Z", "rows_used": 397}
+2026-11-28 23:45:35 RUN S4 E5 H4-blind|haiku|aes|masked|3
+2026-11-28 23:47:57 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T14:47:57Z", "rows_used": 398}
+2026-11-28 23:47:57 RUN S4 E5 H4-blind|haiku|aes|masked|4
+2026-11-28 23:51:29 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T14:51:29Z", "rows_used": 399}
+2026-11-28 23:51:29 RUN S4 E5 H4-blind|opus|aria|masked|4
+2026-11-28 23:53:23 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T14:53:23Z", "rows_used": 400}
+2026-11-28 23:53:23 RUN S4 E5 H4-blind|opus|aria|masked|2
+2026-11-28 23:55:20 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T14:55:20Z", "rows_used": 401}
+2026-11-28 23:55:20 RUN S4 E5 H4-blind|sonnet|aria|masked|3
+2026-11-28 23:56:27 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T14:56:27Z", "rows_used": 402}
+2026-11-28 23:56:28 RUN S4 E5 H4-blind|opus|aes|masked|3
+2026-11-28 23:57:53 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T14:57:53Z", "rows_used": 403}
+2026-11-28 23:57:54 RUN S4 E5 H4-blind|sonnet|seed|masked|5
+2026-11-28 23:59:31 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T14:59:31Z", "rows_used": 404}
+2026-11-28 23:59:32 RUN S4 E5 H4-blind|sonnet|aes|masked|4
+2026-11-29 00:00:41 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T15:00:41Z", "rows_used": 405}
+2026-11-29 00:00:42 RUN S4 E5 H4-blind|sonnet|aria|masked|4
+2026-11-29 00:01:50 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T15:01:50Z", "rows_used": 406}
+2026-11-29 00:01:51 RUN S4 E5 H4-blind|opus|seed|masked|4
+2026-11-29 00:04:18 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T15:04:18Z", "rows_used": 407}
+2026-11-29 00:04:19 RUN S4 E5 H4-blind|opus|aes|masked|5
+2026-11-29 00:06:12 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T15:06:12Z", "rows_used": 408}
+2026-11-29 00:06:12 RUN S4 E5 H4-blind|sonnet|aes|masked|1
+2026-11-29 00:07:28 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T15:07:28Z", "rows_used": 409}
+2026-11-29 00:07:29 RUN S4 E5 H4-blind|haiku|aria|masked|1
+2026-11-29 00:09:38 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T15:09:37Z", "rows_used": 410}
+2026-11-29 00:09:38 RUN S4 E5 H4-blind|sonnet|seed|masked|1
+2026-11-29 00:10:50 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T15:10:50Z", "rows_used": 411}
+2026-11-29 00:10:50 RUN S4 E5 H4-blind|sonnet|seed|masked|4
+2026-11-29 00:12:06 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T15:12:06Z", "rows_used": 412}
+2026-11-29 00:12:06 RUN S4 E5 H4-blind|haiku|aria|masked|2
+2026-11-29 00:14:27 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T15:14:27Z", "rows_used": 413}
+2026-11-29 00:14:27 RUN S4 E5 H4-blind|opus|aria|masked|1
+2026-11-29 00:16:25 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T15:16:25Z", "rows_used": 414}
+2026-11-29 00:16:25 RUN S4 E5 H4-blind|sonnet|seed|masked|2
+2026-11-29 00:17:48 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T15:17:48Z", "rows_used": 415}
+2026-11-29 00:17:49 RUN S4 E5 H4-blind|opus|aes|masked|1
+2026-11-29 00:19:52 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T15:19:52Z", "rows_used": 416}
+2026-11-29 00:19:53 RUN S4 E5 H4-blind|haiku|seed|masked|4
+2026-11-29 00:23:32 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T15:23:32Z", "rows_used": 417}
+2026-11-29 00:23:32 RUN S4 E5 H4-blind|opus|aes|masked|4
+2026-11-29 00:25:12 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T15:25:12Z", "rows_used": 418}
+2026-11-29 00:25:12 RUN S4 E5 H4-blind|haiku|aria|masked|4
+2026-11-29 00:28:13 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T15:28:13Z", "rows_used": 419}
+2026-11-29 00:28:14 RUN S4 E5 H4-blind|opus|aes|masked|2
+2026-11-29 00:30:34 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T15:30:34Z", "rows_used": 420}
+2026-11-29 00:30:34 RUN S4 E5 H4-blind|opus|seed|masked|3
+2026-11-29 00:32:48 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T15:32:48Z", "rows_used": 421}
+2026-11-29 00:32:48 RUN S4 E5 H4-blind|haiku|aes|masked|2
+2026-11-29 00:36:09 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T15:36:09Z", "rows_used": 422}
+2026-11-29 00:36:10 RUN S4 E5 H4-blind|haiku|aria|masked|3
+2026-11-29 00:39:50 === run_all stage=S4 blocks= simulate=False dryrun=False ===
+2026-11-29 00:39:50 [G5] {"gate": "G5", "n_override": null, "needed": 0.0, "available": 0.5700000000000001, "runs_left": 0, "rate_per_run": 0.0007263922518159809, "evaluated_at": "2026-11-28T15:39:50Z", "rows_used": 412}
+2026-11-29 00:39:51 [G5] {"gate": "G5", "n_override": null, "needed": 0.0, "available": 0.5700000000000001, "runs_left": 0, "rate_per_run": 0.0007263922518159809, "evaluated_at": "2026-11-28T15:39:51Z", "rows_used": 412}
+2026-11-29 00:39:51 [G3] {"gate": "G3", "drop_haiku": false, "detail": {"aes": {"pass_rate": 1.0, "n": 5}, "aria": {"pass_rate": 1.0, "n": 7}, "seed": {"pass_rate": 1.0, "n": 7}}, "evaluated_at": "2026-11-28T15:39:51Z", "rows_used": 412}
+2026-11-29 00:39:51 [G5] {"gate": "G5", "n_override": null, "needed": 0.0, "available": 0.5700000000000001, "runs_left": 0, "rate_per_run": 0.0007263922518159809, "evaluated_at": "2026-11-28T15:39:51Z", "rows_used": 412}
+2026-11-29 00:39:58 [G4] masked AES reference:    leakage=False enc: pts=0 max_t=[3.334, 3.362] timing=False len=22496 | dec: pts=0 max_t=[3.86, 3.946] timing=False
+2026-11-29 00:39:58 [G4] unmasked AES  reference: leakage=True enc: pts=5248 max_t=[114.105, 58.317] timing=True len=16828 | dec: pts=17094 max_t=[118.318, 121.894] timing=True
+2026-11-29 00:39:58 [G4] unmasked ARIA reference: leakage=True enc: pts=2614 max_t=[31.844, 28.344] timing=False len=12985 | dec: pts=2629 max_t=[33.639, 32.99] timing=False
+2026-11-29 00:39:58 [G4] unmasked SEED reference: leakage=True enc: pts=2961 max_t=[31.581, 32.99] timing=False len=7502 | dec: pts=3033 max_t=[31.795, 31.717] timing=False
+2026-11-29 00:39:58 [G4] G4 sensor_ok: True
+2026-11-29 00:39:59 [G5] {"gate": "G5", "n_override": null, "needed": 0.0, "available": 0.5700000000000001, "runs_left": 0, "rate_per_run": 0.0007263922518159809, "evaluated_at": "2026-11-28T15:39:59Z", "rows_used": 412}
+2026-11-29 00:40:05 [G4] masked AES reference:    leakage=False enc: pts=0 max_t=[3.334, 3.362] timing=False len=22496 | dec: pts=0 max_t=[3.86, 3.946] timing=False
+2026-11-29 00:40:05 [G4] unmasked AES  reference: leakage=True enc: pts=5221 max_t=[118.643, 58.854] timing=True len=16828 | dec: pts=17011 max_t=[122.662, 126.335] timing=True
+2026-11-29 00:40:05 [G4] unmasked ARIA reference: leakage=True enc: pts=2614 max_t=[31.844, 28.344] timing=False len=12985 | dec: pts=2629 max_t=[33.639, 32.99] timing=False
+2026-11-29 00:40:05 [G4] unmasked SEED reference: leakage=True enc: pts=2961 max_t=[31.581, 32.99] timing=False len=7502 | dec: pts=3033 max_t=[31.795, 31.717] timing=False
+2026-11-29 00:40:05 [G4] G4 sensor_ok: True
+2026-11-29 00:40:06 [G5] {"gate": "G5", "n_override": null, "needed": 0.03268765133171914, "available": 0.5700000000000001, "runs_left": 45, "rate_per_run": 0.0007263922518159809, "evaluated_at": "2026-11-28T15:40:06Z", "rows_used": 412}
+2026-11-29 00:40:07 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T15:40:07Z", "rows_used": 423}
+2026-11-29 00:40:07 RUN S4 E5 H4-blind|sonnet|aes|masked|2
+2026-11-29 00:41:28 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T15:41:28Z", "rows_used": 424}
+2026-11-29 00:41:28 RUN S4 E5 H4-blind|sonnet|aria|masked|2
+2026-11-29 00:42:43 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T15:42:43Z", "rows_used": 425}
+2026-11-29 00:42:44 RUN S4 E5 H4-blind|opus|seed|masked|1
+2026-11-29 00:45:03 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T15:45:03Z", "rows_used": 426}
+2026-11-29 00:45:04 RUN S4 E5 H4-blind|sonnet|seed|masked|3
+2026-11-29 00:46:16 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T15:46:16Z", "rows_used": 427}
+2026-11-29 00:46:16 RUN S4 E5 H4-blind|opus|aria|masked|3
+2026-11-29 00:48:45 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T15:48:45Z", "rows_used": 428}
+2026-11-29 00:48:46 RUN S4 E5 H4-blind|haiku|seed|masked|1
+2026-11-29 00:51:29 [G6] {"gate": "G6", "pause": false, "consecutive_failures": 0, "recent_error_rate": 0.0, "evaluated_at": "2026-11-28T15:51:29Z", "rows_used": 429}
+2026-11-29 00:51:30 RUN S4 E5 H4-blind|sonnet|aria|masked|5
+2026-11-29 00:52:33 === finished stage=S4 done=7 failed=0 total=45 ===
