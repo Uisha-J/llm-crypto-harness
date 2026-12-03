@@ -9,7 +9,7 @@ implementations? Design: `experiment-design-v2.md`; task list:
 
 *Does the Harness Matter? Sensor Layers for LLM Coding Agents Implementing
 AES, ARIA and SEED.* Uijae Kim (chrisvt424@gmail.com) and Hwajeong Seo
-(corresponding author), Hansung University. Draft: `paper/draft.md` /
+(corresponding author, hwajeong84@gmail.com), Hansung University. Draft: `paper/draft.md` /
 `paper/draft.pdf`; figures from `paper/figures.py`; Korean walkthrough
 `paper/draft-ko.md`. 419 graded sessions (E1-E5) in `results/results.csv`;
 per-session transcripts and snapshots (`runs/`, ~0.6 GB) are not in the

@@ -2,7 +2,7 @@
 title: "Does the Harness Matter? Sensor Layers for LLM Coding Agents Implementing AES, ARIA and SEED"
 author:
   - "Uijae Kim, Hansung University, chrisvt424@gmail.com"
-  - "Hwajeong Seo (corresponding author), Hansung University"
+  - "Hwajeong Seo (corresponding author), Hansung University, hwajeong84@gmail.com"
 date: "Draft v0.4, 2026-12-03"
 abstract: |
   Coding agents such as Claude Code do not work from a prompt alone: they work inside a
@@ -34,8 +34,7 @@ abstract: |
 ---
 
 <!-- DRAFT NOTES (삭제 전 체크)
-  * 저자 영문 표기(Uijae Kim) 확인. ePrint는 PDF 안에 이메일이 있어야 한다 (김의재 이메일 들어 있음).
-  * 교신저자(서화정) 이메일을 받아서 두 번째 저자 줄에 추가할 것.
+  * 저자 영문 표기(Uijae Kim) 확인. ePrint는 PDF 안에 이메일이 있어야 한다 (두 저자 모두 들어 있음).
   * 저장소는 제출 전에 public으로 전환.
   * 참고문헌은 모두 arXiv/DBLP/학회 페이지로 확인한 것만 넣었다 (2026-12-03).
 -->
