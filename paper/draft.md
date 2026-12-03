@@ -78,12 +78,12 @@ container: the agent's own test files are never trusted and are checked for tamp
 
 **Contributions.**
 
-1. A reproducible harness-engineering testbed for cryptographic code: 7 harness levels x
+1. A reproducible harness-engineering testbed for cryptographic code: 8 harness levels x
    3 ciphers x 3 targets, generated from one template so that the guides are provably
    identical, with per-run isolation (fresh HOME, egress firewall to the API only) and an
    external oracle (Section 3).
 2. An instruction-level **first-order leakage sensor** that runs in a container in
-   5-40 s and needs no board or simulator: the candidate's own `-O0` assembly is
+   5-60 s and needs no board or simulator: the candidate's own `-O0` assembly is
    instrumented so that every register write is t-tested fixed-vs-random. It separates a
    reference masked AES (max |t| < 4) from unmasked code (|t| 30-120), flags
    input-dependent instruction counts, and maps leaks to source lines (Section 3.2).
@@ -434,7 +434,7 @@ reading the sensor's 600 lines, not running it. Median turns 6 (H2 5, H4 7).
 
 Table 6: Cost. Sessions ran sequentially on one workstation; grading adds 5-60 s per run
 for the leakage sensor and under 5 s otherwise. Per-session means by model over all
-blocks: Haiku USD 0.03, Sonnet 0.17, Opus 0.50.
+blocks: Haiku USD 0.03, Sonnet 0.14, Opus 0.58.
 
 # 6 Discussion
 

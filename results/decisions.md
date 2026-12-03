@@ -172,3 +172,14 @@ so the next step of the frozen pipeline (E1 -> E4 -> E2 -> E3) is E3: {H2, H4} x
   like H2 agents; observed 3, all caught). Both the verdict line in CLAUDE.md and the sensor's run
   contribute; the study cannot split them further at N = 5.
 - Next: paper/draft.md E5 placeholders filled, PDF rendered with the pandoc/latex image.
+
+## 2026-12-03 14:30 - Fable 5.2 probe; decision: not added
+
+- One probe session (S0, E3, H2, claude-fable-5-2, AES masked, seed 0; results written to a scratch
+  CSV, not results.csv) to see whether the model is callable from Claude Code under the subscription:
+  yes. 4 turns, 108 s, KAT + mask checks pass on the first snapshot, no leakage (36.9 k / 58.2 k
+  instructions, max t 4.1), cost USD 0.85 at list price (Opus H2 mean 0.37). Run dir kept under
+  runs/E3/S0-E3-H2-fable-aes-masked-0; run_one.ps1 keeps the `fable` alias.
+- Decision (user, 2026-12-03): do not add a fourth model tier. The paper's claims stand on the three
+  tiers; a Fable arm would only be informative for the masked target (30 sessions) and is left as
+  future work.
