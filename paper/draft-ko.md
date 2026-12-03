@@ -394,5 +394,6 @@ p = 0.06. 세 암호 모두 명세가 잘 되어 있고 AES는 학습 데이터�
 5. 관련 연구에서 "하네스/스캐폴딩 연구" 인용이 SWE-agent·Agentless 두 편뿐이다. 분량이 허락하면
    한두 편 더 넣는 것이 좋다.
 
-**채워진 것 (2026-12-03)**: 저자 Uijae Kim, Hwajeong Seo(교신, chrisvt424@gmail.com), 한성대학교;
-저장소 <https://github.com/Uisha-J/llm-crypto-harness> (제출 전에 public으로 전환). 저자 영문 표기만 확인하면 된다.
+**채워진 것 (2026-12-03)**: 저자 Uijae Kim(chrisvt424@gmail.com), Hwajeong Seo(교신), 한성대학교;
+저장소 <https://github.com/Uisha-J/llm-crypto-harness> (제출 전에 public으로 전환).
+**남은 것**: 교신저자 이메일 추가, 저자 영문 표기 확인.
