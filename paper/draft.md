@@ -3,7 +3,7 @@ title: "Does the Harness Matter? Sensor Layers for LLM Coding Agents Implementin
 author:
   - "Uijae Kim, Hansung University, chrisvt424@gmail.com"
   - "Hwajeong Seo (corresponding author), Hansung University, hwajeong84@gmail.com"
-date: "Draft v0.4, 2026-12-03"
+date: "December 3, 2026"
 abstract: |
   Coding agents such as Claude Code do not work from a prompt alone: they work inside a
   *harness* of files, build targets and tools that the operator places in the working
