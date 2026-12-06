@@ -828,7 +828,8 @@ catches them when they are put in front of it, but at five repetitions per cell 
 show that it lowers their rate; half of what the test reported in this study was the
 test's own artefact, and the test certified only the `-O0` build it compiled - at `-O2`
 about half of the implementations in every arm leak. The testbed, oracle, sensor, the uncorrected and corrected verdicts
-and all 430 transcripts are available at <https://github.com/Uisha-J/llm-crypto-harness>.
+and the transcripts of all 430 sessions are available at <https://github.com/Uisha-J/llm-crypto-harness>
+(session data: release v0.7a, <https://github.com/Uisha-J/llm-crypto-harness/releases/tag/v0.7a>).
 
 # References
 
@@ -914,7 +915,13 @@ Docker build, and `scripts/run_all.ps1 -Stage S1..S4`. Decisions taken during th
 without a human in the loop are logged in `results/decisions.md`; gate verdicts in
 `results/gates.log`; the environment pin in `results/freeze*.json`; every graded number in
 `results/results.csv` (one row per session, frozen header) and `runs/<block>/<id>/`
-(transcript, snapshots, `result.json`). Figures are produced by `paper/figures.py`.
+(transcript, snapshots, `result.json`). The `runs/` tree is not tracked in git; it is
+distributed as the release asset `runs-v0.7a.tar.gz` (<https://github.com/Uisha-J/llm-crypto-harness/releases/tag/v0.7a>, SHA-256
+`FB9DB2CFC9E0393DC42E2C64930E71E6416D7FE29F312BC958C7122C72BFEDB`) with each run's `home/` directory (the agent's
+Claude Code configuration) excluded. Besides the 419 graded sessions and 11 pilots it holds
+two unanalysed probe directories, both logged in `results/decisions.md`: an E1 H0 pilot run
+before the H0 protocol was fixed, and a single Fable 5.2 session on the masked target.
+Figures are produced by `paper/figures.py`.
 
 # Appendix B - The guide text
 
