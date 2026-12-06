@@ -36,20 +36,12 @@ abstract: |
   of varying length, and a timing flag that fires by chance on a rare data-independent
   branch - identified from the sensor's output and confirmed by a one-line,
   semantics-preserving patch in the first case and by the branch's probability in the
-  second. We release the
-  harness, the oracle, the sensor, the uncorrected and corrected verdicts and all
-  transcripts.
+  second. A post-hoc variant of the sensor that also records memory-destination results
+  finds no further leak in the 90 sensor-arm implementations, and a repeatability check
+  shows that the sensor's sub-threshold statistics depend on the randomised address
+  layout, so only its verdicts are reproducible. We release the harness, the oracle, the
+  sensor and its variant, the uncorrected and corrected verdicts and all transcripts.
 ---
-
-<!-- DRAFT NOTES (삭제 전 체크)
-  * 저자 영문 표기(Uijae Kim) 확인. ePrint는 PDF 안에 이메일이 있어야 한다 (두 저자 모두 들어 있음).
-  * 저장소는 제출 전에 public으로 전환.
-  * 참고문헌 [1]-[20] 전부를 2026-12-06에 원본 페이지(arXiv/ePrint/RFC/USENIX/NIST/Crossref)와 저자·제목·
-    출처까지 다시 대조했다 ([17]에 E. Berman 누락, [20]의 다섯째 저자 오기, [6]의 워크숍 출처 누락을 고침).
-  * [6]: EASE 2026은 2026-06-09~12 글래스고에서 이미 열렸다(conf.researchr.org, 2026-12-07 확인). arXiv 페이지에
-    저널 참조 없음, Crossref에 프로시딩 항목 없음, ACM DL은 접근 거부(403) -> "to appear" 대신 "listed for ...;
-    no proceedings version located"로 적었다. 제출 직전 ACM DL에서 한 번 더 볼 것.
--->
 
 # 1 Introduction
 
@@ -104,7 +96,9 @@ container: the agent's own test files are never trusted and are checked for tamp
    reference masked AES (max |t| < 4) from unmasked code (|t| 30-120), flags
    input-dependent instruction counts, and maps leaks to source lines (Section 3.2). It
    is a software model of register-value leakage at `-O0`, with the blind spots listed in
-   Section 3.2 and the two defects that our own audit found in it (Section 5.4.1).
+   Section 3.2, the two defects that our own audit found in it and the address-layout
+   dependence of its sub-threshold statistics (Section 5.4.1); one blind spot,
+   memory-destination operations, is closed post hoc by a variant of the sensor.
 3. The results of 419 sessions in five blocks (Section 5): correctness is at the ceiling
    with any tool access, the benchmark sensor could only act as a stopping criterion in
    our design and model tier dominated, and the leakage sensor is the one sensor that
@@ -238,11 +232,14 @@ signature. The same code grades every run, executed against the template header 
 separate container so that a candidate cannot alter its own verdict.
 
 **Scope and blind spots.** The sensor sees the 14 general-purpose registers only. It does
-not see SIMD registers, memory-destination operations, calls into libc (`memcpy`,
-`memset`), or register-to-register *transitions* (Hamming distance), which real software
-masking is known to fail on [9, 20]; it models value leakage, not transition leakage. Key
+not see SIMD registers, memory-destination operations (a post-hoc variant that does is
+reported in Section 5.4.1), calls into libc (`memcpy`, `memset`), or register-to-register
+*transitions* (Hamming distance), which real software masking is known to fail on [9, 20];
+it models value leakage, not transition leakage. Key
 expansion and the round keys are in clear by the interface, so key-schedule leakage is out
-of scope, as are table-lookup addresses and cache behaviour. The per-instruction-index
+of scope, as is cache behaviour; a register write that forms a table address is recorded
+like any other write, which makes the statistics depend on the address layout
+(Section 5.4.1). The per-instruction-index
 t-test assumes that every trace executes the same instruction sequence; a candidate whose
 instruction count depends on the data breaks that assumption, and Section 5.4 reports how
 many candidates do (3 of 135) and how their verdicts were handled. Finally, the timing
@@ -501,11 +498,36 @@ set) sit at the threshold, which is roughly where a 2-set rule with |t| > 4.5 sh
 expected to put noise maxima over $10^{6}$ (strongly correlated) positions; we do not read
 them as leaks.
 
+Two further checks bear on these threshold-adjacent verdicts. The first is the seed: we
+re-ran the frozen sensor on the two patched copies with ten further seeds each (2-11)
+and ten more times at the original seed. All 40 runs report 0 leaky points with
+constant-length traces; single-set maxima range from 4.1 to 5.7 and never coincide across
+the two sets. (The patched E5 copy is "clean" in 10 of 10 runs at the new seeds as well,
+but variable-length in every one, so it stays not assessable.) The second is that the
+seed does not fix everything. Repeating the frozen sensor 30 times at seed 1 on one
+constant-length, non-leaking candidate (E3-H2 Opus/AES seed 3) gave 0 leaky points every
+time but a different set-2 encryption maximum in 7 runs (3.31 in 23 runs, 3.37 to 4.24 in
+the other 7), while 15 runs with address-space randomisation disabled in the container
+(`setarch -R`) were identical. A diagnostic copy of the driver that dumps every step with
+|t| > 3 names the cause: the only run-dependent steps are two `add` instructions in the
+candidate's masked table lookup (`T[(uint8_t)(x ^ m)]` and `v = T[v]`) that form the
+address of a stack-resident table from its base and a masked index. The hook records the
+Hamming weight of that address, and the carries from the randomised base make it a
+different function of the index in every process. The seed fixes the inputs and the
+masks, not the addresses; every post-hoc run in this paper used the same seed but not the
+same address layout, and sub-threshold maxima are therefore reproducible only to about
+one unit of t. No verdict changed in any repetition we made (the 45 runs just described,
+the 40 patched runs, and two passes of the memory-destination variant below over all 135
+candidates, which reproduce the frozen leaky-point counts exactly for every
+constant-length candidate), but a verdict within one unit of the threshold in both sets
+should be read with that noise in mind.
+
 The lesson for the sensor is simple and we state it as a requirement rather than a
 caveat: a trace-aligned leakage test must refuse to grade a candidate whose trace length
-is not constant, and report that as a constant-time defect in its own right. The frozen
-sensor did not; its verdicts on 3 of 135 candidates are therefore unreliable in both
-directions, and two of them were wrong. Applying the requirement to our own data, the
+is not constant, and report that as a constant-time defect in its own right; and it must
+run with address-space randomisation disabled, so that its statistics are a function of
+the inputs alone. The frozen sensor did neither; its verdicts on 3 of 135 candidates are
+therefore unreliable in both directions, and two of them were wrong. Applying the requirement to our own data, the
 three candidates are constant-time defects (a branch, or a loop bound, on one bit of a
 share: first-order data-independent, but not constant-time), and Table 5 counts them as
 such - two in H2, both removed by the one-line patch, and one in H4-blind, which the
@@ -530,31 +552,46 @@ medians 921, 926 and 953; Mann-Whitney p > 0.7 for every pair), so the shorter H
 come from loop structure
 (masked tables built once per call instead of once per byte), not from fewer instrumented
 instructions. The qualification is the memory-destination ALU operations, which the hook
-does not record: they are rare everywhere (per-arm medians of 24, 29 and 27 per
-candidate; the median per-candidate share of the static instructions is 2.6 %, 3.7 % and
-3.4 %) but slightly *more* frequent in the two sensor arms than at H2 (Mann-Whitney
-p = 0.01 and 0.04). A recombination compiled as a read-modify-write to the stack would be
-invisible to the sensor. We found none in the leak sites we inspected, but those sites are
-H2's; the candidates in question are the H4 and H4-blind ones the sensor passed, and for
-them the `-O2` regrade of Section 5.4.2, where the sensor sees a different instruction
-stream, is the only indirect check we have (it does not separate the arms). A sensor that
-also hooks memory destinations is the proper test and we did not build it. The symmetric
-reading also holds: the 15 H2 candidates that call
+does not record. Counted strictly (an ALU instruction whose destination operand is
+memory) they are rare everywhere - per-arm medians of 17, 20 and 18 per candidate, a
+median 1.7 %, 2.1 % and 2.0 % of the static instructions - and slightly *more* frequent
+at H4 than at H2 (Mann-Whitney p = 0.03 for the count, 0.04 for the share), while
+H4-blind is not distinguishable from H2 (p = 0.10 and 0.16; H4 against H4-blind p = 0.59).
+A recombination compiled as a read-modify-write to the stack would be invisible to the
+sensor. We therefore built, post hoc, a variant of the sensor that reads every
+memory-destination result back into a register and feeds it to the same hook
+(`targets/common/leak-memdst/`; the frozen sensor is untouched), checked it on a positive
+control that recombines the shares only in a stack variable (frozen sensor: no leakage,
+max |t| 2.8; variant: |t| up to 23.9 at the memory destinations), and re-graded all 135
+candidates with it in the pinned container, with the reading rules written to
+`results/decisions.md` before the run. The register-write part of the variant reproduces
+the frozen verdicts for all 132 constant-length candidates (identical leaky-point counts,
+N and timing flags, including the two confirmed H2 leaks); for the 3 variable-length
+candidates the extra hooks change the trace offsets and the counts are not comparable (2
+of the 3 differ). No H4 or H4-blind candidate leaks through the blind spot: in the 90
+candidates no memory-destination point reaches |t| > 4.5 in both sets with the same sign,
+the largest two-set score at a memory destination being 3.62 at H4 and 3.39 at H4-blind
+(3.72 among the constant-length H2 candidates). Dynamically, about 6 % of the hook steps
+in every arm are memory-destination results (medians 6.2, 6.0 and 5.9 %; p > 0.5 for
+every pair), mostly loop counters. The static over-representation at H4 is therefore not
+a hidden recombination. The symmetric reading also holds: the 15 H2 candidates that call
 `memcpy`/`memset` have a few uninstrumented instructions each, so H2 may have been
-under-graded by the same blind spot; the calls move shares and masks without recombining
+under-graded by that blind spot; the calls move shares and masks without recombining
 them, so we do not expect that to hide a first-order leak, but we cannot exclude it.
 
 | Arm / model | sessions using xmm | sessions calling `memcpy`/`memset` | memory-destination ALU ops (median) | static instructions (median) |
 |---|---|---|---|---|
-| H2 / Haiku, Sonnet, Opus | 0, 0, 0 | 3, 12, 0 | 24, 22, 25 | 893, 849, 994 |
-| H4 / Haiku, Sonnet, Opus | 0, 0, 0 | 2, 2, 0 | 30, 25, 37 | 879, 908, 979 |
-| H4-blind / Haiku, Sonnet, Opus | 0, 0, 0 | 1, 3, 0 | 32, 24, 29 | 970, 905, 955 |
+| H2 / Haiku, Sonnet, Opus | 0, 0, 0 | 3, 12, 0 | 19, 16, 20 | 893, 849, 994 |
+| H4 / Haiku, Sonnet, Opus | 0, 0, 0 | 2, 2, 0 | 19, 19, 22 | 879, 908, 979 |
+| H4-blind / Haiku, Sonnet, Opus | 0, 0, 0 | 1, 3, 0 | 21, 17, 18 | 970, 905, 955 |
 
 Table 5b: Static audit of the sensor's blind spots in the 135 masked candidates
 (15 per cell; medians over the 15), compiled inside the pinned container image with the sensor's compiler line
 (gcc 12.2.0, Debian 12.2.0-14+deb12u1, `-std=c99 -O0 -g -mno-red-zone
--fno-asynchronous-unwind-tables`); `scripts/static_blindspots.py`,
-`results/static-audit/`.
+-fno-asynchronous-unwind-tables`). A memory-destination ALU op is one whose destination
+(last) operand is memory; the count agrees with the dynamic variant's hook count for all
+135 candidates. `scripts/static_blindspots.py`, `results/static-audit/`;
+`scripts/memdst_regrade.py`, `results/memdst-regrade/`.
 
 ### 5.4.2 Regrading every candidate at -O2 (secondary endpoint)
 
@@ -562,7 +599,8 @@ The `make leak` the agents ran, and the primary grading, compile the candidate a
 so that every intermediate value of the source is materialised and the sensor sees the
 code as written. Compilers are known to fold shares back together. To see how much of the
 `-O0` picture survives optimisation we re-ran the identical sensor (same N, seed,
-threshold and criterion) on all 135 candidates compiled with `-O2`; the reporting rules
+threshold and criterion; the seed fixes inputs and masks but not the address layout,
+Section 5.4.1) on all 135 candidates compiled with `-O2`; the reporting rules
 were fixed before the run (Section 4) and the `-O0` verdict remains the primary endpoint,
 because `-O0` is what the agents' sensor measured.
 

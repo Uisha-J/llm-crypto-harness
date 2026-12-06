@@ -6,7 +6,7 @@ sensor's own gcc line (leak/leak.py: gcc -std=c99 -O0 -g -mno-red-zone
 assembly audited is the assembly the sensor instrumented.  Then counts, per candidate:
   xmm      - instructions touching an %xmm register (the hook ignores SIMD destinations)
   libc     - calls into uninstrumented code (memcpy/memset/memmove/... via PLT)
-  memdst   - ALU operations whose destination is memory (the hook records register writes only)
+  memdst   - ALU operations whose destination (last operand) is memory (the hook records register writes only)
   n        - static instruction count
 Writes results/static-audit/candidates.csv and summary.csv (per arm x model: n candidates,
 medians, and the number of candidates with xmm > 0 / libc > 0).
@@ -57,7 +57,11 @@ print("compiler:", gccv)
 
 # 2. count on the host (text only)
 CALL_RE = re.compile(r"^call\s+(\S+)")
-MEMDST_RE = re.compile(r"^(xor|and|or|add|sub|not|neg|shl|shr|sal|sar|rol|ror|inc|dec)[bwlq]?\s+(.*,\s*)?-?\d*\(%")
+# destination = LAST operand must be memory (AT&T syntax). The earlier pattern also matched a memory
+# SOURCE with a register destination (e.g. "xorb -9(%rbp), %al"), which the sensor does see;
+# corrected 2026-12-07 after the memory-destination sensor variant counted strictly (decisions.md).
+MEMDST_RE = re.compile(r"^(xor|and|or|add|sub|not|neg|shl|shr|sal|sar|rol|ror|inc|dec)[bwlq]?\s+"
+                       r"(?:[^,]+,\s*)?-?\d*\(%[^)]*\)\s*$")
 rows, stats = [], defaultdict(list)
 for rid, rel, m in runs:
     p = os.path.join(asm_dir, rid + ".s")

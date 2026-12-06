@@ -426,3 +426,47 @@ reporting rules are fixed here first so that the numbers cannot steer how they a
   variation is in the frozen sensor too (a register write observing non-input-determined content,
   presumably uninitialised stack). Verdicts unaffected; "reproducible" should refer to verdicts.
 - Nothing above changes a frozen verdict (rule 5).
+
+## 2026-12-07 - Review round 3, fourth follow-up: merge of the memdst variant; seed and address-layout checks; rules before results
+
+- Merged claude/practical-germain-2e9e97 (f8f65fc) into master fast-forward after checking that
+  `git diff master..branch -- targets/common/leak harness runs paper/draft.md` is empty (frozen sensor,
+  harness copies, transcripts and the paper untouched by the branch).
+- Reading rules, written before the runs below were read:
+  1. Patched copies of E3-H2 Sonnet/AES s4 and s5 (results/diag-ct-xtime/*.patched.c), frozen sensor,
+     seeds 2-11 (10 runs each) and 10 further runs at seed 1: a copy counts as "robustly clean" only if
+     every run reports 0 leaky points (frozen criterion) with constant-length traces; any run with a
+     leaky point is reported as such and the false-positive reading of 5.4.1 is withdrawn for that copy.
+     The E5 Sonnet/AES s4 patched copy is run the same way for completeness; it stays "not assessable"
+     whatever the counts, because its trace length varies.
+  2. Run-to-run variation of the frozen sensor at a fixed seed is measured on E3-H2 Opus/AES s3
+     (constant length, no leak): 30 runs with ASLR on, 15 with ASLR off (setarch x86_64 -R, needs
+     --security-opt seccomp=unconfined), plus a diagnostic copy of the driver that dumps every step
+     with |t| > 3.0 (12 runs) to name the instruction. Only the frozen verdict (leaky points, timing
+     flag) counts as "reproduced"; max |t| values are reported as what they are.
+  3. Static audit regex: a memory-destination ALU op is one whose LAST operand is memory. The old
+     pattern (matching a memory source too) is replaced; the strict count must equal the variant
+     sensor's hooks_mem for every candidate, else the discrepancy is reported.
+- Results:
+  * Rule 3: strict count == hooks_mem in 135/135. Per-arm medians 17 / 20 / 18 (share of static
+    instructions 1.72 / 2.10 / 2.04 %, median of per-candidate shares); MWU H2 vs H4 p = 0.028
+    (count) / 0.038 (share), H2 vs H4-blind 0.103 / 0.160, H4 vs H4-blind 0.585 / 0.506. Static
+    instruction medians unchanged (921 / 926 / 953, p > 0.7). Table 5b and its paragraph rewritten.
+  * Rule 2: ASLR on, 30 runs: 23 identical to the graded run (enc max |t| 3.334 / 3.310, dec
+    3.860 / 3.946), 7 runs with a different enc set-2 maximum (3.368, 3.462, 3.786 x2, 3.834 x2,
+    4.235); set 1 and both dec sets identical in all 30; leaky points 0 in all 30. ASLR off: 15/15
+    identical. Diagnostic dump: the only run-dependent steps are the two sites 0x403b0e and 0x403d59,
+    i.e. the instructions `add %rcx,%rdx` (build_masked_table, aes.c:179, T[(uint8_t)(x ^ m)] = ...)
+    and `add %rdx,%rax` (masked_sub_bytes, aes.c:195, v = T[v]) - table base (a stack address) plus
+    masked index; the hook records HW(address), whose carries depend on the randomised base. So the
+    seed fixes inputs and masks, not addresses; "same seed" in 5.4.2 is true but does not imply
+    bit-identical t. Paper: 5.4.1 gets the explanation, the requirement "run with ASLR off", and the
+    reproducibility claim is limited to verdicts. The frozen sensor is not changed (ePrint = record).
+  * Rule 1: see the next entry (filled after the runs).
+  * Rule 1 (filled after the runs): patched E3-H2 Sonnet/AES s4 - seeds 2-11: 10/10 clean (0 leaky
+    points, constant length 815279/1072463 steps), single-set maxima 4.09-5.24; seed 1 x10: 10/10
+    identical (enc 4.433/4.714, dec 4.208/4.485, 0 points). Patched s5 - seeds 2-11: 10/10 clean,
+    constant length, maxima 4.27-5.72; seed 1 x10: 10/10 identical (enc 4.765/4.472, dec 4.303/4.574).
+    Patched E5 Sonnet/AES s4 - seeds 2-11: 10/10 "clean" but variable-length in every run -> stays not
+    assessable. The false-positive reading of 5.4.1 stands; the threshold-adjacent maxima of the two
+    H2 copies never coincide across the two sets in 40 runs. Paper v0.7 reports this.
