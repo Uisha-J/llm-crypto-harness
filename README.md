@@ -52,6 +52,7 @@ python scripts/test_gates.py                  # 4.4: gate unit tests
 python eval/leak.py --selftest                # G4: leak sensor (masked ref clean, unmasked refs leak), needs Docker
 python -I scripts/diag_ct_xtime.py          # review 2026-12-06 A: constant-time-xtime diagnostic on the 3 variable-length candidates
 python -I scripts/o2_regrade.py              # review 2026-12-06 B: regrade all 135 masked candidates at -O2 (results/o2-regrade/)
+python -I scripts/static_blindspots.py        # review 2026-12-06 round 3: static blind-spot audit of the 135 candidates, compiled in the container (results/static-audit/)
 docker build -t llm-crypto-harness:2.1.321 docker/
 .\scripts\run_one.ps1 -Stage S0 -Block E1 -Harness H2 -Model sonnet -Alg aes -Seed 0
 .\scripts\run_all.ps1 -Stage S0               # pilot (5 runs), then -Stage S1 (54), -Stage S2, -Stage S3, -Stage S4 (E5, 45)

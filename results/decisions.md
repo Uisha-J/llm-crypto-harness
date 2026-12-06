@@ -286,3 +286,23 @@ reporting rules are fixed here first so that the numbers cannot steer how they a
 - Review provenance: the reviews were produced by an LLM at the authors' request and checked by the
   authors; the paper now says so. ePrint's operations page (checked 2026-12-06) states no
   generative-AI policy; authors must be identifiable humans and are responsible for the content.
+
+## 2026-12-06 - Review round 3, follow-up: toolchain of the post-hoc measurements; |t| cap
+
+- Toolchain check. The xtime-patch rerun (scripts/diag_ct_xtime.py) and the -O2 regrade
+  (scripts/o2_regrade.py) both call eval/leak.py, which runs the frozen sensor inside the pinned image
+  llm-crypto-harness:2.1.321 (gcc 12.2.0, Debian 12.2.0-14+deb12u1); the recorded leak sites are
+  Linux ELF addresses (0x401xxx). The STATIC audit behind Table 5b, however, had been compiled on the
+  Windows host with MSYS2 gcc 16.2 (scratch script), which is why `___chkstk_ms` appeared.
+  Redone inside the container with the sensor's exact gcc line: scripts/static_blindspots.py ->
+  results/static-audit/{candidates,summary}.csv. Result: no stack probes; memcpy/memset sessions
+  H2 3/12/0, H4 2/2/0, H4-blind 1/3/0 (= 15 / 4 / 4; the earlier "3" for H4-blind was a miscount of
+  the same list); xmm 0 everywhere; memory-destination ALU medians 22-37; static instructions 849-994.
+  Table 5b and its text replaced; the stack-probe column is gone; compiler named in the caption.
+- |t| cap. driver.c welch(): zero variance in both groups -> t = 0 if the means are equal (not
+  counted), +-1e9 if they differ (printed as 1e8). The 4 capped phases (E3-H2 haiku/seed-5 enc,
+  E3-H4 haiku/seed-4 dec, E3-H4 sonnet/seed-3 dec, E5 haiku/seed-1 dec) are capped in one set only;
+  the other set is finite at the same instruction (37-65) and each phase has 344-671 leaky points
+  with non-capped top points at min-over-sets |t| 30-65. Table 5c unchanged; footnote added.
+- References re-verified on the primary pages: [17] was missing E. Berman; [20] had "M. Tunstall"
+  for M. Wagner. Fixed. [19] ePrint 2018/562 added as the extended version.

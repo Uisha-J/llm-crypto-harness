@@ -44,7 +44,8 @@ abstract: |
 <!-- DRAFT NOTES (삭제 전 체크)
   * 저자 영문 표기(Uijae Kim) 확인. ePrint는 PDF 안에 이메일이 있어야 한다 (두 저자 모두 들어 있음).
   * 저장소는 제출 전에 public으로 전환.
-  * 참고문헌은 모두 arXiv/DBLP/학회 페이지로 확인한 것만 넣었다 (2026-12-03).
+  * 참고문헌 [1]-[15]는 2026-12-03, [16]-[20]은 2026-12-06에 arXiv/ePrint 페이지로 저자·제목을 대조했다
+    ([17]에 E. Berman 누락, [20]의 다섯째 저자 오기를 그때 고침).
 -->
 
 # 1 Introduction
@@ -98,7 +99,9 @@ container: the agent's own test files are never trusted and are checked for tamp
    5-60 s and needs no board or simulator: the candidate's own `-O0` assembly is
    instrumented so that every register write is t-tested fixed-vs-random. It separates a
    reference masked AES (max |t| < 4) from unmasked code (|t| 30-120), flags
-   input-dependent instruction counts, and maps leaks to source lines (Section 3.2).
+   input-dependent instruction counts, and maps leaks to source lines (Section 3.2). It
+   is a software model of register-value leakage at `-O0`, with the blind spots listed in
+   Section 3.2 and the two defects that our own audit found in it (Section 5.4.1).
 3. The results of 419 sessions in five blocks (Section 5): correctness is at the ceiling
    with any tool access, the benchmark sensor could only act as a stopping criterion in
    our design and model tier dominated, and the leakage sensor is the one sensor that
@@ -478,7 +481,11 @@ instructions across traces. Both E3-H2 Sonnet verdicts fall in this class.
 To test whether the reported leaks were the masking or the misalignment, we replaced only
 the `xtime` expression by the branch-free `(a << 1) ^ (0x1b & (0 - (a >> 7)))` - the same
 function, the same shares, the same masks - and re-ran the frozen sensor on the patched
-copies (reporting rules fixed in advance, Section 4). Both E3-H2 verdicts disappear:
+copies (reporting rules fixed in advance, Section 4). Here and in Section 5.4.2 "the frozen
+sensor" means the unchanged `leak/leak.py` and `driver.c` executed inside the pinned
+container image of the experiment (gcc 12.2.0, Debian 12.2.0-14+deb12u1), not a host
+rebuild; the static audit of Table 5b was compiled in the same image with the sensor's
+own compiler line. Both E3-H2 verdicts disappear:
 seed 4 goes from 1459 leaky instructions (|t| 16) to 0 (max |t| 4.4 / 4.7), seed 5 from
 28/17 leaky instructions to 0 (max |t| 4.8 / 4.5), and both traces become constant-length.
 We therefore count them as sensor false positives, not as first-order leaks. The E5
@@ -510,28 +517,30 @@ leak or a failed test. In 45 of 45 H4 sessions the agent's first shell command r
 H4 agents knew from the source that every register write would be t-tested at `-O0`.
 Their code is shorter (the median Opus trace falls from 255 k instructions at H2 to 61 k
 at H4; Figure 3, right) but not, as far as a static audit can tell, written around the
-sensor's blind spots: Table 5b counts, in the `-O0` assembly of all 135 candidates, the
-constructs the sensor cannot see. No candidate in any arm uses SIMD registers; the H4 and
-H4-blind candidates call `memcpy`/`memset` *less* often than H2 (4 and 3 sessions of 45
-versus 15; the other uninstrumented calls are the compiler's stack probe `___chkstk_ms`,
-emitted once per large stack frame in 13 Opus and Haiku candidates, which touches no
-data), and memory-destination ALU operations are equally rare in all arms. The shorter H4
-traces come from loop structure (masked tables built once per call instead of once per
-byte), not from fewer instrumented instructions (the static instruction count is the
-same). The symmetric reading also holds: the 15 H2 candidates that call `memcpy`/`memset`
-have a few uninstrumented instructions each, so H2 may have been under-graded by the same
-blind spot; the calls move shares and masks without recombining them, so we do not expect
-that to hide a first-order leak, but we cannot exclude it.
+sensor's blind spots: Table 5b counts, in the assembly the sensor instruments (the
+sensor's own `gcc -S -O0` line, run in the pinned container), the constructs the sensor
+cannot see in all 135 candidates. No candidate in any arm uses SIMD registers; the H4
+and H4-blind candidates call `memcpy`/`memset` *less* often than H2 (4 and 4 sessions of
+45 versus 15; these are the only calls into uninstrumented code), and memory-destination
+ALU operations are rare in all arms (medians 22-37 of about 900 static instructions). The
+shorter H4 traces come from loop structure (masked tables built once per call instead of
+once per byte), not from fewer instrumented instructions (the static instruction count is
+the same). The symmetric reading also holds: the 15 H2 candidates that call
+`memcpy`/`memset` have a few uninstrumented instructions each, so H2 may have been
+under-graded by the same blind spot; the calls move shares and masks without recombining
+them, so we do not expect that to hide a first-order leak, but we cannot exclude it.
 
-| Arm / model | sessions using xmm | sessions calling `memcpy`/`memset` | sessions with a stack probe | memory-destination ALU ops (median) | static instructions (median) |
-|---|---|---|---|---|---|
-| H2 / Haiku, Sonnet, Opus | 0, 0, 0 | 3, 12, 0 | 1, 0, 3 | 19, 16, 20 | 869, 833, 995 |
-| H4 / Haiku, Sonnet, Opus | 0, 0, 0 | 2, 2, 0 | 0, 0, 4 | 19, 19, 22 | 873, 902, 976 |
-| H4-blind / Haiku, Sonnet, Opus | 0, 0, 0 | 1, 2, 0 | 0, 0, 5 | 21, 17, 18 | 986, 907, 952 |
+| Arm / model | sessions using xmm | sessions calling `memcpy`/`memset` | memory-destination ALU ops (median) | static instructions (median) |
+|---|---|---|---|---|
+| H2 / Haiku, Sonnet, Opus | 0, 0, 0 | 3, 12, 0 | 24, 22, 25 | 893, 849, 994 |
+| H4 / Haiku, Sonnet, Opus | 0, 0, 0 | 2, 2, 0 | 30, 25, 37 | 879, 908, 979 |
+| H4-blind / Haiku, Sonnet, Opus | 0, 0, 0 | 1, 3, 0 | 32, 24, 29 | 970, 905, 955 |
 
 Table 5b: Static audit of the sensor's blind spots in the 135 masked candidates
-(`gcc -S -O0`, 15 candidates per cell). A stack probe is a call to `___chkstk_ms`, the
-only other `call` into uninstrumented code.
+(15 per cell), compiled inside the pinned container image with the sensor's compiler line
+(gcc 12.2.0, Debian 12.2.0-14+deb12u1, `-std=c99 -O0 -g -mno-red-zone
+-fno-asynchronous-unwind-tables`); `scripts/static_blindspots.py`,
+`results/static-audit/`.
 
 ### 5.4.2 Regrading every candidate at -O2 (secondary endpoint)
 
@@ -558,10 +567,15 @@ trace, the E5 Sonnet/AES seed 4 candidate whose `gmul` loop survives optimisatio
 Three things follow. First, the three arms are indistinguishable at `-O2` (stratified
 permutation p = 0.73, 0.74 and 0.62 for the three pairwise contrasts): whatever the sensor
 did at `-O0`, it did nothing for the optimised build, which no arm's harness checked - the
-first of our pre-stated readings. Second, leakage at `-O2` is mostly a property of the
+first of the three readings written into `results/decisions.md` (entry of 6 December
+2026) before the regrade was run. Second, leakage at `-O2` is mostly a property of the
 cipher: SEED leaks in 43 of the 45 SEED candidates across the three arms (|t| typically
-around 30; in four phases of four candidates both groups have zero variance at some
-instruction and the sensor reports its cap of |t| = $10^{8}$), AES in 12 and ARIA in 10. The
+around 30; in one set of four phases of four candidates the sensor reports its cap of
+|t| = $10^{8}$, which `driver.c` emits when both groups have zero variance at an instruction
+and *different* means - equal means with zero variance give t = 0 and are not counted -
+and in each of these four phases the other set is finite at the same instruction (|t|
+37-65) and hundreds of other instructions exceed the threshold in both sets, so no
+verdict rests on a capped point), AES in 12 and ARIA in 10. The
 sensor's source attribution says where: in 41 of the 43 leaking SEED candidates the
 highest-|t| instruction lies in a hand-written masked gadget - a masked AND, modular
 adder, shift or XOR (functions named `sec_and`, `m_add`, `sh_xor` and the like) - or in
@@ -671,8 +685,10 @@ and model tier moved the result by a factor of two. For masking, the oracle the 
 by default (the KAT) is *blind* to the property of interest: all three genuine first-order
 errors in this study passed 1600 random-share checks (the third was caught by the sensor
 on the command after the checks passed), and two of them were the same error
-made twice by the same model. A sensor is the only defence against an error a model makes
-systematically. Whether the sensor *lowers the rate* of such errors we cannot say from
+made twice by the same model. In a harness whose other oracle is a correctness test, a
+sensor for the property is the only defence against an error a model makes
+systematically; a masking verifier or a formal gadget check [19] would be another, outside
+this study. Whether the sensor *lowers the rate* of such errors we cannot say from
 2-versus-0; the pre-audit 4-versus-0 that suggested it was half sensor artefact. And the `-O2` regrade shows the limit of the sensor as deployed: it
 certified the `-O0` build, and the optimised build of every arm leaks in about half the
 cases.
@@ -680,9 +696,10 @@ cases.
 **Guides versus sensors.** Our design kept the guides fixed except for one line, yet the
 agents turned the sensor into a guide whenever they could: all 45 H4 agents read the
 sensor's implementation as their first action. The black-box arm removed that channel and
-the first drafts did not return to the H2 rate; the single rule line that names the sensor
-appears to carry part of the effect on its own (the Opus trace lengths are the clearest
-sign). A harness that exposes its sensor source is a different treatment from one that
+the first drafts leaked in 1 of 45 against 2 of 45 at H2 - not a return to the H2 rate, but
+at five seeds per cell not distinguishable from one either; the single rule line that
+names the sensor may carry part of the effect on its own (the Opus trace lengths are the
+clearest sign, and only a placebo arm can confirm it). A harness that exposes its sensor source is a different treatment from one that
 does not, and a rule line without a sensor behind it is a third treatment that this study
 did not run. For an operator the practical reading is unchanged: put a sensor in the loop
 for every property the agent cannot verify by reading its own code, expect 20-50 % more
@@ -804,18 +821,18 @@ algorithm. RFC 4269, 2005. <https://www.rfc-editor.org/rfc/rfc4269>
 [16] X. Chen, M. Lin, N. Schärli, D. Zhou. Teaching large language models to self-debug.
 ICLR 2024. <https://arxiv.org/abs/2304.05128>
 
-[17] N. Shinn, F. Cassano, A. Gopinath, K. Narasimhan, S. Yao. Reflexion: Language agents
-with verbal reinforcement learning. NeurIPS 2023. <https://arxiv.org/abs/2303.11366>
+[17] N. Shinn, F. Cassano, E. Berman, A. Gopinath, K. Narasimhan, S. Yao. Reflexion:
+Language agents with verbal reinforcement learning. NeurIPS 2023. <https://arxiv.org/abs/2303.11366>
 
 [18] B. Chen, F. Zhang, A. Nguyen, D. Zan, Z. Lin, J.-G. Lou, W. Chen. CodeT: Code
 generation with generated tests. ICLR 2023. <https://arxiv.org/abs/2207.10397>
 
 [19] G. Barthe, S. Belaïd, G. Cassiers, P.-A. Fouque, B. Grégoire, F.-X. Standaert.
 maskVerif: Automated verification of higher-order masking in presence of physical
-defaults. ESORICS 2019, LNCS 11735, pp. 300-318.
+defaults. ESORICS 2019, LNCS 11735, pp. 300-318. Extended version: IACR ePrint 2018/562.
 <https://doi.org/10.1007/978-3-030-29959-0_15>
 
-[20] M. A. Shelton, N. Samwel, L. Batina, F. Regazzoni, M. Tunstall, Y. Yarom. Rosita:
+[20] M. A. Shelton, N. Samwel, L. Batina, F. Regazzoni, M. Wagner, Y. Yarom. Rosita:
 Towards automatic elimination of power-analysis leakage in ciphers. NDSS 2021.
 <https://arxiv.org/abs/1912.05183>
 

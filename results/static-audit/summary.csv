@@ -1,0 +1,10 @@
+arm,model,candidates,xmm_gt0,libc_gt0,libc_names,memdst_median,instr_median,compiler
+H2,haiku,15,0,3,memset,24,893,gcc (Debian 12.2.0-14+deb12u1) 12.2.0
+H2,opus,15,0,0,,25,994,gcc (Debian 12.2.0-14+deb12u1) 12.2.0
+H2,sonnet,15,0,12,memset,22,849,gcc (Debian 12.2.0-14+deb12u1) 12.2.0
+H4,haiku,15,0,2,memcpy memset,30,879,gcc (Debian 12.2.0-14+deb12u1) 12.2.0
+H4,opus,15,0,0,,37,979,gcc (Debian 12.2.0-14+deb12u1) 12.2.0
+H4,sonnet,15,0,2,memset,25,908,gcc (Debian 12.2.0-14+deb12u1) 12.2.0
+H4-blind,haiku,15,0,1,memset,32,970,gcc (Debian 12.2.0-14+deb12u1) 12.2.0
+H4-blind,opus,15,0,0,,29,955,gcc (Debian 12.2.0-14+deb12u1) 12.2.0
+H4-blind,sonnet,15,0,3,memset,24,905,gcc (Debian 12.2.0-14+deb12u1) 12.2.0
