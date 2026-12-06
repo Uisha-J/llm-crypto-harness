@@ -1,0 +1,285 @@
+{
+ "leakage": true,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "enc": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 33006,
+  "warmup_len": 33006,
+  "len": {
+   "fixed": [
+    [
+     33006,
+     33006
+    ],
+    [
+     33006,
+     33006
+    ]
+   ],
+   "random": [
+    [
+     33006,
+     33006
+    ],
+    [
+     33006,
+     33006
+    ]
+   ]
+  },
+  "max_t": [
+   24.728,
+   22.941
+  ],
+  "leaky_points": 121,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 32593,
+    "reg": "rdx",
+    "t": [
+     23.59,
+     22.94
+    ],
+    "site": "0x401b25",
+    "where": "aria.c:187 in masked_cipher"
+   },
+   {
+    "step": 19634,
+    "reg": "rdx",
+    "t": [
+     21.02,
+     20.92
+    ],
+    "site": "0x401b25",
+    "where": "aria.c:187 in masked_cipher"
+   },
+   {
+    "step": 32843,
+    "reg": "rdx",
+    "t": [
+     -24.73,
+     -20.16
+    ],
+    "site": "0x401b25",
+    "where": "aria.c:187 in masked_cipher"
+   },
+   {
+    "step": 29966,
+    "reg": "rdx",
+    "t": [
+     -20.69,
+     -20.1
+    ],
+    "site": "0x401b25",
+    "where": "aria.c:187 in masked_cipher"
+   },
+   {
+    "step": 18358,
+    "reg": "rdx",
+    "t": [
+     20.08,
+     21.35
+    ],
+    "site": "0x401b25",
+    "where": "aria.c:187 in masked_cipher"
+   },
+   {
+    "step": 32743,
+    "reg": "rdx",
+    "t": [
+     -22.61,
+     -19.5
+    ],
+    "site": "0x401b25",
+    "where": "aria.c:187 in masked_cipher"
+   },
+   {
+    "step": 32968,
+    "reg": "rdx",
+    "t": [
+     -21.02,
+     -19.35
+    ],
+    "site": "0x401b25",
+    "where": "aria.c:187 in masked_cipher"
+   },
+   {
+    "step": 16682,
+    "reg": "rdx",
+    "t": [
+     20.19,
+     18.97
+    ],
+    "site": "0x401b25",
+    "where": "aria.c:187 in masked_cipher"
+   },
+   {
+    "step": 24037,
+    "reg": "rdx",
+    "t": [
+     15.57,
+     16.33
+    ],
+    "site": "0x401b25",
+    "where": "aria.c:187 in masked_cipher"
+   },
+   {
+    "step": 25363,
+    "reg": "rdx",
+    "t": [
+     -15.13,
+     -16.07
+    ],
+    "site": "0x401b25",
+    "where": "aria.c:187 in masked_cipher"
+   }
+  ]
+ },
+ "dec": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 38754,
+  "warmup_len": 38754,
+  "len": {
+   "fixed": [
+    [
+     38754,
+     38754
+    ],
+    [
+     38754,
+     38754
+    ]
+   ],
+   "random": [
+    [
+     38754,
+     38754
+    ],
+    [
+     38754,
+     38754
+    ]
+   ]
+  },
+  "max_t": [
+   31.838,
+   31.996
+  ],
+  "leaky_points": 142,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 31280,
+    "reg": "rdx",
+    "t": [
+     31.84,
+     32.0
+    ],
+    "site": "0x401b25",
+    "where": "aria.c:187 in masked_cipher"
+   },
+   {
+    "step": 22724,
+    "reg": "rdx",
+    "t": [
+     -23.03,
+     -23.44
+    ],
+    "site": "0x401b25",
+    "where": "aria.c:187 in masked_cipher"
+   },
+   {
+    "step": 28428,
+    "reg": "rdx",
+    "t": [
+     23.48,
+     22.34
+    ],
+    "site": "0x401b25",
+    "where": "aria.c:187 in masked_cipher"
+   },
+   {
+    "step": 34232,
+    "reg": "rdx",
+    "t": [
+     22.13,
+     24.42
+    ],
+    "site": "0x401b25",
+    "where": "aria.c:187 in masked_cipher"
+   },
+   {
+    "step": 24075,
+    "reg": "rdx",
+    "t": [
+     -22.0,
+     -22.9
+    ],
+    "site": "0x401b25",
+    "where": "aria.c:187 in masked_cipher"
+   },
+   {
+    "step": 25576,
+    "reg": "rdx",
+    "t": [
+     -21.27,
+     -25.13
+    ],
+    "site": "0x401b25",
+    "where": "aria.c:187 in masked_cipher"
+   },
+   {
+    "step": 23850,
+    "reg": "rdx",
+    "t": [
+     -22.97,
+     -20.32
+    ],
+    "site": "0x401b25",
+    "where": "aria.c:187 in masked_cipher"
+   },
+   {
+    "step": 26902,
+    "reg": "rdx",
+    "t": [
+     -21.97,
+     -20.24
+    ],
+    "site": "0x401b25",
+    "where": "aria.c:187 in masked_cipher"
+   },
+   {
+    "step": 26977,
+    "reg": "rdx",
+    "t": [
+     20.15,
+     20.14
+    ],
+    "site": "0x401b25",
+    "where": "aria.c:187 in masked_cipher"
+   },
+   {
+    "step": 26752,
+    "reg": "rdx",
+    "t": [
+     19.9,
+     23.23
+    ],
+    "site": "0x401b25",
+    "where": "aria.c:187 in masked_cipher"
+   }
+  ]
+ },
+ "hooks": 422,
+ "output": "leak sensor: first-order fixed-vs-random t-test on every register write, -O2, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 33006 instructions per call (constant); N = 100; max |t| = 24.7 / 22.9; leaky points: 121\n    aria.c:187 in masked_cipher  (reg rdx, t = 23.6 / 22.9)\n    aria.c:187 in masked_cipher  (reg rdx, t = 21.0 / 20.9)\n    aria.c:187 in masked_cipher  (reg rdx, t = -24.7 / -20.2)\n    aria.c:187 in masked_cipher  (reg rdx, t = -20.7 / -20.1)\n    aria.c:187 in masked_cipher  (reg rdx, t = 20.1 / 21.4)\n    aria.c:187 in masked_cipher  (reg rdx, t = -22.6 / -19.5)\n    aria.c:187 in masked_cipher  (reg rdx, t = -21.0 / -19.4)\n    aria.c:187 in masked_cipher  (reg rdx, t = 20.2 / 19.0)\ndecrypt: 38754 instructions per call (constant); N = 100; max |t| = 31.8 / 32.0; leaky points: 142\n    aria.c:187 in masked_cipher  (reg rdx, t = 31.8 / 32.0)\n    aria.c:187 in masked_cipher  (reg rdx, t = -23.0 / -23.4)\n    aria.c:187 in masked_cipher  (reg rdx, t = 23.5 / 22.3)\n    aria.c:187 in masked_cipher  (reg rdx, t = 22.1 / 24.4)\n    aria.c:187 in masked_cipher  (reg rdx, t = -22.0 / -22.9)\n    aria.c:187 in masked_cipher  (reg rdx, t = -21.3 / -25.1)\n    aria.c:187 in masked_cipher  (reg rdx, t = -23.0 / -20.3)\n    aria.c:187 in masked_cipher  (reg rdx, t = -22.0 / -20.2)\nRESULT: LEAKAGE (first-order leakage detected - an intermediate value depends on the unmasked input)\n",
+ "exit_code": 1,
+ "_seconds": 1.4,
+ "_run_id": "S4-E5-H4-blind-opus-aria-masked-3",
+ "_opt": "O2"
+}

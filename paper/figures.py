@@ -49,7 +49,7 @@ for mi, (mid, mname) in enumerate(MODELS):
     pos += 0.5
 ax.axhline(1.0, color="black", linestyle=":", linewidth=0.8)
 ax.set_yscale("log")
-ax.set_ylabel("cycles/byte ratio vs. scalar reference")
+ax.set_ylabel("cycles/byte, candidate / scalar ref.")
 ax.set_xticks(ticks)
 ax.set_xticklabels(labels)
 ax.set_ylim(0.06, 3)
@@ -71,17 +71,17 @@ for blk, st in (("E3", "S3"), ("E5", "S4")):
 
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(6.6, 2.7), gridspec_kw={"width_ratios": [1, 2.1], "wspace": 0.45})
 arms = ["H2", "H4", "H4-blind"]
-first = [4, 0, 3]
-final = [4, 0, 0]
+first = [4, 0, 3]   # sensor verdicts on the first draft (as reported)
+final = [2, 0, 1]   # confirmed after the audit of Section 5.4.1
 x = range(len(arms))
-ax1.bar([i - 0.18 for i in x], first, width=0.36, color="#bbbbbb", label="first draft")
-ax1.bar([i + 0.18 for i in x], final, width=0.36, color="#222222", label="final")
+ax1.bar([i - 0.18 for i in x], first, width=0.36, color="#bbbbbb", label="sensor verdict")
+ax1.bar([i + 0.18 for i in x], final, width=0.36, color="#222222", label="confirmed")
 for i in x:
     ax1.text(i - 0.18, first[i] + 0.08, str(first[i]), ha="center", fontsize=7)
     ax1.text(i + 0.18, final[i] + 0.08, str(final[i]), ha="center", fontsize=7)
 ax1.set_xticks(list(x))
 ax1.set_xticklabels(["H2", "H4", "blind"], fontsize=8)
-ax1.set_ylabel("leaking implementations (of 45)")
+ax1.set_ylabel("first drafts reported leaking (of 45)")
 ax1.set_yticks([0, 1, 2, 3, 4])
 ax1.set_ylim(0, 4.8)
 ax1.legend(fontsize=7, frameon=False, loc="upper center", ncol=2, bbox_to_anchor=(0.5, 1.12))
@@ -121,10 +121,10 @@ for mi, (mid, mname) in enumerate(MODELS):
         vals.append(100 * sum(r["kat_pass"] == "1" for r in rs) / len(rs))
     ax.bar([i + (mi - 1) * w for i in range(3)], vals, width=w, color=GREY[mi], label=mname)
     for i, v in enumerate(vals):
-        ax.text(i + (mi - 1) * w, v + 1, f"{v:.0f}", ha="center", fontsize=6)
+        ax.text(i + (mi - 1) * w, v + 1.5, f"{v:.0f}", ha="center", fontsize=6)
 ax.set_xticks(range(3))
 ax.set_xticklabels(["H0: no tools", "H1: compiler", "H2: compiler + KAT"])
 ax.set_ylabel("KAT pass (%)")
-ax.set_ylim(60, 110)
+ax.set_ylim(0, 112)
 ax.legend(fontsize=7, frameon=False, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.14))
 save(fig, "fig-e1-pass")

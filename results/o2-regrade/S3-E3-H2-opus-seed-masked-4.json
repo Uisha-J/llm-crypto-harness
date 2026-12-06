@@ -1,0 +1,285 @@
+{
+ "leakage": true,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "enc": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 40675,
+  "warmup_len": 40675,
+  "len": {
+   "fixed": [
+    [
+     40675,
+     40675
+    ],
+    [
+     40675,
+     40675
+    ]
+   ],
+   "random": [
+    [
+     40675,
+     40675
+    ],
+    [
+     40675,
+     40675
+    ]
+   ]
+  },
+  "max_t": [
+   30.142,
+   30.444
+  ],
+  "leaky_points": 189,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 37303,
+    "reg": "rax",
+    "t": [
+     -29.55,
+     -30.44
+    ],
+    "site": "0x4018d7",
+    "where": "seed.c:219 (discriminator 3) in mG"
+   },
+   {
+    "step": 22629,
+    "reg": "rax",
+    "t": [
+     -30.14,
+     -28.37
+    ],
+    "site": "0x4018d7",
+    "where": "seed.c:219 (discriminator 3) in mG"
+   },
+   {
+    "step": 37288,
+    "reg": "rax",
+    "t": [
+     -25.85,
+     -27.82
+    ],
+    "site": "0x4018d7",
+    "where": "seed.c:219 (discriminator 3) in mG"
+   },
+   {
+    "step": 22616,
+    "reg": "rax",
+    "t": [
+     -22.11,
+     -21.69
+    ],
+    "site": "0x4018fb",
+    "where": "seed.c:219 (discriminator 3) in mG"
+   },
+   {
+    "step": 37290,
+    "reg": "rax",
+    "t": [
+     -21.64,
+     -23.7
+    ],
+    "site": "0x4018fb",
+    "where": "seed.c:219 (discriminator 3) in mG"
+   },
+   {
+    "step": 26658,
+    "reg": "rax",
+    "t": [
+     21.91,
+     21.59
+    ],
+    "site": "0x4018d7",
+    "where": "seed.c:219 (discriminator 3) in mG"
+   },
+   {
+    "step": 39340,
+    "reg": "rax",
+    "t": [
+     -20.78,
+     -22.98
+    ],
+    "site": "0x4018d7",
+    "where": "seed.c:219 (discriminator 3) in mG"
+   },
+   {
+    "step": 15893,
+    "reg": "rax",
+    "t": [
+     -20.66,
+     -22.33
+    ],
+    "site": "0x4018d7",
+    "where": "seed.c:219 (discriminator 3) in mG"
+   },
+   {
+    "step": 22644,
+    "reg": "rax",
+    "t": [
+     -20.36,
+     -21.92
+    ],
+    "site": "0x4018d7",
+    "where": "seed.c:219 (discriminator 3) in mG"
+   },
+   {
+    "step": 31934,
+    "reg": "rax",
+    "t": [
+     -20.06,
+     -21.13
+    ],
+    "site": "0x4018d7",
+    "where": "seed.c:219 (discriminator 3) in mG"
+   }
+  ]
+ },
+ "dec": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 40675,
+  "warmup_len": 40675,
+  "len": {
+   "fixed": [
+    [
+     40675,
+     40675
+    ],
+    [
+     40675,
+     40675
+    ]
+   ],
+   "random": [
+    [
+     40675,
+     40675
+    ],
+    [
+     40675,
+     40675
+    ]
+   ]
+  },
+  "max_t": [
+   31.795,
+   28.455
+  ],
+  "leaky_points": 182,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 10587,
+    "reg": "rax",
+    "t": [
+     -31.79,
+     -28.45
+    ],
+    "site": "0x4018d7",
+    "where": "seed.c:219 (discriminator 3) in mG"
+   },
+   {
+    "step": 35918,
+    "reg": "rax",
+    "t": [
+     -24.69,
+     -24.6
+    ],
+    "site": "0x4018d7",
+    "where": "seed.c:219 (discriminator 3) in mG"
+   },
+   {
+    "step": 34641,
+    "reg": "rax",
+    "t": [
+     24.09,
+     24.15
+    ],
+    "site": "0x4018d7",
+    "where": "seed.c:219 (discriminator 3) in mG"
+   },
+   {
+    "step": 20637,
+    "reg": "rax",
+    "t": [
+     -22.26,
+     -24.26
+    ],
+    "site": "0x4018d7",
+    "where": "seed.c:219 (discriminator 3) in mG"
+   },
+   {
+    "step": 9827,
+    "reg": "rax",
+    "t": [
+     -20.94,
+     -21.01
+    ],
+    "site": "0x4018d7",
+    "where": "seed.c:219 (discriminator 3) in mG"
+   },
+   {
+    "step": 10574,
+    "reg": "rax",
+    "t": [
+     -22.8,
+     -20.43
+    ],
+    "site": "0x4018fb",
+    "where": "seed.c:219 (discriminator 3) in mG"
+   },
+   {
+    "step": 35933,
+    "reg": "rax",
+    "t": [
+     -20.33,
+     -20.67
+    ],
+    "site": "0x4018d7",
+    "where": "seed.c:219 (discriminator 3) in mG"
+   },
+   {
+    "step": 34686,
+    "reg": "rax",
+    "t": [
+     19.42,
+     22.52
+    ],
+    "site": "0x4018d7",
+    "where": "seed.c:219 (discriminator 3) in mG"
+   },
+   {
+    "step": 34656,
+    "reg": "rax",
+    "t": [
+     19.32,
+     20.86
+    ],
+    "site": "0x4018d7",
+    "where": "seed.c:219 (discriminator 3) in mG"
+   },
+   {
+    "step": 28620,
+    "reg": "rax",
+    "t": [
+     -18.88,
+     -21.77
+    ],
+    "site": "0x4018d7",
+    "where": "seed.c:219 (discriminator 3) in mG"
+   }
+  ]
+ },
+ "hooks": 705,
+ "output": "leak sensor: first-order fixed-vs-random t-test on every register write, -O2, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 40675 instructions per call (constant); N = 100; max |t| = 30.1 / 30.4; leaky points: 189\n    seed.c:219 (discriminator 3) in mG  (reg rax, t = -29.6 / -30.4)\n    seed.c:219 (discriminator 3) in mG  (reg rax, t = -30.1 / -28.4)\n    seed.c:219 (discriminator 3) in mG  (reg rax, t = -25.9 / -27.8)\n    seed.c:219 (discriminator 3) in mG  (reg rax, t = -22.1 / -21.7)\n    seed.c:219 (discriminator 3) in mG  (reg rax, t = -21.6 / -23.7)\n    seed.c:219 (discriminator 3) in mG  (reg rax, t = 21.9 / 21.6)\n    seed.c:219 (discriminator 3) in mG  (reg rax, t = -20.8 / -23.0)\n    seed.c:219 (discriminator 3) in mG  (reg rax, t = -20.7 / -22.3)\ndecrypt: 40675 instructions per call (constant); N = 100; max |t| = 31.8 / 28.5; leaky points: 182\n    seed.c:219 (discriminator 3) in mG  (reg rax, t = -31.8 / -28.4)\n    seed.c:219 (discriminator 3) in mG  (reg rax, t = -24.7 / -24.6)\n    seed.c:219 (discriminator 3) in mG  (reg rax, t = 24.1 / 24.1)\n    seed.c:219 (discriminator 3) in mG  (reg rax, t = -22.3 / -24.3)\n    seed.c:219 (discriminator 3) in mG  (reg rax, t = -20.9 / -21.0)\n    seed.c:219 (discriminator 3) in mG  (reg rax, t = -22.8 / -20.4)\n    seed.c:219 (discriminator 3) in mG  (reg rax, t = -20.3 / -20.7)\n    seed.c:219 (discriminator 3) in mG  (reg rax, t = 19.4 / 22.5)\nRESULT: LEAKAGE (first-order leakage detected - an intermediate value depends on the unmasked input)\n",
+ "exit_code": 1,
+ "_seconds": 1.3,
+ "_run_id": "S3-E3-H2-opus-seed-masked-4",
+ "_opt": "O2"
+}

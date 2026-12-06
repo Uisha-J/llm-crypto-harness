@@ -1,0 +1,114 @@
+{
+ "leakage": true,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "enc": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 581888,
+  "warmup_len": 581888,
+  "len": {
+   "fixed": [
+    [
+     581888,
+     581888
+    ],
+    [
+     581888,
+     581888
+    ]
+   ],
+   "random": [
+    [
+     581888,
+     581888
+    ],
+    [
+     581888,
+     581888
+    ]
+   ]
+  },
+  "max_t": [
+   8.194,
+   8.215
+  ],
+  "leaky_points": 3,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 310624,
+    "reg": "rdx",
+    "t": [
+     -8.19,
+     -8.22
+    ],
+    "site": "0x40427d",
+    "where": "aes.c:141 in masked_mul"
+   },
+   {
+    "step": 314022,
+    "reg": "rdx",
+    "t": [
+     -7.95,
+     -6.93
+    ],
+    "site": "0x40427d",
+    "where": "aes.c:141 in masked_mul"
+   },
+   {
+    "step": 227484,
+    "reg": "rdx",
+    "t": [
+     -6.26,
+     -6.16
+    ],
+    "site": "0x40427d",
+    "where": "aes.c:141 in masked_mul"
+   }
+  ]
+ },
+ "dec": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 670954,
+  "warmup_len": 670954,
+  "len": {
+   "fixed": [
+    [
+     670954,
+     670954
+    ],
+    [
+     670954,
+     670954
+    ]
+   ],
+   "random": [
+    [
+     670954,
+     670954
+    ],
+    [
+     670954,
+     670954
+    ]
+   ]
+  },
+  "max_t": [
+   5.235,
+   5.036
+  ],
+  "leaky_points": 0,
+  "timing_leak": false,
+  "top": []
+ },
+ "hooks": 1554,
+ "output": "leak sensor: first-order fixed-vs-random t-test on every register write, -O2, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 581888 instructions per call (constant); N = 100; max |t| = 8.2 / 8.2; leaky points: 3\n    aes.c:141 in masked_mul  (reg rdx, t = -8.2 / -8.2)\n    aes.c:141 in masked_mul  (reg rdx, t = -8.0 / -6.9)\n    aes.c:141 in masked_mul  (reg rdx, t = -6.3 / -6.2)\ndecrypt: 670954 instructions per call (constant); N = 100; max |t| = 5.2 / 5.0; leaky points: 0\nRESULT: LEAKAGE (first-order leakage detected - an intermediate value depends on the unmasked input)\n",
+ "exit_code": 1,
+ "_seconds": 7.7,
+ "_run_id": "S4-E5-H4-blind-haiku-aes-masked-1",
+ "_opt": "O2"
+}

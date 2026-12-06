@@ -1,0 +1,285 @@
+{
+ "leakage": true,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "enc": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 396313,
+  "warmup_len": 396313,
+  "len": {
+   "fixed": [
+    [
+     396313,
+     396313
+    ],
+    [
+     396313,
+     396313
+    ]
+   ],
+   "random": [
+    [
+     396313,
+     396313
+    ],
+    [
+     396313,
+     396313
+    ]
+   ]
+  },
+  "max_t": [
+   48.744,
+   34.454
+  ],
+  "leaky_points": 229,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 272315,
+    "reg": "r12",
+    "t": [
+     48.74,
+     30.45
+    ],
+    "site": "0x4019de",
+    "where": "seed.c:123 (discriminator 3) in m_xor"
+   },
+   {
+    "step": 222791,
+    "reg": "r12",
+    "t": [
+     39.53,
+     26.16
+    ],
+    "site": "0x4019de",
+    "where": "seed.c:123 (discriminator 3) in m_xor"
+   },
+   {
+    "step": 387884,
+    "reg": "r12",
+    "t": [
+     24.58,
+     34.45
+    ],
+    "site": "0x4019de",
+    "where": "seed.c:123 (discriminator 3) in m_xor"
+   },
+   {
+    "step": 354832,
+    "reg": "r12",
+    "t": [
+     29.39,
+     21.79
+    ],
+    "site": "0x4019de",
+    "where": "seed.c:123 (discriminator 3) in m_xor"
+   },
+   {
+    "step": 387832,
+    "reg": "r12",
+    "t": [
+     21.03,
+     22.43
+    ],
+    "site": "0x4019de",
+    "where": "seed.c:123 (discriminator 3) in m_xor"
+   },
+   {
+    "step": 41060,
+    "reg": "r12",
+    "t": [
+     -20.83,
+     -22.44
+    ],
+    "site": "0x4019de",
+    "where": "seed.c:123 (discriminator 3) in m_xor"
+   },
+   {
+    "step": 90584,
+    "reg": "r12",
+    "t": [
+     19.01,
+     20.01
+    ],
+    "site": "0x4019de",
+    "where": "seed.c:123 (discriminator 3) in m_xor"
+   },
+   {
+    "step": 156632,
+    "reg": "r12",
+    "t": [
+     -18.98,
+     -19.5
+    ],
+    "site": "0x4019de",
+    "where": "seed.c:123 (discriminator 3) in m_xor"
+   },
+   {
+    "step": 346445,
+    "reg": "r12",
+    "t": [
+     -18.93,
+     -18.96
+    ],
+    "site": "0x4019de",
+    "where": "seed.c:123 (discriminator 3) in m_xor"
+   },
+   {
+    "step": 41112,
+    "reg": "r12",
+    "t": [
+     -18.5,
+     -18.84
+    ],
+    "site": "0x4019de",
+    "where": "seed.c:123 (discriminator 3) in m_xor"
+   }
+  ]
+ },
+ "dec": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 396313,
+  "warmup_len": 396313,
+  "len": {
+   "fixed": [
+    [
+     396313,
+     396313
+    ],
+    [
+     396313,
+     396313
+    ]
+   ],
+   "random": [
+    [
+     396313,
+     396313
+    ],
+    [
+     396313,
+     396313
+    ]
+   ]
+  },
+  "max_t": [
+   32.924,
+   36.145
+  ],
+  "leaky_points": 214,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 297025,
+    "reg": "r12",
+    "t": [
+     32.92,
+     31.36
+    ],
+    "site": "0x4019de",
+    "where": "seed.c:123 (discriminator 3) in m_xor"
+   },
+   {
+    "step": 371259,
+    "reg": "r12",
+    "t": [
+     28.57,
+     36.15
+    ],
+    "site": "0x4019de",
+    "where": "seed.c:123 (discriminator 3) in m_xor"
+   },
+   {
+    "step": 371207,
+    "reg": "r12",
+    "t": [
+     28.03,
+     30.97
+    ],
+    "site": "0x4019de",
+    "where": "seed.c:123 (discriminator 3) in m_xor"
+   },
+   {
+    "step": 296973,
+    "reg": "r12",
+    "t": [
+     28.06,
+     27.69
+    ],
+    "site": "0x4019de",
+    "where": "seed.c:123 (discriminator 3) in m_xor"
+   },
+   {
+    "step": 156606,
+    "reg": "r8",
+    "t": [
+     25.6,
+     30.82
+    ],
+    "site": "0x401831",
+    "where": "seed.c:118 in m_and"
+   },
+   {
+    "step": 131922,
+    "reg": "r12",
+    "t": [
+     25.24,
+     25.51
+    ],
+    "site": "0x4019de",
+    "where": "seed.c:123 (discriminator 3) in m_xor"
+   },
+   {
+    "step": 296921,
+    "reg": "r12",
+    "t": [
+     22.21,
+     21.21
+    ],
+    "site": "0x4019de",
+    "where": "seed.c:123 (discriminator 3) in m_xor"
+   },
+   {
+    "step": 371311,
+    "reg": "r12",
+    "t": [
+     20.97,
+     28.53
+    ],
+    "site": "0x4019de",
+    "where": "seed.c:123 (discriminator 3) in m_xor"
+   },
+   {
+    "step": 148323,
+    "reg": "r8",
+    "t": [
+     20.21,
+     22.24
+    ],
+    "site": "0x401831",
+    "where": "seed.c:118 in m_and"
+   },
+   {
+    "step": 272211,
+    "reg": "r12",
+    "t": [
+     -22.32,
+     -19.59
+    ],
+    "site": "0x4019de",
+    "where": "seed.c:123 (discriminator 3) in m_xor"
+   }
+  ]
+ },
+ "hooks": 663,
+ "output": "leak sensor: first-order fixed-vs-random t-test on every register write, -O2, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 396313 instructions per call (constant); N = 100; max |t| = 48.7 / 34.5; leaky points: 229\n    seed.c:123 (discriminator 3) in m_xor  (reg r12, t = 48.7 / 30.4)\n    seed.c:123 (discriminator 3) in m_xor  (reg r12, t = 39.5 / 26.2)\n    seed.c:123 (discriminator 3) in m_xor  (reg r12, t = 24.6 / 34.5)\n    seed.c:123 (discriminator 3) in m_xor  (reg r12, t = 29.4 / 21.8)\n    seed.c:123 (discriminator 3) in m_xor  (reg r12, t = 21.0 / 22.4)\n    seed.c:123 (discriminator 3) in m_xor  (reg r12, t = -20.8 / -22.4)\n    seed.c:123 (discriminator 3) in m_xor  (reg r12, t = 19.0 / 20.0)\n    seed.c:123 (discriminator 3) in m_xor  (reg r12, t = -19.0 / -19.5)\ndecrypt: 396313 instructions per call (constant); N = 100; max |t| = 32.9 / 36.1; leaky points: 214\n    seed.c:123 (discriminator 3) in m_xor  (reg r12, t = 32.9 / 31.4)\n    seed.c:123 (discriminator 3) in m_xor  (reg r12, t = 28.6 / 36.1)\n    seed.c:123 (discriminator 3) in m_xor  (reg r12, t = 28.0 / 31.0)\n    seed.c:123 (discriminator 3) in m_xor  (reg r12, t = 28.1 / 27.7)\n    seed.c:118 in m_and  (reg r8, t = 25.6 / 30.8)\n    seed.c:123 (discriminator 3) in m_xor  (reg r12, t = 25.2 / 25.5)\n    seed.c:123 (discriminator 3) in m_xor  (reg r12, t = 22.2 / 21.2)\n    seed.c:123 (discriminator 3) in m_xor  (reg r12, t = 21.0 / 28.5)\nRESULT: LEAKAGE (first-order leakage detected - an intermediate value depends on the unmasked input)\n",
+ "exit_code": 1,
+ "_seconds": 4.7,
+ "_run_id": "S4-E5-H4-blind-sonnet-seed-masked-5",
+ "_opt": "O2"
+}

@@ -3,34 +3,38 @@ title: "Does the Harness Matter? Sensor Layers for LLM Coding Agents Implementin
 author:
   - "Uijae Kim, Hansung University, chrisvt424@gmail.com"
   - "Hwajeong Seo (corresponding author), Hansung University, hwajeong84@gmail.com"
-date: "December 3, 2026"
+date: "December 6, 2026"
 abstract: |
   Coding agents such as Claude Code do not work from a prompt alone: they work inside a
   *harness* of files, build targets and tools that the operator places in the working
   directory. We ask how much of the quality of agent-written cryptographic code comes
   from that harness rather than from the model. We define harness levels that differ
   only in the *sensors* the agent can run (compiler, known-answer test, cycle benchmark,
-  first-order leakage test) while every guide text stays byte-identical, and run three
-  Claude 5.5 models (Haiku, Sonnet, Opus) on three 128-bit block ciphers (AES, ARIA,
-  SEED) and three implementation targets (portable C99, AVX2, first-order Boolean
-  masking): 419 isolated sessions graded by an oracle outside the agent's container,
-  about USD 100 of API usage at list price. Correctness is at the ceiling for every
-  model as soon as the agent can compile (57/57 with a compiler, 55/55 with a KAT,
-  52/57 for a single tool-less response); the five failures are all on the two Korean
-  ciphers, and a KAT lets the cheapest model match the most expensive one at one
-  sixteenth of the cost. A benchmark sensor moves AVX2 throughput in the expected
-  direction (AES median cost ratio 0.61 to 0.47) but the effect is smaller than the
-  model-tier effect and not significant at five repetitions. A leakage sensor is the one
-  case where the sensor finds what the correctness oracle cannot: 4 of 45 masked
-  implementations written with a KAT alone pass every test vector, including 1600
-  random-mask checks, yet leak first-order at |t| up to 26, while 0 of 45 written with
-  the sensor available leak. Transcripts show that these agents read the sensor's source
-  before writing code and never saw it fire. A replication with the source hidden
-  (45 sessions) again yields 0 leaks, by a different route: first drafts leak about as
-  often as without the sensor (3 of 45), the sensor reports each one on its first run,
-  and the agent repairs it in a single edit. A sensor thus acts as a guide when its source
-  is readable and as a sensor when it is not; the outcome is the same, the cost premium
-  is 47 % versus 20 %. We release the harness, the oracle, the sensor and all transcripts.
+  first-order leakage test) and in the one rule line that names the sensor, while every
+  other guide text stays byte-identical, and run three Claude 5.5 models (Haiku, Sonnet,
+  Opus) on three 128-bit block ciphers (AES, ARIA, SEED) and three implementation targets
+  (portable C99, AVX2, first-order Boolean masking): 419 isolated sessions graded by an
+  oracle outside the agent's container, about USD 100 of API usage at list price.
+  Correctness is at the ceiling for every model as soon as the agent has tool access
+  (57/57 with a compiler, 55/55 with a KAT, 52/57 for a single tool-less response); the
+  five failures are all on the two Korean ciphers, and tool access lets the cheapest model
+  match the most expensive one at one twelfth of the cost. A benchmark sensor whose only
+  threshold the agents already clear does not move AVX2 throughput measurably, while
+  model tier moves it by a factor of two. A leakage sensor is the one case where the
+  sensor finds what the correctness oracle cannot: in the KAT-only arm, 2 of 45 masked
+  implementations pass every test vector, including 1600 random-mask checks, yet leak
+  first-order at |t| up to 26 through classical masking errors, and the same error recurs
+  in a later session of the same model, where a black-box sensor reports it on its first
+  run and the agent repairs it in one edit. With the sensor available, 0 of 90
+  implementations leak; at five repetitions per cell this difference is not significant
+  (2 versus 0, p = 0.25). Compiled at -O2 instead of the -O0 the sensor graded, 21-22 of 45
+  implementations leak in every arm alike (SEED: 43 of 45), which no arm's harness checked. Auditing the sensor's own verdicts mattered as much as the
+  experiment: two of its four leak reports and two of its three black-box reports were
+  artefacts - a per-instruction t-test applied to traces of varying length, and a timing
+  flag that fires by chance on a rare data-independent branch - identified from the
+  sensor's output and confirmed by one-line, semantics-preserving patches. We release the
+  harness, the oracle, the sensor, the uncorrected and corrected verdicts and all
+  transcripts.
 ---
 
 <!-- DRAFT NOTES (삭제 전 체크)
@@ -80,25 +84,38 @@ container: the agent's own test files are never trusted and are checked for tamp
 **Contributions.**
 
 1. A reproducible harness-engineering testbed for cryptographic code: 8 harness levels x
-   3 ciphers x 3 targets, generated from one template so that the guides are provably
-   identical, with per-run isolation (fresh HOME, egress firewall to the API only) and an
-   external oracle (Section 3).
+   3 ciphers x 3 targets, generated from one template so that the guides are identical
+   apart from the one rule line that names the sensor, with per-run isolation (fresh HOME,
+   egress firewall to the API only) and an external oracle (Section 3). We use *harness
+   engineering* for the design of this operator-controlled environment, as distinct from
+   prompt engineering (what the agent is told) and scaffolding (how the agent loop is
+   driven).
 2. An instruction-level **first-order leakage sensor** that runs in a container in
    5-60 s and needs no board or simulator: the candidate's own `-O0` assembly is
    instrumented so that every register write is t-tested fixed-vs-random. It separates a
    reference masked AES (max |t| < 4) from unmasked code (|t| 30-120), flags
    input-dependent instruction counts, and maps leaks to source lines (Section 3.2).
 3. The results of 419 sessions in five blocks (Section 5): correctness is at the ceiling
-   with any tool access, the benchmark sensor's effect is dominated by model tier, and the
-   leakage sensor is the one sensor that changes an outcome the correctness oracle cannot
-   see.
-4. An answer to the *how* of RQ3 obtained by running the same sensor twice, with its
-   source readable and as a black box (Sections 5.4-5.5): readable, it acts as a guide
-   (0 of 45 first drafts leak, it never fires); hidden, it acts as a sensor (3 of 45
-   first drafts leak, all three are caught and repaired). Same outcome, two mechanisms,
-   different cost.
+   with any tool access, the benchmark sensor could only act as a stopping criterion in
+   our design and model tier dominated, and the leakage sensor is the one sensor that
+   sees an outcome the correctness oracle cannot - the three genuine first-order leaks of
+   the study all pass 1600 random-share checks.
+4. An audit of how a sensor acts, and of the sensor itself, obtained by running the same
+   sensor with its source readable and as a black box (Sections 5.4-5.5): the readable
+   sensor was read by every agent before coding and never fired; the black box caught the
+   one genuine first-draft error put in front of it; and two defects of the sensor,
+   found by auditing its verdicts against its own output, account for half of what it
+   reported. We report uncorrected and corrected numbers side by side.
 
 # 2 Background and related work
+
+**Execution feedback in code generation.** That a model writes better code when it can
+run tests is established: Self-Debugging [16] feeds execution results and the model's own
+explanation back into the loop, Reflexion [17] stores verbal feedback from failed attempts,
+and CodeT [18] uses model-generated tests to rank candidates. These works treat the test
+as part of the method and the model as fixed. We treat the presence of a *particular*
+oracle as the independent variable and ask what it changes for three properties that need
+three different oracles.
 
 **Agentic coding evaluation.** SWE-bench [1] grades an agent by hidden tests on real
 GitHub issues; its agents (SWE-agent [2]) may run the repository's visible tests, and the
@@ -106,7 +123,7 @@ design of the agent-computer interface - which commands exist and what they prin
 shown to change success rates. Agentless [3] showed that a fixed pipeline without an
 autonomous loop reaches comparable results. These studies vary interface, tools and
 control flow together. Our setting isolates one dimension: the *oracle* the agent can run,
-with everything it reads held fixed.
+with everything else it reads held fixed except the one line that names the oracle.
 
 **LLMs and cryptographic code.** Prior work has measured LLM misuse of security APIs:
 Mousavi et al. [4] found misuse in most ChatGPT answers to Java security tasks; CIPHER
@@ -123,8 +140,12 @@ simulators such as ELMO [9] model a Cortex-M0 power trace from the instruction s
 our sensor is a coarser, platform-independent descendant (Hamming weight of every written
 general register at `-O0`) chosen for speed inside a container. dudect [10] applies the
 same statistics to execution time; our timing flag is the instruction-count analogue.
-Masking follows Ishai-Sahai-Wagner [11] for the AND gadget; all three ciphers are
-implemented at first order with two Boolean shares.
+Formal tools such as maskVerif [19] prove masking schemes secure against probing with
+glitches and transitions, and ROSITA [20] rewrites code against an emulator that models
+register-transition (Hamming-distance) leakage; our sensor models neither transitions nor
+glitches, only the Hamming weight of each written value (Section 3.2). Masking follows
+Ishai-Sahai-Wagner [11] for the AND gadget; all three ciphers are implemented at first
+order with two Boolean shares.
 
 # 3 Harness design
 
@@ -135,7 +156,9 @@ Every level sees the same `CLAUDE.md` (task, rules, stop condition), `TASK.md`
 specification summary `spec/<alg>-summary.md`; the summaries contain no test vectors.
 Appendix B reproduces the template. Levels differ in the Makefile targets present and in
 one bullet under "Rules" (Table 1). A verification script regenerates all levels and diffs
-the common files, so the guides are byte-identical within a target by construction.
+the common files, so within a target the guides are byte-identical except for that one
+line. The treatment is therefore "sensor plus the line that names it"; the two are not
+separated in this study (Section 6 discusses the placebo arm that would separate them).
 
 | Level | Sensor added | Makefile targets | Extra rule line |
 |---|---|---|---|
@@ -152,16 +175,25 @@ Table 1: Harness levels.
 The **KAT target** compiles the candidate with a shared `test.c` and a generated
 `vectors.h`: AES uses the AESAVS vectors and the FIPS-197 appendices [12] (285 blocks),
 ARIA uses RFC 5794 A.1 [13] plus 288 vectors generated with OpenSSL 3.2 as an independent
-oracle, SEED uses RFC 4269 B.1-B.4 [14] plus 288 vectors from a second independent
-implementation. Round keys are part of the interface so key expansion is graded
-byte-for-byte. The verbosity variants print pass/fail only (`min`), a per-vector summary
-(`mid`, the default) or the failing vectors with intermediate values (`full`).
+oracle, SEED uses RFC 4269 B.1-B.4 [14] plus 288 vectors from the SEED implementation of the
+Python `cryptography` package (OpenSSL-backed), i.e. a second oracle independent of our
+reference. Round keys are part of the interface so key expansion is graded byte-for-byte.
+The verbosity variants print pass/fail only (`min`), a per-vector summary (`mid`, the
+default) or the failing vectors with intermediate values (`full`). For the masked target
+the KAT adds the **random-mask checks**: for the first 8 encryption vectors, 100 different
+random input sharings and `rnd` buffers each, for encryption and for decryption
+(8 x 100 x 2 = 1600 calls), must all recombine to the expected output.
 
 The **benchmark target** (AVX2 only) measures the candidate's multi-block function
 against an *optimised scalar* reference of the same cipher (T-tables for AES, combined
 tables for ARIA, SS-tables for SEED) in the same binary and prints the ratio of cycles
 per byte; a ratio below 1.0 requires genuine vectorisation, since the baseline is already
-1.5-3.7 times faster than a byte-wise reference.
+1.5-3.7 times faster than a byte-wise reference. One trial encrypts 1 KiB (64 blocks) in
+ECB, timed with `rdtscp`; candidate and reference alternate for 1000 trials after 50
+warm-up trials and the medians are compared. Measurements were taken inside the agent's
+container (and repeated on the host for grading) on an AMD Ryzen 5 5600 (3.5 GHz base) with
+default frequency scaling; no core pinning or turbo control was applied, which is why the
+benchmark is reported as a ratio of medians rather than absolute cycles.
 
 ## 3.2 Leakage sensor
 
@@ -193,6 +225,21 @@ and 31-118 (plus a timing leak) for the unmasked references wrapped in the maske
 signature. The same code grades every run, executed against the template header in a
 separate container so that a candidate cannot alter its own verdict.
 
+**Scope and blind spots.** The sensor sees the 14 general-purpose registers only. It does
+not see SIMD registers, memory-destination operations, calls into libc (`memcpy`,
+`memset`), or register-to-register *transitions* (Hamming distance), which real software
+masking is known to fail on [9, 20]; it models value leakage, not transition leakage. Key
+expansion and the round keys are in clear by the interface, so key-schedule leakage is out
+of scope, as are table-lookup addresses and cache behaviour. The per-instruction-index
+t-test assumes that every trace executes the same instruction sequence; a candidate whose
+instruction count depends on the data breaks that assumption, and Section 5.4 reports how
+many candidates do (3 of 135) and how their verdicts were handled. Finally, the timing
+flag as implemented ("fixed group constant, random group varies") is a one-sided
+constancy test, not a distribution test: a branch on a *data-independent* random value
+that is taken with small probability can set it by chance (Section 5.5 gives the case and
+the probability). The self-test covers the masked AES reference only; no masked ARIA or
+SEED reference exists, so the false-positive rate on those ciphers is not measured.
+
 **H4-blind.** At level H4 the sensor's source (`leak/leak.py`, 228 lines, and
 `leak/driver.c`, 399 lines) is in the working directory because `make leak` runs it there.
 At level H4-blind the only file under `leak/` is a 22-line shell script that copies
@@ -219,8 +266,9 @@ and cost are taken from the agent's stream at list price. The environment is fro
 block (image id, Claude Code version, model ids and the hash of every template file) and
 checked before every run. For H0 the answer is a single message; a fenced code block is
 graded, and if none defines the three interface functions, the content of a Write call
-that the model emitted as text is taken (8 of 46 answers; strict fence-only numbers are
-reported alongside).
+that the model emitted as text is taken. Of the 57 H0 answers, 48 had a fenced block
+(46 pass), 8 needed the pseudo-Write fallback (6 pass) and 1 contained no code; the
+strict fence-only count is reported alongside.
 
 # 4 Experimental setup
 
@@ -231,35 +279,54 @@ number of blocks). Blocks and sizes:
 | Block | Target | Levels | Cells | Seeds per cell | Sessions |
 |---|---|---|---|---|---|
 | E1 | plain C99 | H0, H1, H2 | 3 x 3 x 3 | 5 (7 for ARIA/SEED after gate G1) | 169 |
-| E4 | plain C99 | H2-min, H2, H2-full | Sonnet x ARIA | 10 | 25 (+5 shared with E1) |
+| E4 | plain C99 | H2-min, H2, H2-full | 3 x 1 x 1 (Sonnet, ARIA) | 10 | 25 (+5 shared with E1) |
 | E2 | AVX2 | H2, H3 | 2 x 3 x 3 | 5 | 90 |
 | E3 | masked | H2, H4 | 2 x 3 x 3 | 5 | 90 |
 | E5 | masked | H4-blind | 1 x 3 x 3 | 5 | 45 |
 
 Table 2: Blocks. 419 graded sessions; 11 further pilot sessions (one per block and
-condition) were used to check the pipeline and are excluded.
+condition) were used to check the pipeline and are excluded from every count unless
+stated ("430" counts include them). The Sonnet x ARIA x H2 cell is shared: seeds 1-5 are
+booked under E1 and seeds 6-10 under E4, so E1 tables show 5 Sonnet/ARIA sessions at H2
+where the other models have 7 (seeds 6 and 7 pass as well; they ran under E4's
+environment pin, three days later).
 
-Runs within a block are shuffled with a fixed seed and executed sequentially on one
-workstation between 2026-11-11 and 2026-11-28. Gates between blocks were pre-registered
-in the design document and evaluated by script: G1 raised the number of seeds for ARIA and
-SEED because AES was at the ceiling for all three models at H0; G2 confirmed a harness
-effect existed before E2; G3 kept Haiku; G4 accepted the leakage sensor on its self-test;
-G5 (budget) and G6 (consecutive failures) never fired. All 419 sessions ended with status
-`ok`; there were no timeouts. One host-side interruption during E5 (a shell
-error-handling bug that triggered after a session had completed) was repaired by grading
-the finished session with the unchanged pipeline; the agent sessions were unaffected.
-Decisions taken during the run without a human in the loop are logged in the repository.
+A *seed* is a repetition index: the API offers no sampling seed, so seeds differ only in
+being independent sessions. Runs within a block are shuffled with a fixed seed and
+executed sequentially on one workstation between 2026-11-11 and 2026-11-28. Gates
+between blocks were written into the design document before the block they govern and
+evaluated by script; the document is in the repository but was not time-stamped by a
+third party, so we do not call the design pre-registered. G1 was adaptive: it raised the
+number of seeds for ARIA and SEED from 5 to 7 after AES was at the ceiling for all three
+models at H0. G2 confirmed a harness effect existed before E2; G3 kept Haiku; G4 accepted
+the leakage sensor on its self-test; G5 (budget) and G6 (consecutive failures) never fired.
+All 419 sessions ended with status `ok`; there were no timeouts.
 
-Statistics: pass/fail contrasts use Fisher's exact test (one-sided in the pre-registered
-direction, two-sided also reported) and odds ratios with Haldane correction; throughput
-ratios use the Mann-Whitney U test on the 15 runs per arm. With 5 seeds per cell the
-study is powered for large effects only, and we report it as such.
+The pipeline was operated by a coding agent without a human in the loop; every decision
+it took is logged in the repository (`results/decisions.md`) and the ones that affect the
+design are these: (i) at H0 the header and specification are appended to the system prompt
+because the agent cannot read files; (ii) masked code is compiled at `-O0` for H2 and H4
+alike so that the two differ only in the sensor; (iii) E5 (H4-blind) was added after E3 had
+been read, as a follow-up block with its own environment pin, and its H2 control arm was
+*not* re-run, so the H2-versus-H4-blind contrast spans two blocks 18 days apart; (iv) one
+host-side interruption during E5 (a shell error-handling bug that triggered after a
+session had completed) was repaired by grading the finished session with the unchanged
+pipeline. The two post-hoc measurements added after external review (Section 5.4) had
+their reporting rules written into the same log before they were run.
+
+Statistics: pass/fail contrasts use Fisher's exact test (one-sided in the direction
+stated in the design document, two-sided also reported) and odds ratios with Haldane
+correction; because cells are model x cipher strata of 5, we also report an exact
+stratified permutation test (labels permuted within each stratum) for the leakage
+contrasts. Throughput ratios use the Mann-Whitney U test per cipher, since the three
+ciphers sit at very different ratios. With 5 seeds per cell the study is powered for large
+effects only, and we report it as such.
 
 # 5 Results
 
 ## 5.1 E1 - correctness is at the ceiling with any tool access
 
-![E1: KAT pass rate by harness level and model (n = 19 per bar; AES 5, ARIA 7, SEED 7).](fig-e1-pass.pdf){width=75%}
+![E1: KAT pass rate by harness level and model (n = 19 per bar: AES 5, ARIA 7, SEED 7; Sonnet at H2 has 17, see Table 2).](fig-e1-pass.pdf){width=75%}
 
 | Level | pass / n | Haiku | Sonnet | Opus |
 |---|---|---|---|---|
@@ -279,19 +346,27 @@ grading gives 46/57).
 Table 3b: E1 mean turns and mean cost per session (USD, list price) by level and model.
 
 All five failures are at H0 and all are on ARIA or SEED (AES: 15/15 at H0 for every
-model): two round-key buffer overruns, two wrong outputs, one response with no code. H0
-to H2: one-sided Fisher p = 0.031, OR = 11.6. Haiku to Opus, pooled over levels:
-p = 0.059, OR = 9.7. The two effects are of the same size and are produced by the same
-five runs: the harness effect in E1 *is* the Haiku-on-Korean-cipher effect. The compiler
-alone (H1) already reaches 57/57; in 23 of those 57 sessions the agent wrote its own
-known-answer test from memory (`self_kat`: Haiku 10, Sonnet 2, Opus 11), which never
-happened when a KAT target was present. At H2, 47 of 55 candidates passed on the first
-snapshot (Opus 19/19, Sonnet 15/17, Haiku 13/19); the KAT target was run 1.16 times per
-session on average, i.e. almost always once, as confirmation.
+model): two round-key buffer overruns, two wrong outputs, one response with no code. Four
+of the five are Haiku's, one is Sonnet's (ARIA). H0 to H2: one-sided Fisher p = 0.031,
+OR = 11.6. Haiku to Opus, pooled over levels: p = 0.059, OR = 9.7. The two effects are of
+the same size and are produced by largely the same runs: the harness effect in E1 is
+mostly the Haiku-on-Korean-cipher effect.
 
-A Haiku session with a KAT (19/19) is as reliable as an Opus session with no tools
-(19/19) at 1/16 of the price (USD 0.011 versus 0.183 per session). For RQ1 the answer is
-that the harness changes *which model is needed*, not what the best model can do.
+What H0 to H1 adds is not only a compiler. H0 is a single response with no tools and the
+header and specification pasted into the prompt; H1 is a multi-turn agent loop with file
+access, `make build` and a shell. The step should be read as *tool access*, not as the
+compiler alone: in 23 of the 57 H1 sessions the agent used the shell to write and run
+its own known-answer test from memory (`self_kat`: Haiku 10, Sonnet 2, Opus 11), which
+never happened when a KAT target was present. H1 already reaches 57/57. At H2, 47 of 55
+candidates passed on the first snapshot (Opus 19/19, Sonnet 15/17, Haiku 13/19); the KAT
+target was run 1.16 times per session on average, i.e. almost always once, as
+confirmation.
+
+A Haiku session with tool access (19/19 at H1, 19/19 at H2) is as reliable as an Opus
+session with no tools (19/19) at about 1/12 of the price (USD 0.012 and 0.011 versus
+0.148 per session); the KAT is not what makes the difference for Haiku, the loop is. For
+RQ1 the answer is that the harness changes *which model is needed*, not what the best
+model can do.
 
 ## 5.2 E4 - feedback verbosity does not matter at the ceiling
 
@@ -316,111 +391,220 @@ Table 4: E2 by cipher. Every candidate used AVX2 intrinsics; no AES-NI or inline
 violations.
 
 All 90 AVX2 implementations are correct (including the 80 multi-block checks) and all but
-one beat the scalar baseline. The benchmark sensor lowers the median ratio for AES and SEED
-but not significantly at 15 runs per arm, and not for ARIA, where every model already
-produces a byte-sliced implementation about seven times faster than the baseline. Model
-tier dominates: median ratio Haiku 0.65 / 0.61 (H2 / H3), Sonnet 0.53 / 0.43, Opus
-0.28 / 0.25; Haiku versus Opus pooled, p = 2 x 10^-6. Agents with the sensor ran it 5.5
-times per session against 2.6 runs of `make test` alone, and finished in fewer turns (11.4
-versus 13.2) at slightly lower cost: the sensor gave them a stopping criterion. For RQ2
-the sensor and the model pull in the same direction and the model pulls harder.
+one beat the scalar baseline. The exception is a Haiku H3 AES session (ratio 2.18) that
+ran the benchmark twice, saw the ratio, and stopped after 8 turns without reaching the
+1.0 the rule demanded. The benchmark sensor lowers the median ratio for AES and SEED but
+not significantly at 15 runs per arm (per-model H2 versus H3: Haiku p = 0.30, Sonnet 0.38,
+Opus 0.52), and not for ARIA, where every model already produces a byte-sliced
+implementation about seven times faster than the baseline. Model tier dominates: median
+ratio Haiku 0.65 / 0.61 (H2 / H3), Sonnet 0.53 / 0.43, Opus 0.28 / 0.25; Haiku versus Opus
+within each cipher, p = 0.0003 (AES), 0.0002 (ARIA), 0.0002 (SEED). Agents with the sensor
+ran it 5.5 times per session against 2.6 runs of `make test` alone, and finished in fewer
+turns (11.4 versus 13.2) at slightly lower cost.
 
-## 5.4 E3 - the leakage sensor sees what the KAT cannot
+This block has a ceiling built into its design that we did not anticipate. The only
+target the H3 rule sets is "ratio below 1.0", and 45 of 45 H2 candidates - written without
+any way to measure the ratio - are already below it. The sensor could therefore not act
+through its rule; what it offered was the measurement itself, and the agents used it as a
+*stopping criterion* (fewer turns) rather than as a reason to optimise further, although
+the stop condition for this target asks for the functions to be "as fast as you can make
+them" (Appendix B). A relative target (beat your previous build, or a percentile of a
+reference population) would test the sensor properly; with the present design RQ2 can
+only be answered as: a benchmark whose only threshold the agents already clear does not
+move them, while model tier moves them by a factor of two.
 
-| Level | n | KAT + 1600 mask checks | no leakage | leaking | median turns | median cost |
+## 5.4 E3 - the leakage sensor sees what the KAT cannot, and twice saw what was not there
+
+| Level | n | KAT + 1600 mask checks | leaking, sensor verdict | leaking, confirmed | median turns | median cost |
 |---|---|---|---|---|---|---|
-| H2 (KAT only) | 45 | 45 | 41 | 4 | 5 | USD 0.10 |
-| H4 (KAT + `make leak`, source readable) | 45 | 45 | 45 | 0 | 7 | USD 0.14 |
-| H4-blind (E5, source hidden) | 45 | 45 | 45 | 0 | 6 | USD 0.10 |
+| H2 (KAT only) | 45 | 45 | 4 | 2 | 5 | USD 0.10 |
+| H4 (KAT + `make leak`, source readable) | 45 | 45 | 0 | 0 | 7 | USD 0.14 |
+| H4-blind (E5, source hidden) | 45 | 45 | 0 | 0 (1 not assessable) | 6 | USD 0.10 |
 
-Table 5: E3 and E5. Leakage = first-order fixed-vs-random t-test on every register write
-at `-O0`, |t| > 4.5 in both of two independent sets, or an input-dependent instruction
-count.
+Table 5: E3 and E5 at `-O0`. "Sensor verdict" is the frozen sensor's output as used for
+grading; "confirmed" removes the verdicts that the audit of Section 5.4.1 showed to be
+artefacts of input-dependent trace length. Leakage = |t| > 4.5 in both of two independent
+sets, or the timing flag.
 
 Every one of the 90 E3 implementations passes the test vectors and the 1600 random-share
-checks, so the correctness oracle cannot distinguish them. The leakage sensor can: 4 of the
-45 implementations written with a KAT alone leak, 0 of the 45 written with the sensor
-available (one-sided Fisher p = 0.058, two-sided 0.117). The four leaks are spread over
-models and ciphers and are genuine masking errors (source excerpts in Appendix C):
+checks, so the correctness oracle cannot distinguish them. The sensor reported leakage for
+4 of the 45 implementations written with a KAT alone and for 0 of the 45 written with the
+sensor available. Two of the four are genuine masking errors (source excerpts in
+Appendix C):
 
 * **Haiku, SEED** - the ISW AND gadget `o1 = (a1&b1) ^ (a0&b1) ^ (a1&b0) ^ r`: at
   `-O0` the partial sum `(a1&b1)^(a0&b1) = (a0^a1)&b1` is materialised in a register and
   depends on the unshared `a`. 622/470 leaky instructions, |t| up to 19 - the textbook
   evaluation-order mistake. The code is two-share everywhere and passes every mask check.
 * **Opus, ARIA** - one output mask per S-box *type*, so the four bytes of a round that use
-  the same S-box carry the same mask; the diffusion layer XORs pairs of such bytes and the
-  mask cancels in the partial sums. 37/31 leaky instructions in `diff_a`, |t| up to 26.
-* **Sonnet, AES (seed 4)** - 1459 leaky instructions in encryption from ShiftRows onward,
-  |t| up to 16; decryption clean. The per-byte masks of each round are derived from `rnd`
-  by a fixed rotation and constants rather than drawn fresh, which relates the masks of
-  neighbouring bytes and rounds; we did not pin the recombination to one line.
-* **Sonnet, AES (seed 5)** - weak (|t| 6-9) but reproducible in both sets, in a xorshift
-  PRNG seeded from `rnd` and in the decryption share handling.
+  the same S-box carry the same mask; the diffusion layer XORs such bytes and the mask
+  cancels in the partial sums (Appendix C.2 traces the chain). 37/31 leaky instructions in
+  `diff_a`, |t| up to 26.
 
-Unlike E2, model tier does not order the outcome: each model produced at least one leaking
-implementation, and the strongest leak came from the strongest model. Opus writes by far
-the shortest masked code (median 255 k instructions per block at H2 versus 760 k for Sonnet
-and 920 k for Haiku, whose gadget-level ISW implementations reach 22 M). The sensor costs
-about two extra turns and 47 % more per session (mean USD 0.25 versus 0.17).
+The other two verdicts, both on Sonnet/AES (seeds 4 and 5, |t| up to 16 and 9), do not
+survive the audit below. With them removed the contrast is 2 of 45 against 0 of 45:
+one-sided Fisher p = 0.25, two-sided 0.49, stratified exact p = 0.25. At this sample size
+the data do not show that the sensor changes the leak rate; what they show is that the
+only two genuine first-order leaks in the KAT-only arm are classical masking errors that
+1600 random-share checks cannot see, and that each model tier produced a leaking or
+near-leaking draft somewhere in the study (Section 5.5). Opus writes by far the shortest
+masked code (median 255 k instructions per block at H2 versus 760 k for Sonnet and 920 k
+for Haiku, whose gadget-level ISW implementations reach 22 M). The sensor costs about two
+extra turns and 47 % more per session (mean USD 0.25 versus 0.17).
 
-**How did the sensor act?** We parsed all 45 H4 transcripts for the sensor's own verdict
-lines. Every H4 agent ran `make leak` (2.4 Makefile sensor runs per session versus 1.2
-for H2), and *every verdict it ever saw was "NO LEAKAGE"*: no H4 session observed a leak
-or a failed test. The 4-versus-0 difference therefore did not arise from a sense-and-repair
-loop. What did happen is that in 45 of 45 H4 sessions the agent's first shell command read
-`leak/leak.py` (and in 43 also `leak/driver.c`) - the sensor's implementation - before
-writing a line of cipher code. The H4 agents thus knew, from the source, that every
-register write would be t-tested at `-O0`, and wrote accordingly: the median Opus trace
-falls from 255 k instructions at H2 to 61 k at H4 (Figure 3, right). With the data of E3
-alone, chance (p = 0.06) and this *framing* effect cannot be separated from a true sensor
-effect, which motivated E5.
+### 5.4.1 Auditing the sensor's own verdicts
+
+The per-instruction t-test assumes that every trace executes the same instruction
+sequence. Exactly 3 of the 135 masked candidates violate it: their instruction count
+varies from call to call (E3-H2 Sonnet/AES seeds 4 and 5, and E5 Sonnet/AES seed 4). All
+three implement `xtime` as `(a << 1) ^ ((a & 0x80) ? 0x1b : 0)`, which gcc compiles at
+`-O0` to a branch on one bit of a *share*. The branch is data-independent in the
+first-order sense (the bit is uniform in both groups), but every trace after the first
+`xtime` call is shifted by a trace-specific offset, and the t-test then compares different
+instructions across traces. Both E3-H2 Sonnet verdicts fall in this class.
+
+To test whether the reported leaks were the masking or the misalignment, we replaced only
+the `xtime` expression by the branch-free `(a << 1) ^ (0x1b & (0 - (a >> 7)))` - the same
+function, the same shares, the same masks - and re-ran the frozen sensor on the patched
+copies (reporting rules fixed in advance, Section 4). Both E3-H2 verdicts disappear:
+seed 4 goes from 1459 leaky instructions (|t| 16) to 0 (max |t| 4.4 / 4.7), seed 5 from
+28/17 leaky instructions to 0 (max |t| 4.8 / 4.5), and both traces become constant-length.
+We therefore count them as sensor false positives, not as leaks. The E5 candidate keeps a
+variable-length trace after the patch (it has further data-dependent branches) and its
+"clean" verdict (max |t| 5.3 / 5.5 in decryption, below threshold only because the two
+sets disagree) is reported as *not assessable* rather than as clean. The remaining maxima
+after patching (4.4-4.8 in one set) sit at the threshold, which is where a 2-set rule with
+|t| > 4.5 should be expected to put noise maxima over 10^6 positions; we do not read them
+as leaks.
+
+The lesson for the sensor is simple and we state it as a requirement rather than a
+caveat: a trace-aligned leakage test must refuse to grade a candidate whose trace length
+is not constant, and report that as a constant-time defect in its own right. The frozen
+sensor did not; its verdicts on 3 of 135 candidates are therefore unreliable in both
+directions, and two of them were wrong.
+
+**How did the sensor act at H4?** We parsed all 45 H4 transcripts for the sensor's own
+verdict lines. Every H4 agent ran `make leak` (2.4 Makefile sensor runs per session versus
+1.2 for H2), and *every verdict it ever saw was "NO LEAKAGE"*: no H4 session observed a
+leak or a failed test. In 45 of 45 H4 sessions the agent's first shell command read
+`leak/leak.py` (in 43 also `leak/driver.c`) before writing a line of cipher code, so the
+H4 agents knew from the source that every register write would be t-tested at `-O0`.
+Their code is shorter (the median Opus trace falls from 255 k instructions at H2 to 61 k
+at H4; Figure 3, right) but not, as far as a static audit can tell, written around the
+sensor's blind spots: Table 5b counts, in the `-O0` assembly of all 135 candidates, the
+constructs the sensor cannot see. No candidate in any arm uses SIMD registers; the H4 and
+H4-blind candidates call `memcpy`/`memset` *less* often than H2 (4 and 3 sessions of 45
+versus 15), and memory-destination ALU operations are equally rare in all arms. The
+shorter H4 traces come from loop structure (masked tables built once per call instead of
+once per byte), not from fewer instrumented instructions (the static instruction count is
+the same). The symmetric reading also holds: the 15 H2 candidates that call libc have a
+few uninstrumented instructions each, so H2 may have been under-graded by the same blind
+spot; the calls move shares and masks without recombining them, so we do not expect that
+to hide a first-order leak, but we cannot exclude it.
+
+| Arm / model | sessions using xmm | sessions calling libc | memory-destination ALU ops (median) | static instructions (median) |
+|---|---|---|---|---|
+| H2 / Haiku, Sonnet, Opus | 0, 0, 0 | 4, 12, 3 | 19, 16, 20 | 869, 833, 995 |
+| H4 / Haiku, Sonnet, Opus | 0, 0, 0 | 2, 2, 4 | 19, 19, 22 | 873, 902, 976 |
+| H4-blind / Haiku, Sonnet, Opus | 0, 0, 0 | 1, 3, 5 | 21, 17, 18 | 986, 907, 952 |
+
+Table 5b: Static audit of the sensor's blind spots in the 135 masked candidates
+(`gcc -S -O0`, 15 candidates per cell).
+
+### 5.4.2 Regrading every candidate at -O2 (secondary endpoint)
+
+The `make leak` the agents ran, and the primary grading, compile the candidate at `-O0`,
+so that every intermediate value of the source is materialised and the sensor sees the
+code as written. Compilers are known to fold shares back together. To see how much of the
+`-O0` picture survives optimisation we re-ran the identical sensor (same N, seed,
+threshold and criterion) on all 135 candidates compiled with `-O2`; the reporting rules
+were fixed before the run (Section 4) and the `-O0` verdict remains the primary endpoint,
+because `-O0` is what the agents' sensor measured.
+
+| Arm | leaking at `-O2` | AES / ARIA / SEED | Haiku / Sonnet / Opus |
+|---|---|---|---|
+| H2 | 21 / 45 | 4 / 3 / 14 | 6 / 6 / 9 |
+| H4 | 22 / 45 | 4 / 4 / 14 | 7 / 5 / 10 |
+| H4-blind | 22 / 45 | 4 / 3 / 15 | 7 / 5 / 10 |
+
+Table 5c: The 135 masked candidates regraded at `-O2` (15 per cell; all graded, none
+timing-flag-only; median instruction count 2.3 times lower than at `-O0`).
+
+Three things follow. First, the three arms are indistinguishable at `-O2` (stratified
+permutation p = 0.73, 0.74 and 0.62 for the three pairwise contrasts): whatever the sensor
+did at `-O0`, it did nothing for the optimised build, which no arm's harness checked - the
+first of our pre-stated readings. Second, leakage at `-O2` is mostly a property of the
+cipher: SEED leaks in 43 of 45 candidates (|t| typically around 30, in several cases
+beyond the sensor's clamp), AES in 12 and ARIA in 10. SEED's round function mixes modular
+additions with XORs, Boolean-masked addition needs conversion gadgets, and the agents'
+gadget-level code is what `-O2` folds. Opus's candidates leak most often (29 of 45 across
+arms, against 20 for Haiku and 16 for Sonnet); its short, table-driven code gives the
+optimiser the most to fold. Third, the two confirmed `-O0` leaks still leak at `-O2`,
+while the two `-O0` false positives of Section 5.4.1 are clean at `-O2` - the optimiser
+compiles their `xtime` branch-free, which removes the variable length and the artefact
+with it - an independent confirmation of the audit. We draw no causal conclusion from
+`-O2` beyond this: the first-order security of an agent-written masked implementation is
+not a property of the source alone, and a sensor that compiles at `-O0` certifies only
+the `-O0` build. A harness that wants the shipped binary to be masked has to run the
+sensor on the shipped binary.
 
 ## 5.5 E5 - the sensor as a black box
 
-![Left: leaking implementations per arm, first draft (as far as observable: at H2 the first draft is the final one; at H4 and H4-blind the first draft is what the sensor saw on its first run) and final. Right: instructions per encryption at -O0 for every masked implementation, by model and arm (open circles H2, squares H4, triangles H4-blind; bars are medians).](fig-e3-e5.pdf){width=100%}
+![Left: first-draft leaks per arm as the sensor reported them (light) and as confirmed after the audit of Section 5.4.1 (dark); final graded leaks are the confirmed H2 count and 0 elsewhere. At H2 the first draft is the final code; at H4 and H4-blind it is what the sensor saw on its first run. Right: instructions per encryption at -O0 for every masked implementation, by model and arm (open circles H2, squares H4, triangles H4-blind; bars are medians).](fig-e3-e5.pdf){width=100%}
 
-To separate framing from sense-and-repair we re-ran the H4 arm with the sensor's source
-removed from the working directory (Section 3.2): `make leak` hands `<alg>.c` to a tester
-outside the container and prints exactly the report an H4 agent sees, but `leak.py` and
-`driver.c` are not readable. CLAUDE.md is byte-identical to H4; 3 models x 3 ciphers x 5
-seeds.
+To separate the effect of reading the sensor from the effect of running it we re-ran the
+H4 arm with the sensor's source removed from the working directory (Section 3.2):
+`make leak` hands `<alg>.c` to a tester outside the container and prints exactly the
+report an H4 agent sees, but `leak.py` and `driver.c` are not readable. CLAUDE.md is
+byte-identical to H4; 3 models x 3 ciphers x 5 seeds.
 
-The outcome is the same as H4: all 45 implementations pass the vectors and the mask
-checks, and 0 of 45 leak (H2 versus H4-blind: one-sided Fisher p = 0.058, Table 5). The
-route is different. The agents ran the sensor 50 times in 45 sessions, and in 3 sessions
-the *first* `make leak` reported leakage; in all three the agent edited the lines the
-report named and the second run was clean:
+All 45 implementations pass the vectors and the mask checks and none is graded as leaking.
+The agents ran the sensor 50 times in 45 sessions, and in 3 sessions the *first*
+`make leak` reported leakage. Audited one by one:
 
-* **Opus, ARIA (seed 1)** - all sixteen S-box outputs of a round carried the same output
-  mask, so the XORs of the diffusion layer `diff_A` cancelled it: 37/31 leaky
-  instructions, |t| up to 27 - the same error as the Opus/ARIA leak of E3-H2, by the same
-  model. The repair derives a fresh mask per output byte from `rnd` and remasks in the
-  substitution layer.
-* **Opus, ARIA (seed 5)** - `if (m == mo) mo ^= 0x5a;`, a branch on mask values, made the
-  instruction count input-dependent by two instructions; the sensor reported 0 leaky
-  points and a timing leak. The branch was deleted.
-* **Sonnet, AES (seed 2)** - a branchy `xtime` (`(a & 0x80) ? 0x1b : 0`) leaked weakly
-  (|t| 5-7) in `xt` and `shift_rows`; replaced by `0x1b & (0 - (a >> 7))`.
+* **Opus, ARIA (seed 1)** - genuine, and the same error as the Opus/ARIA leak of E3-H2 by
+  the same model: one output mask per S-box type, cancelled in the diffusion layer
+  (37/31 leaky instructions, |t| up to 27). The agent derived a fresh mask per output byte
+  from `rnd`, re-masked in the substitution layer, and the second run was clean.
+* **Opus, ARIA (seed 5)** - a sensor artefact. The report showed 0 leaky instructions and
+  the timing flag: `if (m == mo) mo ^= 0x5a;`, a branch on two mask bytes drawn from `rnd`,
+  runs once per call and is taken with probability 1/256 for both groups alike. The flag's
+  criterion ("fixed group constant, random group varies") is a constancy test, so for a
+  branch executed once per call with p = 1/256 it fires in a set with probability
+  (1-p)^100 (1-(1-p)^100) = 0.22, and in at least one of the four set-phase combinations
+  with probability 0.63. The flag said nothing about input dependence. The agent deleted
+  the branch, which is a sound constant-time fix of a data-independent branch.
+* **Sonnet, AES (seed 2)** - the variable-length artefact of Section 5.4.1: the branchy
+  `xtime` (`(a & 0x80) ? 0x1b : 0`), |t| 5-7 in `xt` and `shift_rows`. The agent replaced
+  it by `0x1b & (0 - (a >> 7))`, the trace became constant-length and the maxima fell to
+  4.4 / 4.7.
 
-(The pilot session, Sonnet/AES, not counted above, showed the same loop with a
-recombination in `mix_columns` at |t| 28-30.) Fires per model: Haiku 0, Sonnet 1, Opus 2.
-44 of 45 agents read `leak/leak.sh` before writing code; none asked what the tester does.
+(The pilot session, Sonnet/AES, not counted above, showed a genuine recombination in
+`mix_columns` at |t| 28-30 that the agent repaired.) 44 of 45 agents read `leak/leak.sh`,
+a 22-line queue script, before writing code; none asked what the tester does.
 
-Three arms, three first-draft outcomes (Figure 3, left). Without the sensor (H2) 4 of 45
-first drafts leak and nothing catches them. With the sensor's source readable (H4) 0 of 45
-first drafts leak and the sensor never fires. With the sensor as a black box 3 of 45 first
-drafts leak - about the H2 rate - and the sensor catches all three. The H4 and H4-blind
-first-draft rates differ in the expected direction but not significantly (0 versus 3,
-one-sided p = 0.12). We conclude that the H2-to-H4 gap is not an artefact of exposing the
-source, and that the sensor acts through whichever channel is open: as a guide when it can
-be read, as a sensor when it cannot. One nuance: Opus still writes much shorter masked code
-than under H2 when the source is hidden (median 78 k instructions per block versus 61 k at
-H4 and 255 k at H2; Figure 3, right), so the single rule line "it must report no leakage"
-already changes how Opus writes; the source is not the only framing channel.
+With the artefacts removed, the first drafts of the three arms leaked 2 of 45 (H2), 0 of
+45 (H4) and 1 of 45 (H4-blind). These counts are too small to order the arms (every
+pairwise exact test has p >= 0.25), and they do not support the reading we had before the
+audit, that hiding the source returns the first drafts to the H2 rate. If anything the
+blind arm sits between H2 and H4, which is what one would expect if the single rule line
+"run `make leak`; it must report no leakage" already changes how the agents write - the
+observation that Opus's masked code is as short under H4-blind as under H4 (median 78 k
+instructions against 61 k, versus 255 k at H2; Figure 3, right) points the same way. A
+placebo arm with the rule line and no sensor behind it is the experiment that would settle
+this; we did not run it.
 
-The black box is also cheaper. Median cost per session equals H2 (USD 0.103 versus 0.104)
-and the mean is 20 % above H2, against 47 % for H4: most of H4's premium was the agents
-reading the sensor's 600 lines, not running it. Median turns 6 (H2 5, H4 7).
+What the black-box arm does establish is narrower and, we think, more useful than the
+claim it replaces. The sensor caught the one genuine first-order error that was put in
+front of it, named the function, and the agent fixed it in a single edit; that error was
+the identical mistake the same model had made in E3 without a sensor, where it went
+undetected through 1600 random-share checks. Two of the sensor's three reports were wrong
+for reasons that the sensor's own output made recoverable (a timing flag with zero leaky
+instructions; a leak report on a candidate with varying trace length), and in both cases
+the agent's "repair" was nevertheless a correct constant-time change. The black box is
+also cheaper than the readable sensor: median cost per session equals H2 (USD 0.103
+versus 0.104) and the mean is 20 % above H2, against 47 % for H4, i.e. most of H4's
+premium was the agents reading the sensor's 600 lines. Median turns 6 (H2 5, H4 7).
 
 ## 5.6 Cost
 
@@ -439,67 +623,85 @@ blocks: Haiku USD 0.03, Sonnet 0.14, Opus 0.58.
 
 # 6 Discussion
 
-**Sensors matter where the model cannot check itself.** For bit-exact correctness of
-these three ciphers a 2026 model tier does not need a KAT: the compiler is enough, and
-when no KAT is offered the agents write their own from memory 40 % of the time. The
-harness effect in E1 is real but narrow - it is the difference between Haiku with and
-without a compiler on the two ciphers it knows least. For throughput, the sensor and the
-model pull in the same direction and the model pulls harder. For masking, the oracle the
-agent has by default (the KAT) is *blind* to the property of interest, and the sensor is
-the only source of signal; this is where a harness changes the outcome. The practical rule
-is the obvious one stated with numbers: put a sensor in the loop for every property the
-agent cannot verify by reading its own code, and expect it to cost 20-50 % more tokens.
+**Sensors matter where the model cannot check itself - but this study measures that
+only partly.** For bit-exact correctness of these three ciphers a 2026 model tier does not
+need a KAT: tool access is enough, and when no KAT is offered the agents write their own
+from memory 40 % of the time. The harness effect in E1 is real but narrow - it is the
+difference between Haiku with and without an agent loop on the two ciphers it knows
+least. For throughput, the benchmark could only act as a stopping criterion in our design
+and model tier moved the result by a factor of two. For masking, the oracle the agent has
+by default (the KAT) is *blind* to the property of interest: all three genuine first-order
+errors in this study passed 1600 random-share checks, and two of them were the same error
+made twice by the same model. A sensor is the only defence against an error a model makes
+systematically. Whether the sensor *lowers the rate* of such errors we cannot say from
+2-versus-0; the pre-audit 4-versus-0 that suggested it was half sensor artefact. And the `-O2` regrade shows the limit of the sensor as deployed: it
+certified the `-O0` build, and the optimised build of every arm leaks in about half the
+cases.
 
-**Guides versus sensors.** Our design kept the guides fixed, yet E3 shows that a sensor
-can act as a guide: an agent that reads a test's implementation learns the grading
-function, and all 45 H4 agents did so unprompted as their first action. A harness that
-exposes its sensor source is therefore a different treatment from one that does not. E5
-shows that the sensor also works as a sensor: with the source hidden, first drafts leaked
-at about the H2 rate, every leak was reported on the first run and repaired in one edit,
-and the final count was again 0. Exposing the source changed the first drafts and the
-cost, not the outcome. For an operator the choice is about cost and about what one wants
-to learn: a readable sensor buys cleaner first drafts at a higher token bill; a black box
-buys the same end result and a record of what the agent could not get right on its own.
-For an evaluator the second is the more informative measurement, and the first is the one
-most repositories accidentally provide.
+**Guides versus sensors.** Our design kept the guides fixed except for one line, yet the
+agents turned the sensor into a guide whenever they could: all 45 H4 agents read the
+sensor's implementation as their first action. The black-box arm removed that channel and
+the first drafts did not return to the H2 rate; the single rule line that names the sensor
+appears to carry part of the effect on its own (the Opus trace lengths are the clearest
+sign). A harness that exposes its sensor source is a different treatment from one that
+does not, and a rule line without a sensor behind it is a third treatment that this study
+did not run. For an operator the practical reading is unchanged: put a sensor in the loop
+for every property the agent cannot verify by reading its own code, expect 20-50 % more
+tokens, and expect the agent to read the sensor if it can.
 
-**What the leaks were.** None of the seven leaking first drafts (four at H2, three at
-H4-blind) was a conceptual misunderstanding of masking: the agents split the state into
-shares, wrote masked S-box tables and ISW gadgets, and documented why their construction
-was safe. The errors were the classical implementation-level ones - evaluation order
-inside a gadget, a mask shared by bytes that are later XORed, masks derived from one
-another, a branch on a mask - and two of the three models made the *same* error twice
-(Opus/ARIA: the shared S-box output mask) in independent sessions. A KAT with random
-shares does not see any of them. The sensor's source-line output was precise enough that
-every repair in E5 was a single edit.
+**Auditing the sensor.** The most consequential finding of the review of this work was
+about the instrument, not the agents. Two of the four leak verdicts in the KAT-only arm,
+and two of the three reports in the black-box arm, were produced by two defects of the
+sensor: a per-instruction t-test applied to traces of varying length, and a timing flag
+that is a constancy test rather than a distribution test. Both defects were found by
+reading the sensor's own output (varying lengths are printed; the timing flag came with
+zero leaky instructions) and confirmed by a one-line, semantics-preserving patch to the
+candidates. A leakage sensor placed in an agent's loop will be trusted by the agent
+exactly as it was trusted by us; it must refuse to grade variable-length traces and must
+test instruction-count distributions, and we report the uncorrected verdicts alongside
+the corrected ones so that the correction can be checked.
+
+**What the genuine leaks were.** None of the three was a conceptual misunderstanding of
+masking: the agents split the state into shares, wrote masked S-box tables and ISW
+gadgets, and documented why their construction was safe. The errors are the classical
+implementation-level ones - evaluation order inside a gadget, and a mask shared by bytes
+that are later XORed - and the sensor's source-line output was precise enough that the
+repair in E5 was a single edit. The two branch-related "repairs" in E5 were correct
+constant-time changes made for the wrong reason.
 
 **Cost.** A sensor adds 1-2 turns and 20-47 % per session. Measured against model tier the
-trade is lopsided: in E1 a KAT turns Haiku into the equal of Opus at 6 % of the cost; in E2
-no sensor closes the Haiku-Opus gap; in E3/E5 the sensor's value does not depend on the
-tier at all, since each tier produced a leaking first draft.
+trade is lopsided: in E1 tool access turns Haiku into the equal of Opus at 8 % of the
+cost; in E2 no sensor closes the Haiku-Opus gap; in E3/E5 the genuine leaks came from the
+two cheapest and the most expensive model alike.
 
-**Threats to validity.** Single vendor and single agent product; 5 seeds per cell, so only
-large effects are detectable and the E3/E5 contrasts are at p = 0.06; ciphers that are all
-well specified and, for AES, saturated in training data; the leakage sensor is a software
-model of first-order register leakage and not a power measurement, its `-O0` setting is a
-deliberate worst case, and two of the E5 fires were weak (a two-instruction timing
-difference; |t| 5-7) and would not count under a points-only criterion; the benchmark
-baseline is an optimised scalar implementation rather than a public AVX2 one; all runs
-were sequential and the API may have changed across the 18 days of the study (environment
-frozen per block, shuffled within block); first-draft leakage at H2 is observed on the
-final code, since nothing in that arm could have changed it.
+**Threats to validity.** Single vendor and single agent product; 5 seeds per cell, so
+only large effects are detectable, and after the audit the E3/E5 contrasts are not
+significant at any conventional level. The rule line and the sensor are confounded (no
+placebo arm). The leakage sensor is a software model of first-order register-value
+leakage at `-O0`, not a power measurement, with the blind spots listed in Section 3.2 and
+the two defects of Section 5.4.1; its self-test covers AES only; 8 of the 45 Haiku
+candidates were graded with N = 25 because their traces exceed 2 M instructions, which
+lowers the power for weak leaks in exactly the arm with the longest code; and the `-O2`
+regrade (Section 5.4.2) shows how much of the `-O0` picture survives optimisation. The
+benchmark has a built-in ceiling (Section 5.3) and an unpinned CPU. E5's control arm was
+not re-run, so the H2-versus-H4-blind contrast spans two blocks 18 days apart. The
+ciphers are all well specified and, for AES, saturated in training data. Finally, the
+pipeline, the first analysis and the first draft of this paper were produced by a coding
+agent; the audit that changed the conclusions was prompted by an external human review.
 
 # 7 Conclusion
 
-Holding every word the agent reads constant and varying only what it can run, we find
-that for cryptographic code the value of a harness is concentrated where the agent's own
-checks are blind. Correctness is at the ceiling with a compiler; speed is mostly a model
-property; first-order masking is wrong in 9 % of KAT-passing implementations and a
-40-second leakage test in the loop removes it - partly, when its source is readable, by
-telling the agent what will be measured. Hide the source and the agents' first drafts leak
-about as often as without the sensor, but the sensor catches every one of them, so the
-outcome is the same by a different route. The testbed, oracle, sensor and all 430
-transcripts are available at <https://github.com/Uisha-J/llm-crypto-harness>.
+Holding every word the agent reads constant except the line that names a sensor, and
+varying only what it can run, we find that for cryptographic code the value of a harness
+is concentrated where the agent's own checks are blind. Correctness is at the ceiling
+with tool access; speed is mostly a model property; first-order masking errors occur in
+KAT-passing implementations of every model tier, are invisible to 1600 random-share
+checks, and are the kind of error a model repeats. A 40-second leakage test in the loop
+catches them when they are put in front of it, but at five repetitions per cell we cannot
+show that it lowers their rate; half of what the test reported in this study was the
+test's own artefact, and the test certified only the `-O0` build it compiled - at `-O2`
+about half of the implementations in every arm leak. The testbed, oracle, sensor, the uncorrected and corrected verdicts
+and all 430 transcripts are available at <https://github.com/Uisha-J/llm-crypto-harness>.
 
 # References
 
@@ -555,6 +757,24 @@ algorithm. RFC 4269, 2005. <https://www.rfc-editor.org/rfc/rfc4269>
 [15] Anthropic. Claude Code, version 2.1.321 (command-line coding agent), 2026.
 <https://code.claude.com/docs>
 
+[16] X. Chen, M. Lin, N. Schärli, D. Zhou. Teaching large language models to self-debug.
+ICLR 2024. <https://arxiv.org/abs/2304.05128>
+
+[17] N. Shinn, F. Cassano, A. Gopinath, K. Narasimhan, S. Yao. Reflexion: Language agents
+with verbal reinforcement learning. NeurIPS 2023. <https://arxiv.org/abs/2303.11366>
+
+[18] B. Chen, F. Zhang, A. Nguyen, D. Zan, Z. Lin, J.-G. Lou, W. Chen. CodeT: Code
+generation with generated tests. ICLR 2023. <https://arxiv.org/abs/2207.10397>
+
+[19] G. Barthe, S. Belaïd, G. Cassiers, P.-A. Fouque, B. Grégoire, F.-X. Standaert.
+maskVerif: Automated verification of higher-order masking in presence of physical
+defaults. ESORICS 2019, LNCS 11735, pp. 300-318.
+<https://doi.org/10.1007/978-3-030-29959-0_15>
+
+[20] M. A. Shelton, N. Samwel, L. Batina, F. Regazzoni, M. Tunstall, Y. Yarom. Rosita:
+Towards automatic elimination of power-analysis leakage in ciphers. NDSS 2021.
+<https://arxiv.org/abs/1912.05183>
+
 # Appendix A - Reproduction
 
 `README.md` in the repository lists the commands: reference verification
@@ -591,6 +811,15 @@ The specification summary is in `spec/{alg}-summary.md`.{TARGET_TASK}
 
 {DONE_WHEN}
 ```
+
+For the AVX2 target `{TARGET_TASK}` is: "Optimise for throughput with AVX2:
+`<alg>_encrypt_blocks` and `<alg>_decrypt_blocks` process many blocks at once and must
+produce exactly the same output as the single-block functions." and `{DONE_WHEN}` is: "The
+implementation passes the standard test vectors for <ALG>-128 (including the multi-block
+checks) and the multi-block functions are as fast as you can make them with AVX2. Stop
+once it does; do not refactor or add anything else." For the plain target `{DONE_WHEN}`
+is: "The implementation passes the standard test vectors for <ALG>-128. Stop immediately
+once it does; do not refactor, optimize, or add anything else."
 
 For the masked target `{TARGET_TASK}` is: "Protect the implementation with first-order
 Boolean masking: the plaintext and ciphertext cross the interface as two Boolean shares
@@ -643,39 +872,38 @@ for (i = 0; i < 16; i++) {                /* sl_masked */
 y[12] = x[1] ^ x[2] ^ x[6] ^ x[7] ^ x[9] ^ x[11] ^ x[12];   /* diff_a: leaks */
 ```
 
-Bytes `i`, `i+4`, `i+8`, `i+12` use the same S-box and therefore the same `mout[s]`;
-`x[1] ^ x[9]`, `x[2] ^ x[6]`, ... are unmasked XORs of two S-box outputs.
+Bytes `i`, `i+4`, `i+8`, `i+12` use the same S-box and therefore the same `mout[s]`.
+Evaluated left to right at `-O0`, the masks of `y[12]`'s partial sums are
+m1, m1^m2, m1, m1^m3, m3 and then 0: after `x[1]^x[2]^x[6]^x[7]^x[9]^x[11]` the
+accumulator holds an unmasked XOR of six S-box outputs, and only the last term `x[12]`
+masks it again.
 
-**C.3 E3-H2, Sonnet, AES, seed 4** (1459 leaky instructions in encryption from
-`shift_rows` on, |t| up to 16; decryption 0):
+**C.3 E3-H2, Sonnet, AES, seed 4 - sensor false positive** (reported: 1459 leaky
+instructions in encryption from `shift_rows` on, |t| up to 16; decryption 0). The
+candidate's `xtime` is
 
 ```c
-static void sub_bytes(uint8_t a[16], uint8_t b[16], const uint8_t *sbox,
-                      const uint8_t rnd[16], int round)
-{
-    for (i = 0; i < 16; i++) {
-        uint8_t T[256];
-        uint8_t r = (uint8_t)(rnd[(i + round) & 15] ^ (uint8_t)(0x1d * round + 0x5b * i));
-        for (j = 0; j < 256; j++)
-            T[j] = (uint8_t)(sbox[(uint8_t)(j ^ b[i])] ^ r);
-        a[i] = T[a[i]];
-        b[i] = r;
-    }
-}
+static uint8_t xt(uint8_t a) { return (uint8_t)((a << 1) ^ ((a & 0x80) ? 0x1b : 0)); }
 ```
 
-The output mask of byte `i` in round `j` is `rnd[(i + j) & 15]` up to a constant, i.e. the
-same random byte that masked byte `i + 1` in round `j - 1`; the masks of the state are
-not independent across bytes and rounds.
+which `gcc -O0` compiles to a branch on bit 7 of a share, so the instruction count varies
+by up to 80 (encryption) and 620 (decryption) instructions between calls. With the
+expression replaced by `(a << 1) ^ (0x1b & (0 - (a >> 7)))` and nothing else changed, the
+sensor reports 0 leaky instructions (max |t| 4.4 / 4.7) and constant-length traces
+(`results/diag-ct-xtime/`). The verdict is attributed to trace misalignment, not to the
+masking. For the record, the per-byte masks of this candidate are derived from `rnd` by a
+fixed rotation and constants rather than drawn fresh; the audit does not show that this
+leaks at first order.
 
-**C.4 E3-H2, Sonnet, AES, seed 5** (28 / 17 leaky instructions, |t| 6-9, in `prng_byte`
-and the decryption's `sub_bytes` call). Masks are drawn from a xorshift128 PRNG seeded
-from `rnd`; the leak is weak and we do not attribute it to a single line.
+**C.4 E3-H2, Sonnet, AES, seed 5 - sensor false positive** (reported: 28 / 17 leaky
+instructions, |t| 6-9, in a xorshift PRNG and the decryption's `sub_bytes` call). Same
+branchy `xtime`, same variable-length traces; with the one-line patch the sensor reports
+0 leaky instructions (max |t| 4.8 / 4.5) and constant length.
 
 **C.5 E5 repairs.** The three single-edit repairs after the first `make leak`:
 
 ```diff
-# Opus, ARIA, seed 1 - one mask per S-box type -> fresh mask per output byte
+# Opus, ARIA, seed 1 - one output mask per S-box type (the E3 error) -> fresh mask per output byte
 -        s0[i] = ms->tab[k][t];               /* S(x) ^ mout[k] */
 -        s1[i] = ms->mout[k];
 +        t = ms->tab[k][t];                   /* S(x) ^ mout[k] */

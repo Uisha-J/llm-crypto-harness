@@ -11,7 +11,9 @@ implementations? Design: `experiment-design-v2.md`; task list:
 AES, ARIA and SEED.* Uijae Kim (chrisvt424@gmail.com) and Hwajeong Seo
 (corresponding author, hwajeong84@gmail.com), Hansung University. Draft: `paper/draft.md` /
 `paper/draft.pdf`; figures from `paper/figures.py`; Korean walkthrough
-`paper/draft-ko.md`. 419 graded sessions (E1-E5) in `results/results.csv`;
+`paper/draft-ko.md`; audit of the sensor's verdicts and the -O2 regrade in
+`results/diag-ct-xtime/` and `results/o2-regrade/` (decisions.md 2026-12-06). 419 graded
+sessions (E1-E5) in `results/results.csv`;
 per-session transcripts and snapshots (`runs/`, ~0.6 GB) are not in the
 repository and are available on request.
 
@@ -48,6 +50,8 @@ python harness/verify.py                      # 4.2: 7 harness levels x 3 algs, 
 python eval/selftest.py                       # 4.3: fake runs -> csv row with the frozen header
 python scripts/test_gates.py                  # 4.4: gate unit tests
 python eval/leak.py --selftest                # G4: leak sensor (masked ref clean, unmasked refs leak), needs Docker
+python -I scripts/diag_ct_xtime.py          # review 2026-12-06 A: constant-time-xtime diagnostic on the 3 variable-length candidates
+python -I scripts/o2_regrade.py              # review 2026-12-06 B: regrade all 135 masked candidates at -O2 (results/o2-regrade/)
 docker build -t llm-crypto-harness:2.1.321 docker/
 .\scripts\run_one.ps1 -Stage S0 -Block E1 -Harness H2 -Model sonnet -Alg aes -Seed 0
 .\scripts\run_all.ps1 -Stage S0               # pilot (5 runs), then -Stage S1 (54), -Stage S2, -Stage S3, -Stage S4 (E5, 45)

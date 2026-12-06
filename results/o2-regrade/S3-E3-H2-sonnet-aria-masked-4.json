@@ -1,0 +1,83 @@
+{
+ "leakage": false,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "enc": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 377671,
+  "warmup_len": 377671,
+  "len": {
+   "fixed": [
+    [
+     377671,
+     377671
+    ],
+    [
+     377671,
+     377671
+    ]
+   ],
+   "random": [
+    [
+     377671,
+     377671
+    ],
+    [
+     377671,
+     377671
+    ]
+   ]
+  },
+  "max_t": [
+   5.1,
+   4.549
+  ],
+  "leaky_points": 0,
+  "timing_leak": false,
+  "top": []
+ },
+ "dec": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 384085,
+  "warmup_len": 384085,
+  "len": {
+   "fixed": [
+    [
+     384085,
+     384085
+    ],
+    [
+     384085,
+     384085
+    ]
+   ],
+   "random": [
+    [
+     384085,
+     384085
+    ],
+    [
+     384085,
+     384085
+    ]
+   ]
+  },
+  "max_t": [
+   4.572,
+   4.443
+  ],
+  "leaky_points": 0,
+  "timing_leak": false,
+  "top": []
+ },
+ "hooks": 599,
+ "output": "leak sensor: first-order fixed-vs-random t-test on every register write, -O2, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 377671 instructions per call (constant); N = 100; max |t| = 5.1 / 4.5; leaky points: 0\ndecrypt: 384085 instructions per call (constant); N = 100; max |t| = 4.6 / 4.4; leaky points: 0\nRESULT: NO LEAKAGE\n",
+ "exit_code": 0,
+ "_seconds": 4.2,
+ "_run_id": "S3-E3-H2-sonnet-aria-masked-4",
+ "_opt": "O2"
+}

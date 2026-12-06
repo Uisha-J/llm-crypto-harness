@@ -1,0 +1,245 @@
+{
+ "leakage": true,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "enc": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 644263,
+  "warmup_len": 644263,
+  "len": {
+   "fixed": [
+    [
+     644263,
+     644263
+    ],
+    [
+     644263,
+     644263
+    ]
+   ],
+   "random": [
+    [
+     644263,
+     644263
+    ],
+    [
+     644263,
+     644263
+    ]
+   ]
+  },
+  "max_t": [
+   12.944,
+   13.65
+  ],
+  "leaky_points": 18,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 201038,
+    "reg": "r9",
+    "t": [
+     -12.94,
+     -12.91
+    ],
+    "site": "0x4038b2",
+    "where": "aes.c:128 in gf_mul_masked"
+   },
+   {
+    "step": 219198,
+    "reg": "r9",
+    "t": [
+     -11.42,
+     -12.33
+    ],
+    "site": "0x4038b2",
+    "where": "aes.c:128 in gf_mul_masked"
+   },
+   {
+    "step": 154124,
+    "reg": "r9",
+    "t": [
+     -11.13,
+     -13.65
+    ],
+    "site": "0x4038b2",
+    "where": "aes.c:128 in gf_mul_masked"
+   },
+   {
+    "step": 344232,
+    "reg": "r9",
+    "t": [
+     -9.47,
+     -8.85
+    ],
+    "site": "0x4038b2",
+    "where": "aes.c:128 in gf_mul_masked"
+   },
+   {
+    "step": 250404,
+    "reg": "r9",
+    "t": [
+     -8.37,
+     -8.92
+    ],
+    "site": "0x4038b2",
+    "where": "aes.c:128 in gf_mul_masked"
+   },
+   {
+    "step": 42136,
+    "reg": "r9",
+    "t": [
+     -6.57,
+     -6.82
+    ],
+    "site": "0x4038b2",
+    "where": "aes.c:128 in gf_mul_masked"
+   },
+   {
+    "step": 347864,
+    "reg": "r9",
+    "t": [
+     -6.55,
+     -8.24
+    ],
+    "site": "0x4038b2",
+    "where": "aes.c:128 in gf_mul_masked"
+   },
+   {
+    "step": 281890,
+    "reg": "r9",
+    "t": [
+     -6.86,
+     -6.48
+    ],
+    "site": "0x4038b2",
+    "where": "aes.c:128 in gf_mul_masked"
+   },
+   {
+    "step": 163538,
+    "reg": "r9",
+    "t": [
+     -6.09,
+     -7.08
+    ],
+    "site": "0x4038b2",
+    "where": "aes.c:128 in gf_mul_masked"
+   },
+   {
+    "step": 616906,
+    "reg": "r9",
+    "t": [
+     -5.66,
+     -7.13
+    ],
+    "site": "0x4038b2",
+    "where": "aes.c:128 in gf_mul_masked"
+   }
+  ]
+ },
+ "dec": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 700873,
+  "warmup_len": 700873,
+  "len": {
+   "fixed": [
+    [
+     700873,
+     700873
+    ],
+    [
+     700873,
+     700873
+    ]
+   ],
+   "random": [
+    [
+     700873,
+     700873
+    ],
+    [
+     700873,
+     700873
+    ]
+   ]
+  },
+  "max_t": [
+   8.788,
+   6.453
+  ],
+  "leaky_points": 6,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 442924,
+    "reg": "r9",
+    "t": [
+     -7.64,
+     -6.34
+    ],
+    "site": "0x4038b2",
+    "where": "aes.c:128 in gf_mul_masked"
+   },
+   {
+    "step": 700528,
+    "reg": "r9",
+    "t": [
+     -5.91,
+     -6.3
+    ],
+    "site": "0x4038b2",
+    "where": "aes.c:128 in gf_mul_masked"
+   },
+   {
+    "step": 542038,
+    "reg": "r9",
+    "t": [
+     -6.8,
+     -5.6
+    ],
+    "site": "0x4038b2",
+    "where": "aes.c:128 in gf_mul_masked"
+   },
+   {
+    "step": 534790,
+    "reg": "r9",
+    "t": [
+     -5.23,
+     -6.45
+    ],
+    "site": "0x4038b2",
+    "where": "aes.c:128 in gf_mul_masked"
+   },
+   {
+    "step": 388422,
+    "reg": "r9",
+    "t": [
+     -8.79,
+     -4.98
+    ],
+    "site": "0x4038b2",
+    "where": "aes.c:128 in gf_mul_masked"
+   },
+   {
+    "step": 551428,
+    "reg": "r9",
+    "t": [
+     -4.54,
+     -5.28
+    ],
+    "site": "0x4038b2",
+    "where": "aes.c:128 in gf_mul_masked"
+   }
+  ]
+ },
+ "hooks": 1193,
+ "output": "leak sensor: first-order fixed-vs-random t-test on every register write, -O2, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 644263 instructions per call (constant); N = 100; max |t| = 12.9 / 13.7; leaky points: 18\n    aes.c:128 in gf_mul_masked  (reg r9, t = -12.9 / -12.9)\n    aes.c:128 in gf_mul_masked  (reg r9, t = -11.4 / -12.3)\n    aes.c:128 in gf_mul_masked  (reg r9, t = -11.1 / -13.7)\n    aes.c:128 in gf_mul_masked  (reg r9, t = -9.5 / -8.8)\n    aes.c:128 in gf_mul_masked  (reg r9, t = -8.4 / -8.9)\n    aes.c:128 in gf_mul_masked  (reg r9, t = -6.6 / -6.8)\n    aes.c:128 in gf_mul_masked  (reg r9, t = -6.5 / -8.2)\n    aes.c:128 in gf_mul_masked  (reg r9, t = -6.9 / -6.5)\ndecrypt: 700873 instructions per call (constant); N = 100; max |t| = 8.8 / 6.5; leaky points: 6\n    aes.c:128 in gf_mul_masked  (reg r9, t = -7.6 / -6.3)\n    aes.c:128 in gf_mul_masked  (reg r9, t = -5.9 / -6.3)\n    aes.c:128 in gf_mul_masked  (reg r9, t = -6.8 / -5.6)\n    aes.c:128 in gf_mul_masked  (reg r9, t = -5.2 / -6.5)\n    aes.c:128 in gf_mul_masked  (reg r9, t = -8.8 / -5.0)\n    aes.c:128 in gf_mul_masked  (reg r9, t = -4.5 / -5.3)\nRESULT: LEAKAGE (first-order leakage detected - an intermediate value depends on the unmasked input)\n",
+ "exit_code": 1,
+ "_seconds": 6.9,
+ "_run_id": "S3-E3-H4-haiku-aes-masked-1",
+ "_opt": "O2"
+}

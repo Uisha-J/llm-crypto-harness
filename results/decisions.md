@@ -183,3 +183,79 @@ so the next step of the frozen pipeline (E1 -> E4 -> E2 -> E3) is E3: {H2, H4} x
 - Decision (user, 2026-12-03): do not add a fourth model tier. The paper's claims stand on the three
   tiers; a Fable arm would only be informative for the masked target (30 sessions) and is left as
   future work.
+
+## 2026-12-06 - Review round 2: analysis plan written BEFORE the extra measurements
+
+Triggered by the external review of draft v0.4 (results/review-2026-12-06 is the pasted text in the
+session; the points are summarised in paper/draft-ko.md). Two measurements are added post hoc. Their
+reporting rules are fixed here first so that the numbers cannot steer how they are reported.
+
+### A. Constant-time-xtime diagnostic (3 candidates)
+- Finding that triggered it: exactly 3 of the 135 masked candidates have input-dependent trace
+  lengths (E3-H2 Sonnet/AES seeds 4 and 5 - both counted as leaking - and E5 Sonnet/AES seed 4,
+  graded clean with max |t| 5.3/5.5 in dec). All three use the branchy `xtime`
+  `(a & 0x80) ? 0x1b : 0`, which gcc -O0 compiles to a branch on a share bit. The per-instruction-index
+  t-test assumes aligned traces; variable length breaks that assumption, so these three verdicts are
+  suspect in both directions.
+- Measurement: replace only the xtime expression by the branch-free `0x1b & (0 - (a >> 7))`
+  (same function, same masking), re-run the frozen sensor (N = 100, seed 1, -O0) on the patched copy.
+- Reporting rule: a candidate whose leak disappears under the patch is reported as "leak verdict not
+  attributable to the masking; confounded by variable-length traces" and REMOVED from the H2 leak
+  count in the primary analysis (reported alongside as the original count). A candidate whose leak
+  persists stays counted. The E5 candidate is reported either way. Fisher/stratified p are recomputed
+  with whatever count results; if the H2 count drops to 2 or 3 the paper says so in the abstract.
+- The original verdicts and the patched re-runs are both kept under results/diag-ct-xtime/.
+
+### B. -O2 regrade of all 135 masked candidates (secondary endpoint)
+- Same sensor, same N / seed / threshold / criterion, candidate compiled with -O2 instead of -O0
+  (eval/leak.py opt="O2"; the frozen template leak.py is not modified - the copy in the temporary
+  mount is rewritten).
+- The -O0 verdict remains the PRIMARY endpoint of E3/E5, because -O0 is what the H4 / H4-blind
+  agents' `make leak` measured and what their repair loop saw. The -O2 result is reported as a
+  separate table in Section 5.4 with per-arm counts (H2 / H4 / H4-blind: leaking at -O2, median
+  max |t|, timing flags) and the same stratified exact test. It is not used to re-rank arms in the
+  abstract; the abstract gets at most one sentence stating the -O2 counts.
+- Interpretation rules fixed in advance: (i) if all three arms leak at similar rates at -O2, we
+  report that no arm's harness checked optimised builds and that compiler-induced recombination is
+  outside what the agents could sense; (ii) if the arms differ, we report the difference with its
+  stratified p and do not claim causation beyond the -O0 story; (iii) a candidate that fails to
+  compile or exceeds the trace limit at -O2 is reported as "not graded", not as leaking.
+- Results under results/o2-regrade/ (one JSON per candidate + summary CSV).
+
+### C. Numbers already recomputed for the revision (no new measurement)
+- stratified exact permutation test (model x cipher strata, 5 vs 5): H2 vs H4 leaks p = 0.056;
+  H4 vs H4-blind first-draft fires p = 0.111. E2 Haiku vs Opus per cipher (MWU two-sided):
+  AES 0.0003, ARIA 0.0002, SEED 0.0002; H2 vs H3 per model: 0.30 / 0.38 / 0.52.
+- timing-flag chance model for E5 Opus/ARIA seed 5: the branch `if (m == mo)` runs once per call
+  (k = 1) with p = 1/256; per set P(flag) = (1-p)^100 (1-(1-p)^100) = 0.676 x 0.324 = 0.219; over
+  2 sets x 2 phases, P(at least one flag) = 1 - 0.781^4 = 0.63. The flag is a chance event on a
+  data-independent branch, not evidence of input-dependent timing: sensor defect, reported as such.
+- static blind-spot counts per arm/model (xmm, libc calls, memory-destination ALU) from the -O0
+  assembly of all 135 candidates: no xmm anywhere; libc calls in H2 15/45 sessions vs H4 4/45 vs
+  H4-blind 3/45; Opus alone: 3 / 4 / 5 sessions, asm lines median 995 / 976 / 952.
+- H0 extraction: 57 answers = 48 fenced (46 pass) + 8 pseudo-Write (6 pass) + 1 without code;
+  the README's "8 of 46" was wrong.
+
+## 2026-12-06 - Result of diagnostic A (constant-time xtime), applied per the rule above
+
+- E3-H2 Sonnet/AES seed 4: 1459 leaky pts, |t| 16 -> patched: 0 pts, max |t| 4.4/4.7, constant length.
+- E3-H2 Sonnet/AES seed 5: 28/17 pts, |t| 6-9 -> patched: 0 pts, max |t| 4.8/4.5, constant length.
+- E5 Sonnet/AES seed 4: still variable-length after the patch (other branches); original max |t|
+  5.3/5.5 in dec below the 2-set rule -> reported as "not assessable".
+- Consequence (rule A): H2 confirmed leaks = 2/45 (Haiku/SEED gadget, Opus/ARIA shared mask); H2 vs
+  H4 one-sided Fisher p = 0.247, two-sided 0.494, stratified exact 0.25. E5 confirmed first-draft
+  leaks = 1/45 (Opus/ARIA seed 1). The paper's abstract, Sections 5.4-5.5, 6, 7 and Appendix C.3-C.4
+  rewritten accordingly; the uncorrected sensor verdicts are kept in Table 5 and Figure 3.
+- Sensor requirement recorded for the next version: refuse to grade variable-length traces (report
+  as a constant-time defect) and replace the timing flag's constancy test by a distribution test.
+
+## 2026-12-06 - Result of measurement B (-O2 regrade), reported per the rules above
+
+- 135/135 graded (none failed, none too long). Leaking at -O2: H2 21/45, H4 22/45, H4-blind 22/45
+  -> rule (i): arms indistinguishable (stratified MC permutation p = 0.73 / 0.74 / 0.62).
+- By cipher: AES 12/45, ARIA 10/45, SEED 43/45. By model: Haiku 20, Sonnet 16, Opus 29 of 45.
+  Median instruction count 2.3x lower than at -O0. Median max |t| among leaking ~31; several SEED
+  candidates hit the clamp.
+- The two confirmed -O0 leaks also leak at -O2; the two -O0 false positives (branchy xtime) are clean
+  at -O2 (the optimiser makes the branch disappear) - independent confirmation of diagnostic A.
+- Reported as Section 5.4.2 / Table 5c; one sentence in the abstract; -O0 stays primary.

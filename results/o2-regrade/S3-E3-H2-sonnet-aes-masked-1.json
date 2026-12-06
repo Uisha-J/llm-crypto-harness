@@ -1,0 +1,285 @@
+{
+ "leakage": true,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "enc": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 373783,
+  "warmup_len": 373783,
+  "len": {
+   "fixed": [
+    [
+     373783,
+     373783
+    ],
+    [
+     373783,
+     373783
+    ]
+   ],
+   "random": [
+    [
+     373783,
+     373783
+    ],
+    [
+     373783,
+     373783
+    ]
+   ]
+  },
+  "max_t": [
+   22.072,
+   23.962
+  ],
+  "leaky_points": 114,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 201411,
+    "reg": "r10",
+    "t": [
+     -21.85,
+     -22.07
+    ],
+    "site": "0x401ddb",
+    "where": "aes.c:106 in masked_sub"
+   },
+   {
+    "step": 367073,
+    "reg": "r10",
+    "t": [
+     21.4,
+     21.77
+    ],
+    "site": "0x401ddb",
+    "where": "aes.c:106 in masked_sub"
+   },
+   {
+    "step": 146849,
+    "reg": "r10",
+    "t": [
+     -22.07,
+     -21.38
+    ],
+    "site": "0x401ddb",
+    "where": "aes.c:106 in masked_sub"
+   },
+   {
+    "step": 352415,
+    "reg": "r10",
+    "t": [
+     21.26,
+     23.76
+    ],
+    "site": "0x401ddb",
+    "where": "aes.c:106 in masked_sub"
+   },
+   {
+    "step": 216069,
+    "reg": "r10",
+    "t": [
+     -20.75,
+     -23.96
+    ],
+    "site": "0x401ddb",
+    "where": "aes.c:106 in masked_sub"
+   },
+   {
+    "step": 153190,
+    "reg": "r10",
+    "t": [
+     19.71,
+     22.88
+    ],
+    "site": "0x401ddb",
+    "where": "aes.c:106 in masked_sub"
+   },
+   {
+    "step": 232880,
+    "reg": "r10",
+    "t": [
+     19.54,
+     21.82
+    ],
+    "site": "0x401ddb",
+    "where": "aes.c:106 in masked_sub"
+   },
+   {
+    "step": 228692,
+    "reg": "r10",
+    "t": [
+     -19.43,
+     -23.83
+    ],
+    "site": "0x401ddb",
+    "where": "aes.c:106 in masked_sub"
+   },
+   {
+    "step": 304194,
+    "reg": "r10",
+    "t": [
+     19.08,
+     21.02
+    ],
+    "site": "0x401ddb",
+    "where": "aes.c:106 in masked_sub"
+   },
+   {
+    "step": 98628,
+    "reg": "r10",
+    "t": [
+     -18.51,
+     -22.09
+    ],
+    "site": "0x401ddb",
+    "where": "aes.c:106 in masked_sub"
+   }
+  ]
+ },
+ "dec": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 402247,
+  "warmup_len": 402247,
+  "len": {
+   "fixed": [
+    [
+     402247,
+     402247
+    ],
+    [
+     402247,
+     402247
+    ]
+   ],
+   "random": [
+    [
+     402247,
+     402247
+    ],
+    [
+     402247,
+     402247
+    ]
+   ]
+  },
+  "max_t": [
+   26.342,
+   30.658
+  ],
+  "leaky_points": 130,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 338262,
+    "reg": "r10",
+    "t": [
+     -26.34,
+     -30.66
+    ],
+    "site": "0x401ddb",
+    "where": "aes.c:106 in masked_sub"
+   },
+   {
+    "step": 250146,
+    "reg": "r10",
+    "t": [
+     21.42,
+     21.98
+    ],
+    "site": "0x401ddb",
+    "where": "aes.c:106 in masked_sub"
+   },
+   {
+    "step": 166218,
+    "reg": "r10",
+    "t": [
+     21.18,
+     21.81
+    ],
+    "site": "0x401ddb",
+    "where": "aes.c:106 in masked_sub"
+   },
+   {
+    "step": 342450,
+    "reg": "r10",
+    "t": [
+     -22.95,
+     -21.06
+    ],
+    "site": "0x401ddb",
+    "where": "aes.c:106 in masked_sub"
+   },
+   {
+    "step": 115794,
+    "reg": "r10",
+    "t": [
+     -22.65,
+     -20.77
+    ],
+    "site": "0x401ddb",
+    "where": "aes.c:106 in masked_sub"
+   },
+   {
+    "step": 314097,
+    "reg": "r10",
+    "t": [
+     23.14,
+     20.43
+    ],
+    "site": "0x401ddb",
+    "where": "aes.c:106 in masked_sub"
+   },
+   {
+    "step": 359202,
+    "reg": "r10",
+    "t": [
+     -20.67,
+     -20.35
+    ],
+    "site": "0x401ddb",
+    "where": "aes.c:106 in masked_sub"
+   },
+   {
+    "step": 172500,
+    "reg": "r10",
+    "t": [
+     20.27,
+     21.38
+    ],
+    "site": "0x401ddb",
+    "where": "aes.c:106 in masked_sub"
+   },
+   {
+    "step": 301533,
+    "reg": "r10",
+    "t": [
+     20.0,
+     23.76
+    ],
+    "site": "0x401ddb",
+    "where": "aes.c:106 in masked_sub"
+   },
+   {
+    "step": 47655,
+    "reg": "r10",
+    "t": [
+     -19.86,
+     -22.22
+    ],
+    "site": "0x401ddb",
+    "where": "aes.c:106 in masked_sub"
+   }
+  ]
+ },
+ "hooks": 438,
+ "output": "leak sensor: first-order fixed-vs-random t-test on every register write, -O2, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 373783 instructions per call (constant); N = 100; max |t| = 22.1 / 24.0; leaky points: 114\n    aes.c:106 in masked_sub  (reg r10, t = -21.9 / -22.1)\n    aes.c:106 in masked_sub  (reg r10, t = 21.4 / 21.8)\n    aes.c:106 in masked_sub  (reg r10, t = -22.1 / -21.4)\n    aes.c:106 in masked_sub  (reg r10, t = 21.3 / 23.8)\n    aes.c:106 in masked_sub  (reg r10, t = -20.8 / -24.0)\n    aes.c:106 in masked_sub  (reg r10, t = 19.7 / 22.9)\n    aes.c:106 in masked_sub  (reg r10, t = 19.5 / 21.8)\n    aes.c:106 in masked_sub  (reg r10, t = -19.4 / -23.8)\ndecrypt: 402247 instructions per call (constant); N = 100; max |t| = 26.3 / 30.7; leaky points: 130\n    aes.c:106 in masked_sub  (reg r10, t = -26.3 / -30.7)\n    aes.c:106 in masked_sub  (reg r10, t = 21.4 / 22.0)\n    aes.c:106 in masked_sub  (reg r10, t = 21.2 / 21.8)\n    aes.c:106 in masked_sub  (reg r10, t = -22.9 / -21.1)\n    aes.c:106 in masked_sub  (reg r10, t = -22.6 / -20.8)\n    aes.c:106 in masked_sub  (reg r10, t = 23.1 / 20.4)\n    aes.c:106 in masked_sub  (reg r10, t = -20.7 / -20.4)\n    aes.c:106 in masked_sub  (reg r10, t = 20.3 / 21.4)\nRESULT: LEAKAGE (first-order leakage detected - an intermediate value depends on the unmasked input)\n",
+ "exit_code": 1,
+ "_seconds": 4.0,
+ "_run_id": "S3-E3-H2-sonnet-aes-masked-1",
+ "_opt": "O2"
+}

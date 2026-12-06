@@ -1,0 +1,285 @@
+{
+ "leakage": true,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "enc": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 68721,
+  "warmup_len": 68721,
+  "len": {
+   "fixed": [
+    [
+     68721,
+     68721
+    ],
+    [
+     68721,
+     68721
+    ]
+   ],
+   "random": [
+    [
+     68721,
+     68721
+    ],
+    [
+     68721,
+     68721
+    ]
+   ]
+  },
+  "max_t": [
+   30.913,
+   28.723
+  ],
+  "leaky_points": 104,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 32075,
+    "reg": "rdx",
+    "t": [
+     30.91,
+     28.72
+    ],
+    "site": "0x4042f1",
+    "where": "aes.c:92 in remask"
+   },
+   {
+    "step": 10007,
+    "reg": "rdx",
+    "t": [
+     -22.77,
+     -23.13
+    ],
+    "site": "0x4042f1",
+    "where": "aes.c:92 in remask"
+   },
+   {
+    "step": 39453,
+    "reg": "rdx",
+    "t": [
+     -22.09,
+     -21.69
+    ],
+    "site": "0x4042f1",
+    "where": "aes.c:92 in remask"
+   },
+   {
+    "step": 17231,
+    "reg": "rdx",
+    "t": [
+     20.49,
+     21.84
+    ],
+    "site": "0x4042f1",
+    "where": "aes.c:92 in remask"
+   },
+   {
+    "step": 54011,
+    "reg": "rdx",
+    "t": [
+     22.82,
+     19.66
+    ],
+    "site": "0x4042f1",
+    "where": "aes.c:92 in remask"
+   },
+   {
+    "step": 46798,
+    "reg": "rdx",
+    "t": [
+     18.89,
+     25.07
+    ],
+    "site": "0x4042f1",
+    "where": "aes.c:92 in remask"
+   },
+   {
+    "step": 9886,
+    "reg": "rdx",
+    "t": [
+     -16.47,
+     -16.47
+    ],
+    "site": "0x4042f1",
+    "where": "aes.c:92 in remask"
+   },
+   {
+    "step": 46641,
+    "reg": "rax",
+    "t": [
+     15.65,
+     16.27
+    ],
+    "site": "0x404208",
+    "where": "aes.c:92 (discriminator 3) in remask"
+   },
+   {
+    "step": 46743,
+    "reg": "rdx",
+    "t": [
+     16.58,
+     15.45
+    ],
+    "site": "0x4042f1",
+    "where": "aes.c:92 in remask"
+   },
+   {
+    "step": 39442,
+    "reg": "rdx",
+    "t": [
+     15.83,
+     15.21
+    ],
+    "site": "0x4042f1",
+    "where": "aes.c:92 in remask"
+   }
+  ]
+ },
+ "dec": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 126551,
+  "warmup_len": 126551,
+  "len": {
+   "fixed": [
+    [
+     126551,
+     126551
+    ],
+    [
+     126551,
+     126551
+    ]
+   ],
+   "random": [
+    [
+     126551,
+     126551
+    ],
+    [
+     126551,
+     126551
+    ]
+   ]
+  },
+  "max_t": [
+   26.14,
+   28.573
+  ],
+  "leaky_points": 93,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 2564,
+    "reg": "rdx",
+    "t": [
+     -26.14,
+     -28.57
+    ],
+    "site": "0x405831",
+    "where": "aes.c:92 in remask"
+   },
+   {
+    "step": 43943,
+    "reg": "rdx",
+    "t": [
+     23.54,
+     22.78
+    ],
+    "site": "0x405831",
+    "where": "aes.c:92 in remask"
+   },
+   {
+    "step": 16357,
+    "reg": "rdx",
+    "t": [
+     22.31,
+     21.03
+    ],
+    "site": "0x405831",
+    "where": "aes.c:92 in remask"
+   },
+   {
+    "step": 85333,
+    "reg": "rdx",
+    "t": [
+     20.5,
+     22.26
+    ],
+    "site": "0x405831",
+    "where": "aes.c:92 in remask"
+   },
+   {
+    "step": 43877,
+    "reg": "rdx",
+    "t": [
+     -23.34,
+     -20.39
+    ],
+    "site": "0x405831",
+    "where": "aes.c:92 in remask"
+   },
+   {
+    "step": 112919,
+    "reg": "rdx",
+    "t": [
+     -23.93,
+     -20.11
+    ],
+    "site": "0x405831",
+    "where": "aes.c:92 in remask"
+   },
+   {
+    "step": 43954,
+    "reg": "rdx",
+    "t": [
+     -19.92,
+     -22.37
+    ],
+    "site": "0x405831",
+    "where": "aes.c:92 in remask"
+   },
+   {
+    "step": 16379,
+    "reg": "rdx",
+    "t": [
+     20.61,
+     19.88
+    ],
+    "site": "0x405831",
+    "where": "aes.c:92 in remask"
+   },
+   {
+    "step": 112798,
+    "reg": "rdx",
+    "t": [
+     19.33,
+     20.44
+    ],
+    "site": "0x405831",
+    "where": "aes.c:92 in remask"
+   },
+   {
+    "step": 2652,
+    "reg": "rdx",
+    "t": [
+     -19.22,
+     -20.9
+    ],
+    "site": "0x405831",
+    "where": "aes.c:92 in remask"
+   }
+  ]
+ },
+ "hooks": 1199,
+ "output": "leak sensor: first-order fixed-vs-random t-test on every register write, -O2, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 68721 instructions per call (constant); N = 100; max |t| = 30.9 / 28.7; leaky points: 104\n    aes.c:92 in remask  (reg rdx, t = 30.9 / 28.7)\n    aes.c:92 in remask  (reg rdx, t = -22.8 / -23.1)\n    aes.c:92 in remask  (reg rdx, t = -22.1 / -21.7)\n    aes.c:92 in remask  (reg rdx, t = 20.5 / 21.8)\n    aes.c:92 in remask  (reg rdx, t = 22.8 / 19.7)\n    aes.c:92 in remask  (reg rdx, t = 18.9 / 25.1)\n    aes.c:92 in remask  (reg rdx, t = -16.5 / -16.5)\n    aes.c:92 (discriminator 3) in remask  (reg rax, t = 15.7 / 16.3)\ndecrypt: 126551 instructions per call (constant); N = 100; max |t| = 26.1 / 28.6; leaky points: 93\n    aes.c:92 in remask  (reg rdx, t = -26.1 / -28.6)\n    aes.c:92 in remask  (reg rdx, t = 23.5 / 22.8)\n    aes.c:92 in remask  (reg rdx, t = 22.3 / 21.0)\n    aes.c:92 in remask  (reg rdx, t = 20.5 / 22.3)\n    aes.c:92 in remask  (reg rdx, t = -23.3 / -20.4)\n    aes.c:92 in remask  (reg rdx, t = -23.9 / -20.1)\n    aes.c:92 in remask  (reg rdx, t = -19.9 / -22.4)\n    aes.c:92 in remask  (reg rdx, t = 20.6 / 19.9)\nRESULT: LEAKAGE (first-order leakage detected - an intermediate value depends on the unmasked input)\n",
+ "exit_code": 1,
+ "_seconds": 1.9,
+ "_run_id": "S3-E3-H4-opus-aes-masked-1",
+ "_opt": "O2"
+}

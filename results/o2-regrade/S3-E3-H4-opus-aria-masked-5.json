@@ -1,0 +1,285 @@
+{
+ "leakage": true,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "enc": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 16725,
+  "warmup_len": 16725,
+  "len": {
+   "fixed": [
+    [
+     16725,
+     16725
+    ],
+    [
+     16725,
+     16725
+    ]
+   ],
+   "random": [
+    [
+     16725,
+     16725
+    ],
+    [
+     16725,
+     16725
+    ]
+   ]
+  },
+  "max_t": [
+   24.728,
+   22.941
+  ],
+  "leaky_points": 121,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 16456,
+    "reg": "rsi",
+    "t": [
+     23.59,
+     22.94
+    ],
+    "site": "0x40271d",
+    "where": "aria.c:211 (discriminator 3) in subst_masked"
+   },
+   {
+    "step": 9897,
+    "reg": "rsi",
+    "t": [
+     21.02,
+     20.92
+    ],
+    "site": "0x40271d",
+    "where": "aria.c:211 (discriminator 3) in subst_masked"
+   },
+   {
+    "step": 16616,
+    "reg": "rsi",
+    "t": [
+     -24.73,
+     -20.16
+    ],
+    "site": "0x40271d",
+    "where": "aria.c:211 (discriminator 3) in subst_masked"
+   },
+   {
+    "step": 15161,
+    "reg": "rsi",
+    "t": [
+     -20.69,
+     -20.1
+    ],
+    "site": "0x40271d",
+    "where": "aria.c:211 (discriminator 3) in subst_masked"
+   },
+   {
+    "step": 9273,
+    "reg": "rsi",
+    "t": [
+     20.08,
+     21.35
+    ],
+    "site": "0x40271d",
+    "where": "aria.c:211 (discriminator 3) in subst_masked"
+   },
+   {
+    "step": 16552,
+    "reg": "rsi",
+    "t": [
+     -22.61,
+     -19.5
+    ],
+    "site": "0x40271d",
+    "where": "aria.c:211 (discriminator 3) in subst_masked"
+   },
+   {
+    "step": 16696,
+    "reg": "rsi",
+    "t": [
+     -21.02,
+     -19.35
+    ],
+    "site": "0x40271d",
+    "where": "aria.c:211 (discriminator 3) in subst_masked"
+   },
+   {
+    "step": 8393,
+    "reg": "rsi",
+    "t": [
+     20.19,
+     18.97
+    ],
+    "site": "0x40271d",
+    "where": "aria.c:211 (discriminator 3) in subst_masked"
+   },
+   {
+    "step": 12137,
+    "reg": "rsi",
+    "t": [
+     15.57,
+     16.33
+    ],
+    "site": "0x40271d",
+    "where": "aria.c:211 (discriminator 3) in subst_masked"
+   },
+   {
+    "step": 12793,
+    "reg": "rsi",
+    "t": [
+     -15.13,
+     -16.07
+    ],
+    "site": "0x40271d",
+    "where": "aria.c:211 (discriminator 3) in subst_masked"
+   }
+  ]
+ },
+ "dec": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 19349,
+  "warmup_len": 19349,
+  "len": {
+   "fixed": [
+    [
+     19349,
+     19349
+    ],
+    [
+     19349,
+     19349
+    ]
+   ],
+   "random": [
+    [
+     19349,
+     19349
+    ],
+    [
+     19349,
+     19349
+    ]
+   ]
+  },
+  "max_t": [
+   31.838,
+   31.996
+  ],
+  "leaky_points": 142,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 15523,
+    "reg": "rsi",
+    "t": [
+     31.84,
+     32.0
+    ],
+    "site": "0x40271d",
+    "where": "aria.c:211 (discriminator 3) in subst_masked"
+   },
+   {
+    "step": 11203,
+    "reg": "rsi",
+    "t": [
+     -23.03,
+     -23.44
+    ],
+    "site": "0x40271d",
+    "where": "aria.c:211 (discriminator 3) in subst_masked"
+   },
+   {
+    "step": 14083,
+    "reg": "rsi",
+    "t": [
+     23.48,
+     22.34
+    ],
+    "site": "0x40271d",
+    "where": "aria.c:211 (discriminator 3) in subst_masked"
+   },
+   {
+    "step": 17027,
+    "reg": "rsi",
+    "t": [
+     22.13,
+     24.42
+    ],
+    "site": "0x40271d",
+    "where": "aria.c:211 (discriminator 3) in subst_masked"
+   },
+   {
+    "step": 11875,
+    "reg": "rsi",
+    "t": [
+     -22.0,
+     -22.9
+    ],
+    "site": "0x40271d",
+    "where": "aria.c:211 (discriminator 3) in subst_masked"
+   },
+   {
+    "step": 12643,
+    "reg": "rsi",
+    "t": [
+     -21.27,
+     -25.13
+    ],
+    "site": "0x40271d",
+    "where": "aria.c:211 (discriminator 3) in subst_masked"
+   },
+   {
+    "step": 11731,
+    "reg": "rsi",
+    "t": [
+     -22.97,
+     -20.32
+    ],
+    "site": "0x40271d",
+    "where": "aria.c:211 (discriminator 3) in subst_masked"
+   },
+   {
+    "step": 13299,
+    "reg": "rsi",
+    "t": [
+     -21.97,
+     -20.24
+    ],
+    "site": "0x40271d",
+    "where": "aria.c:211 (discriminator 3) in subst_masked"
+   },
+   {
+    "step": 13347,
+    "reg": "rsi",
+    "t": [
+     20.15,
+     20.14
+    ],
+    "site": "0x40271d",
+    "where": "aria.c:211 (discriminator 3) in subst_masked"
+   },
+   {
+    "step": 13203,
+    "reg": "rsi",
+    "t": [
+     19.9,
+     23.23
+    ],
+    "site": "0x40271d",
+    "where": "aria.c:211 (discriminator 3) in subst_masked"
+   }
+  ]
+ },
+ "hooks": 584,
+ "output": "leak sensor: first-order fixed-vs-random t-test on every register write, -O2, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 16725 instructions per call (constant); N = 100; max |t| = 24.7 / 22.9; leaky points: 121\n    aria.c:211 (discriminator 3) in subst_masked  (reg rsi, t = 23.6 / 22.9)\n    aria.c:211 (discriminator 3) in subst_masked  (reg rsi, t = 21.0 / 20.9)\n    aria.c:211 (discriminator 3) in subst_masked  (reg rsi, t = -24.7 / -20.2)\n    aria.c:211 (discriminator 3) in subst_masked  (reg rsi, t = -20.7 / -20.1)\n    aria.c:211 (discriminator 3) in subst_masked  (reg rsi, t = 20.1 / 21.4)\n    aria.c:211 (discriminator 3) in subst_masked  (reg rsi, t = -22.6 / -19.5)\n    aria.c:211 (discriminator 3) in subst_masked  (reg rsi, t = -21.0 / -19.4)\n    aria.c:211 (discriminator 3) in subst_masked  (reg rsi, t = 20.2 / 19.0)\ndecrypt: 19349 instructions per call (constant); N = 100; max |t| = 31.8 / 32.0; leaky points: 142\n    aria.c:211 (discriminator 3) in subst_masked  (reg rsi, t = 31.8 / 32.0)\n    aria.c:211 (discriminator 3) in subst_masked  (reg rsi, t = -23.0 / -23.4)\n    aria.c:211 (discriminator 3) in subst_masked  (reg rsi, t = 23.5 / 22.3)\n    aria.c:211 (discriminator 3) in subst_masked  (reg rsi, t = 22.1 / 24.4)\n    aria.c:211 (discriminator 3) in subst_masked  (reg rsi, t = -22.0 / -22.9)\n    aria.c:211 (discriminator 3) in subst_masked  (reg rsi, t = -21.3 / -25.1)\n    aria.c:211 (discriminator 3) in subst_masked  (reg rsi, t = -23.0 / -20.3)\n    aria.c:211 (discriminator 3) in subst_masked  (reg rsi, t = -22.0 / -20.2)\nRESULT: LEAKAGE (first-order leakage detected - an intermediate value depends on the unmasked input)\n",
+ "exit_code": 1,
+ "_seconds": 1.2,
+ "_run_id": "S3-E3-H4-opus-aria-masked-5",
+ "_opt": "O2"
+}

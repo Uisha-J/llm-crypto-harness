@@ -1,3 +1,5 @@
 runs/
 build/
 harness/out/
+__pycache__/
+*.pyc

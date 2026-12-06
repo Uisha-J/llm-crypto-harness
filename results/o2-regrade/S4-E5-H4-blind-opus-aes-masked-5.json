@@ -1,0 +1,285 @@
+{
+ "leakage": true,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "enc": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 23847,
+  "warmup_len": 23847,
+  "len": {
+   "fixed": [
+    [
+     23847,
+     23847
+    ],
+    [
+     23847,
+     23847
+    ]
+   ],
+   "random": [
+    [
+     23847,
+     23847
+    ],
+    [
+     23847,
+     23847
+    ]
+   ]
+  },
+  "max_t": [
+   20.65,
+   19.723
+  ],
+  "leaky_points": 13,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 23739,
+    "reg": "r9",
+    "t": [
+     20.65,
+     19.72
+    ],
+    "site": "0x4036f9",
+    "where": "aes.c:216 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 23793,
+    "reg": "r9",
+    "t": [
+     16.56,
+     15.12
+    ],
+    "site": "0x4036f9",
+    "where": "aes.c:216 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 23667,
+    "reg": "r9",
+    "t": [
+     -15.08,
+     -14.97
+    ],
+    "site": "0x4036f9",
+    "where": "aes.c:216 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 23559,
+    "reg": "r9",
+    "t": [
+     -14.7,
+     -14.27
+    ],
+    "site": "0x4036f9",
+    "where": "aes.c:216 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 23775,
+    "reg": "r9",
+    "t": [
+     14.11,
+     14.9
+    ],
+    "site": "0x4036f9",
+    "where": "aes.c:216 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 23613,
+    "reg": "r9",
+    "t": [
+     -14.29,
+     -13.34
+    ],
+    "site": "0x4036f9",
+    "where": "aes.c:216 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 23829,
+    "reg": "r9",
+    "t": [
+     -7.75,
+     -7.05
+    ],
+    "site": "0x4036f9",
+    "where": "aes.c:216 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 23649,
+    "reg": "r9",
+    "t": [
+     8.83,
+     6.82
+    ],
+    "site": "0x4036f9",
+    "where": "aes.c:216 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 23577,
+    "reg": "r9",
+    "t": [
+     8.32,
+     6.8
+    ],
+    "site": "0x4036f9",
+    "where": "aes.c:216 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 23757,
+    "reg": "r9",
+    "t": [
+     6.72,
+     8.83
+    ],
+    "site": "0x4036f9",
+    "where": "aes.c:216 (discriminator 3) in masked_cipher"
+   }
+  ]
+ },
+ "dec": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 69270,
+  "warmup_len": 69270,
+  "len": {
+   "fixed": [
+    [
+     69270,
+     69270
+    ],
+    [
+     69270,
+     69270
+    ]
+   ],
+   "random": [
+    [
+     69270,
+     69270
+    ],
+    [
+     69270,
+     69270
+    ]
+   ]
+  },
+  "max_t": [
+   23.528,
+   22.782
+  ],
+  "leaky_points": 12,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 69162,
+    "reg": "r9",
+    "t": [
+     21.48,
+     22.78
+    ],
+    "site": "0x4036f9",
+    "where": "aes.c:216 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 69072,
+    "reg": "r9",
+    "t": [
+     -23.53,
+     -18.9
+    ],
+    "site": "0x4036f9",
+    "where": "aes.c:216 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 69090,
+    "reg": "r9",
+    "t": [
+     -14.74,
+     -14.54
+    ],
+    "site": "0x4036f9",
+    "where": "aes.c:216 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 69180,
+    "reg": "r9",
+    "t": [
+     16.79,
+     14.23
+    ],
+    "site": "0x4036f9",
+    "where": "aes.c:216 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 69000,
+    "reg": "r9",
+    "t": [
+     -13.56,
+     -16.06
+    ],
+    "site": "0x4036f9",
+    "where": "aes.c:216 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 69144,
+    "reg": "r9",
+    "t": [
+     7.56,
+     7.97
+    ],
+    "site": "0x4036f9",
+    "where": "aes.c:216 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 69198,
+    "reg": "r9",
+    "t": [
+     -6.94,
+     -6.61
+    ],
+    "site": "0x4036f9",
+    "where": "aes.c:216 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 69054,
+    "reg": "r9",
+    "t": [
+     6.46,
+     8.02
+    ],
+    "site": "0x4036f9",
+    "where": "aes.c:216 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 69252,
+    "reg": "r9",
+    "t": [
+     6.43,
+     8.18
+    ],
+    "site": "0x4036f9",
+    "where": "aes.c:216 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 69216,
+    "reg": "r9",
+    "t": [
+     -5.18,
+     -6.55
+    ],
+    "site": "0x4036f9",
+    "where": "aes.c:216 (discriminator 3) in masked_cipher"
+   }
+  ]
+ },
+ "hooks": 826,
+ "output": "leak sensor: first-order fixed-vs-random t-test on every register write, -O2, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 23847 instructions per call (constant); N = 100; max |t| = 20.6 / 19.7; leaky points: 13\n    aes.c:216 (discriminator 3) in masked_cipher  (reg r9, t = 20.6 / 19.7)\n    aes.c:216 (discriminator 3) in masked_cipher  (reg r9, t = 16.6 / 15.1)\n    aes.c:216 (discriminator 3) in masked_cipher  (reg r9, t = -15.1 / -15.0)\n    aes.c:216 (discriminator 3) in masked_cipher  (reg r9, t = -14.7 / -14.3)\n    aes.c:216 (discriminator 3) in masked_cipher  (reg r9, t = 14.1 / 14.9)\n    aes.c:216 (discriminator 3) in masked_cipher  (reg r9, t = -14.3 / -13.3)\n    aes.c:216 (discriminator 3) in masked_cipher  (reg r9, t = -7.8 / -7.0)\n    aes.c:216 (discriminator 3) in masked_cipher  (reg r9, t = 8.8 / 6.8)\ndecrypt: 69270 instructions per call (constant); N = 100; max |t| = 23.5 / 22.8; leaky points: 12\n    aes.c:216 (discriminator 3) in masked_cipher  (reg r9, t = 21.5 / 22.8)\n    aes.c:216 (discriminator 3) in masked_cipher  (reg r9, t = -23.5 / -18.9)\n    aes.c:216 (discriminator 3) in masked_cipher  (reg r9, t = -14.7 / -14.5)\n    aes.c:216 (discriminator 3) in masked_cipher  (reg r9, t = 16.8 / 14.2)\n    aes.c:216 (discriminator 3) in masked_cipher  (reg r9, t = -13.6 / -16.1)\n    aes.c:216 (discriminator 3) in masked_cipher  (reg r9, t = 7.6 / 8.0)\n    aes.c:216 (discriminator 3) in masked_cipher  (reg r9, t = -6.9 / -6.6)\n    aes.c:216 (discriminator 3) in masked_cipher  (reg r9, t = 6.5 / 8.0)\nRESULT: LEAKAGE (first-order leakage detected - an intermediate value depends on the unmasked input)\n",
+ "exit_code": 1,
+ "_seconds": 1.6,
+ "_run_id": "S4-E5-H4-blind-opus-aes-masked-5",
+ "_opt": "O2"
+}

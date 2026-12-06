@@ -54,7 +54,11 @@ void {alg}_decrypt_block_masked(const uint8_t *rk, const uint8_t *in0, const uin
 """
 
 
-def leak(alg, src, traces=100, timeout=1200, image=IMAGE, seed=1):
+def leak(alg, src, traces=100, timeout=1200, image=IMAGE, seed=1, opt="O0"):
+    """opt: optimisation level the candidate is compiled with before instrumentation.
+    "O0" is the frozen sensor used for every graded run; any other value (e.g. "O2") rewrites the
+    *copy* of leak.py in the temporary mount - the template under targets/common/leak is untouched
+    (secondary -O2 regrade, decision 2026-12-06)."""
     res = {"leakage": None, "status": "failed", "error": None, "output": ""}
     if not src or not os.path.exists(src):
         res["error"] = f"source file missing: {src}"
@@ -64,6 +68,14 @@ def leak(alg, src, traces=100, timeout=1200, image=IMAGE, seed=1):
         os.makedirs(os.path.join(work, "leak"))
         for f in ("leak.py", "driver.c"):
             shutil.copyfile(os.path.join(SENSOR, f), os.path.join(work, "leak", f))
+        if opt != "O0":
+            p = os.path.join(work, "leak", "leak.py")
+            with open(p, encoding="utf-8") as fh:
+                txt = fh.read()
+            assert txt.count('"-O0"') == 1, "leak.py gcc line changed; update eval/leak.py opt rewrite"
+            txt = txt.replace('"-O0"', f'"-{opt}"').replace("register write, -O0, ", f"register write, -{opt}, ")
+            with open(p, "w", encoding="utf-8", newline="\n") as fh:
+                fh.write(txt)
         shutil.copyfile(os.path.join(ROOT, "targets", alg, "masked", f"{alg}.h"), os.path.join(work, f"{alg}.h"))
         shutil.copyfile(src, os.path.join(work, f"{alg}.c"))
         mount = os.path.abspath(work).replace("\\", "/")
