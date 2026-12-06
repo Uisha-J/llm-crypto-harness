@@ -306,3 +306,20 @@ reporting rules are fixed here first so that the numbers cannot steer how they a
   with non-capped top points at min-over-sets |t| 30-65. Table 5c unchanged; footnote added.
 - References re-verified on the primary pages: [17] was missing E. Berman; [20] had "M. Tunstall"
   for M. Wagner. Fixed. [19] ePrint 2018/562 added as the extended version.
+
+## 2026-12-06 - Review round 3, second follow-up: Table 5b sentences; references [1]-[15]
+
+- Per-arm check of the container numbers (results/static-audit/candidates.csv): static instruction
+  medians H2 921 / H4 926 / H4-blind 953, MWU p > 0.7 for every pair -> "the same" stands.
+  Memory-destination ALU ops: medians 24 / 29 / 27 (2.6 / 3.7 / 3.4 % of static instructions),
+  H2 vs H4 p = 0.01, H2 vs H4-blind p = 0.04, H4 vs H4-blind p = 0.49 -> "equally rare" does NOT
+  stand; rewritten as "rare everywhere but slightly more frequent in the two sensor arms", flagged
+  as the one qualification to the no-sensor-gaming reading; a memory-hooking sensor named as the
+  proper test (not built).
+- References [1]-[15] re-checked on primary pages / Crossref (2026-12-06): all titles, author lists
+  and orders match. [5] CIPHER: Manolov, Gao, Shukla, Chou, Lagasse, arXiv 2602.01438, submitted
+  2026-02-01. [6] Elsayed, Fulton, Yang (Jeong Yang), arXiv 2604.27001, submitted 2026-04-29,
+  Comments: EASE 2026 6th Int. Workshop on Software Security Engineering -> added to the entry.
+  [11] Crossref: LNCS, CRYPTO 2003, pp. 463-481. [12] FIPS 197 updated May 9, 2023. [13] RFC 5794
+  March 2010; [14] RFC 4269 December 2005. [3] Agentless: Proc. ACM Softw. Eng. (FSE 2025),
+  DOI 10.1145/3715754. [4] ASIACCS 2024 (July). No further changes.

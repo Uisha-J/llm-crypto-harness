@@ -44,8 +44,8 @@ abstract: |
 <!-- DRAFT NOTES (삭제 전 체크)
   * 저자 영문 표기(Uijae Kim) 확인. ePrint는 PDF 안에 이메일이 있어야 한다 (두 저자 모두 들어 있음).
   * 저장소는 제출 전에 public으로 전환.
-  * 참고문헌 [1]-[15]는 2026-12-03, [16]-[20]은 2026-12-06에 arXiv/ePrint 페이지로 저자·제목을 대조했다
-    ([17]에 E. Berman 누락, [20]의 다섯째 저자 오기를 그때 고침).
+  * 참고문헌 [1]-[20] 전부를 2026-12-06에 원본 페이지(arXiv/ePrint/RFC/USENIX/NIST/Crossref)와 저자·제목·
+    출처까지 다시 대조했다 ([17]에 E. Berman 누락, [20]의 다섯째 저자 오기, [6]의 워크숍 출처 누락을 고침).
 -->
 
 # 1 Introduction
@@ -516,16 +516,24 @@ leak or a failed test. In 45 of 45 H4 sessions the agent's first shell command r
 `leak/leak.py` (in 43 also `leak/driver.c`) before writing a line of cipher code, so the
 H4 agents knew from the source that every register write would be t-tested at `-O0`.
 Their code is shorter (the median Opus trace falls from 255 k instructions at H2 to 61 k
-at H4; Figure 3, right) but not, as far as a static audit can tell, written around the
-sensor's blind spots: Table 5b counts, in the assembly the sensor instruments (the
-sensor's own `gcc -S -O0` line, run in the pinned container), the constructs the sensor
-cannot see in all 135 candidates. No candidate in any arm uses SIMD registers; the H4
-and H4-blind candidates call `memcpy`/`memset` *less* often than H2 (4 and 4 sessions of
-45 versus 15; these are the only calls into uninstrumented code), and memory-destination
-ALU operations are rare in all arms (medians 22-37 of about 900 static instructions). The
-shorter H4 traces come from loop structure (masked tables built once per call instead of
-once per byte), not from fewer instrumented instructions (the static instruction count is
-the same). The symmetric reading also holds: the 15 H2 candidates that call
+at H4; Figure 3, right) but, as far as a static audit can tell, not written around the
+sensor's blind spots, with one qualification: Table 5b counts, in the assembly the sensor
+instruments (the sensor's own `gcc -S -O0` line, run in the pinned container), the
+constructs the sensor cannot see in all 135 candidates. No candidate in any arm uses SIMD
+registers; the H4 and H4-blind candidates call `memcpy`/`memset` *less* often than H2 (4
+and 4 sessions of 45 versus 15; these are the only calls into uninstrumented code); and
+the static instruction count is the same in all arms (per-arm medians 921, 926 and 953;
+Mann-Whitney p > 0.7 for every pair), so the shorter H4 traces come from loop structure
+(masked tables built once per call instead of once per byte), not from fewer instrumented
+instructions. The qualification is the memory-destination ALU operations, which the hook
+does not record: they are rare everywhere (per-arm medians 24, 29 and 27 per candidate,
+2.6 %, 3.7 % and 3.4 % of the static instructions) but slightly *more* frequent in the two
+sensor arms than at H2 (Mann-Whitney p = 0.01 and 0.04). A recombination compiled as a
+read-modify-write to the stack would be invisible to the sensor; we found none in the
+leak sites we inspected, and the `-O2` regrade of Section 5.4.2, where the sensor sees a
+different instruction stream, does not separate the arms either, but a sensor that also
+hooks memory destinations is the proper test and we did not build it. The symmetric
+reading also holds: the 15 H2 candidates that call
 `memcpy`/`memset` have a few uninstrumented instructions each, so H2 may have been
 under-graded by the same blind spot; the calls move shares and masks without recombining
 them, so we do not expect that to hide a first-order leak, but we cannot exclude it.
@@ -537,7 +545,7 @@ them, so we do not expect that to hide a first-order leak, but we cannot exclude
 | H4-blind / Haiku, Sonnet, Opus | 0, 0, 0 | 1, 3, 0 | 32, 24, 29 | 970, 905, 955 |
 
 Table 5b: Static audit of the sensor's blind spots in the 135 masked candidates
-(15 per cell), compiled inside the pinned container image with the sensor's compiler line
+(15 per cell; medians over the 15), compiled inside the pinned container image with the sensor's compiler line
 (gcc 12.2.0, Debian 12.2.0-14+deb12u1, `-std=c99 -O0 -g -mno-red-zone
 -fno-asynchronous-unwind-tables`); `scripts/static_blindspots.py`,
 `results/static-audit/`.
@@ -786,7 +794,8 @@ insecurity profiling via hybrid evaluation of responses. arXiv preprint, 2026.
 <https://arxiv.org/abs/2602.01438>
 
 [6] M. Elsayed, K. Fulton, J. Yang. An empirical security evaluation of LLM-generated
-cryptographic Rust code. arXiv preprint, 2026. <https://arxiv.org/abs/2604.27001>
+cryptographic Rust code. arXiv preprint, 2026 (to appear at the 6th International
+Workshop on Software Security Engineering, EASE 2026). <https://arxiv.org/abs/2604.27001>
 
 [7] M. C. Tol, B. Sunar. ZeroLeak: Using LLMs for scalable and cost effective side-channel
 patching. arXiv preprint, 2023. <https://arxiv.org/abs/2308.13062>
