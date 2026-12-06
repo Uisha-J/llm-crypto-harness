@@ -34,7 +34,7 @@ LLM coding agents, harness engineering, AES, ARIA, SEED, Boolean masking, leakag
 
 ## 7. PDF
 
-`paper/draft.pdf` (A4, 17쪽, v0.6, 두 저자 이메일이 첫 페이지에 있음). 저장소의 같은 경로에도 있다.
+`paper/draft.pdf` (A4, 17쪽, v0.6d, 두 저자 이메일이 첫 페이지에 있음). 저장소의 같은 경로에도 있다.
 
 ## 8. Additional notes (선택, 공개됨) - 넣고 싶으면
 

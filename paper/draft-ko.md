@@ -358,6 +358,15 @@ H4는 +47%).
   센서 두 팔이 H2보다 약간 **많아** p = 0.01/0.04 → "equally rare"를 버리고 "어디서나 드물지만 센서 팔에서
   약간 더 잦다"로 고치고, 센서 회피가 아니라는 판독의 유일한 단서(qualification)로 명시. 메모리 목적지도
   후킹하는 센서가 제대로 된 검사이며 만들지 않았다고 적음.
+- (v0.6d, 2026-12-07) 검토자 추가 지적 셋. (1) 본문의 2.6/3.7/3.4 %는 중앙값끼리 나눈 값(2.6/3.1/2.8 %)이
+  아니라 후보별 비율의 중앙값이었다 → 그렇다고 명시. (2) "static instruction count is the same"은 MWU
+  p > 0.7이 차이 없음의 증거가 아니라 차이를 못 찾은 것이므로 "no detectable difference"로. 아울러
+  "we found none in the leak sites we inspected"의 근거가 H2 누설 지점임을 밝히고, 의심받는 H4/H4-blind
+  후보에 대해서는 -O2 재채점이 유일한 간접 확인이라고 적음(메모리 목적지 훅 센서는 안 만듦 — 검토자도
+  선택 사항이라 했음). (3) [6]: EASE 2026은 2026-06-09~12 글래스고에서 이미 열렸다(conf.researchr.org).
+  arXiv에 저널 참조 없고 Crossref에도 프로시딩 항목이 없으며 ACM DL은 403 → "to appear"를 지우고
+  "listed by its authors for SSE-26 at EASE 2026 …; no proceedings version was located by 7 December
+  2026"으로. 날짜 줄 December 7, 2026. 17쪽 그대로.
 
 ## 남은 결정
 

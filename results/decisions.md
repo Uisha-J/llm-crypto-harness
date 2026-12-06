@@ -323,3 +323,26 @@ reporting rules are fixed here first so that the numbers cannot steer how they a
   [11] Crossref: LNCS, CRYPTO 2003, pp. 463-481. [12] FIPS 197 updated May 9, 2023. [13] RFC 5794
   March 2010; [14] RFC 4269 December 2005. [3] Agentless: Proc. ACM Softw. Eng. (FSE 2025),
   DOI 10.1145/3715754. [4] ASIACCS 2024 (July). No further changes.
+
+## 2026-12-07 - Review round 3, third follow-up: memdst percentages; "the same"; status of [6]
+
+- The 2.6 / 3.7 / 3.4 % in the Table 5b paragraph are the medians of the per-candidate shares
+  (memdst/n per candidate, then median per arm: 2.63 / 3.66 / 3.40 %), not the ratios of the two
+  medians (24/921 = 2.6, 29/926 = 3.1, 27/953 = 2.8 %). The text now says which. Reproduce with
+  results/static-audit/candidates.csv.
+- "the static instruction count is the same in all arms" -> "shows no detectable difference between
+  arms": MWU p > 0.7 is a failure to find a difference, not evidence of none.
+- "we found none in the leak sites we inspected" now says those sites are H2's; for the H4 and
+  H4-blind candidates (the ones whose pass is in question) the -O2 regrade is named as the only
+  indirect check. A memory-destination-hooking sensor remains not built (reviewer: optional; the
+  hook is one extra read-back per memory-destination instruction and a re-run of the 135 masked
+  candidates in the container). Left as future work unless asked.
+- [6] Elsayed-Fulton-Yang: EASE 2026 took place 9-12 June 2026 in Glasgow (conf.researchr.org,
+  checked 2026-12-07); the SSE-26 workshop (6th Int. Workshop on Software Security Engineering) is
+  listed there. arXiv 2604.27001 has only v1 (2026-04-29) and no journal reference; Crossref has no
+  proceedings entry; dl.acm.org refused the fetch (403). "to appear" removed; entry now says
+  "listed by its authors for SSE-26 at EASE 2026 ...; no proceedings version was located by
+  7 December 2026". Re-check ACM DL by hand right before submission.
+- Pre-submission checklist state: repo public since 2026-12-03; results/static-audit/ (2 files),
+  results/diag-ct-xtime/ (6 files), results/o2-regrade/ (136 files) + o2-regrade.log all tracked
+  and at origin/master; DRAFT NOTES comment still in draft.md - delete right before the upload.

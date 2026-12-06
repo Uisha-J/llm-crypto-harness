@@ -3,7 +3,7 @@ title: "Does the Harness Matter? Sensor Layers for LLM Coding Agents Implementin
 author:
   - "Uijae Kim, Hansung University, chrisvt424@gmail.com"
   - "Hwajeong Seo (corresponding author), Hansung University, hwajeong84@gmail.com"
-date: "December 6, 2026"
+date: "December 7, 2026"
 abstract: |
   Coding agents such as Claude Code do not work from a prompt alone: they work inside a
   *harness* of files, build targets and tools that the operator places in the working
@@ -46,6 +46,9 @@ abstract: |
   * 저장소는 제출 전에 public으로 전환.
   * 참고문헌 [1]-[20] 전부를 2026-12-06에 원본 페이지(arXiv/ePrint/RFC/USENIX/NIST/Crossref)와 저자·제목·
     출처까지 다시 대조했다 ([17]에 E. Berman 누락, [20]의 다섯째 저자 오기, [6]의 워크숍 출처 누락을 고침).
+  * [6]: EASE 2026은 2026-06-09~12 글래스고에서 이미 열렸다(conf.researchr.org, 2026-12-07 확인). arXiv 페이지에
+    저널 참조 없음, Crossref에 프로시딩 항목 없음, ACM DL은 접근 거부(403) -> "to appear" 대신 "listed for ...;
+    no proceedings version located"로 적었다. 제출 직전 ACM DL에서 한 번 더 볼 것.
 -->
 
 # 1 Introduction
@@ -522,17 +525,20 @@ instruments (the sensor's own `gcc -S -O0` line, run in the pinned container), t
 constructs the sensor cannot see in all 135 candidates. No candidate in any arm uses SIMD
 registers; the H4 and H4-blind candidates call `memcpy`/`memset` *less* often than H2 (4
 and 4 sessions of 45 versus 15; these are the only calls into uninstrumented code); and
-the static instruction count is the same in all arms (per-arm medians 921, 926 and 953;
-Mann-Whitney p > 0.7 for every pair), so the shorter H4 traces come from loop structure
+the static instruction count shows no detectable difference between arms (per-arm
+medians 921, 926 and 953; Mann-Whitney p > 0.7 for every pair), so the shorter H4 traces
+come from loop structure
 (masked tables built once per call instead of once per byte), not from fewer instrumented
 instructions. The qualification is the memory-destination ALU operations, which the hook
-does not record: they are rare everywhere (per-arm medians 24, 29 and 27 per candidate,
-2.6 %, 3.7 % and 3.4 % of the static instructions) but slightly *more* frequent in the two
-sensor arms than at H2 (Mann-Whitney p = 0.01 and 0.04). A recombination compiled as a
-read-modify-write to the stack would be invisible to the sensor; we found none in the
-leak sites we inspected, and the `-O2` regrade of Section 5.4.2, where the sensor sees a
-different instruction stream, does not separate the arms either, but a sensor that also
-hooks memory destinations is the proper test and we did not build it. The symmetric
+does not record: they are rare everywhere (per-arm medians of 24, 29 and 27 per
+candidate; the median per-candidate share of the static instructions is 2.6 %, 3.7 % and
+3.4 %) but slightly *more* frequent in the two sensor arms than at H2 (Mann-Whitney
+p = 0.01 and 0.04). A recombination compiled as a read-modify-write to the stack would be
+invisible to the sensor. We found none in the leak sites we inspected, but those sites are
+H2's; the candidates in question are the H4 and H4-blind ones the sensor passed, and for
+them the `-O2` regrade of Section 5.4.2, where the sensor sees a different instruction
+stream, is the only indirect check we have (it does not separate the arms). A sensor that
+also hooks memory destinations is the proper test and we did not build it. The symmetric
 reading also holds: the 15 H2 candidates that call
 `memcpy`/`memset` have a few uninstrumented instructions each, so H2 may have been
 under-graded by the same blind spot; the calls move shares and masks without recombining
@@ -794,8 +800,10 @@ insecurity profiling via hybrid evaluation of responses. arXiv preprint, 2026.
 <https://arxiv.org/abs/2602.01438>
 
 [6] M. Elsayed, K. Fulton, J. Yang. An empirical security evaluation of LLM-generated
-cryptographic Rust code. arXiv preprint, 2026 (to appear at the 6th International
-Workshop on Software Security Engineering, EASE 2026). <https://arxiv.org/abs/2604.27001>
+cryptographic Rust code. arXiv preprint 2604.27001, April 2026; listed by its authors for
+the 6th International Workshop on Software Security Engineering (SSE-26) at EASE 2026,
+Glasgow, 9-12 June 2026. No proceedings version was located by 7 December 2026.
+<https://arxiv.org/abs/2604.27001>
 
 [7] M. C. Tol, B. Sunar. ZeroLeak: Using LLMs for scalable and cost effective side-channel
 patching. arXiv preprint, 2023. <https://arxiv.org/abs/2308.13062>
