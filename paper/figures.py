@@ -30,7 +30,7 @@ def save(fig, name):
     print("wrote", name)
 
 
-# ---------- Figure 1: E2 cycles/byte ratio by model and harness ----------
+# ---------- Figure 1: E2 ticks/byte ratio by model and harness ----------
 fig, ax = plt.subplots(figsize=(4.6, 2.6))
 pos = 0
 ticks, labels = [], []
@@ -49,7 +49,7 @@ for mi, (mid, mname) in enumerate(MODELS):
     pos += 0.5
 ax.axhline(1.0, color="black", linestyle=":", linewidth=0.8)
 ax.set_yscale("log")
-ax.set_ylabel("cycles/byte, candidate / scalar ref.")
+ax.set_ylabel("TSC ticks/byte, candidate / scalar ref.")
 ax.set_xticks(ticks)
 ax.set_xticklabels(labels)
 ax.set_ylim(0.06, 3)

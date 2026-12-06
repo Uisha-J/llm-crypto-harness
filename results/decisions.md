@@ -259,3 +259,30 @@ reporting rules are fixed here first so that the numbers cannot steer how they a
 - The two confirmed -O0 leaks also leak at -O2; the two -O0 false positives (branchy xtime) are clean
   at -O2 (the optimiser makes the branch disappear) - independent confirmation of diagnostic A.
 - Reported as Section 5.4.2 / Table 5c; one sentence in the abstract; -O0 stays primary.
+
+## 2026-12-06 - External review round 3 (LLM review, checked by the authors) -> paper v0.6
+
+- Table 5b vs text: the table's "libc" column had counted the compiler's stack probe
+  `___chkstk_ms` (13 Opus/Haiku candidates) together with memcpy/memset. Split into two columns;
+  memcpy/memset sessions are H2 15 (3/12/0), H4 4 (2/2/0), H4-blind 3 (1/2/0) as the text said.
+- Dates: E3 ran 2026-11-27 and E5 2026-11-28; "18 days apart" was wrong (the study spans 11-11 to
+  11-28). Corrected to "consecutive days"; same image, gcc and Claude Code 2.1.321 in both blocks.
+- E5 Sonnet/AES seed 4: by the requirement stated in 5.4.1 (refuse variable-length traces, report a
+  constant-time defect) it is a constant-time defect, not merely "not assessable". The remaining
+  share-dependent control flow is the bit-serial gmul loop in MixColumns. Table 5 gains a
+  "variable-length trace" column: H2 2 (both removed by the xtime patch), H4 0, H4-blind 1.
+  H4-blind therefore ends with 0 first-order leaks of 44 assessable and 1 constant-time defect.
+- -O2 trace-length check: exactly 1/135 variable at -O2 (the same E5 candidate); none too long;
+  the sensor's cap |t| = 1e8 (driver.c clampt) was hit in 4 phases of 4 SEED candidates.
+- -O2 SEED explanation grounded in the sensor's source attribution: top-|t| instruction in a masked
+  AND/add/shift/XOR gadget or the masked G-function in 41/43, in the mask generator in 2/43.
+  Opus explanation marked as a hypothesis. "Independent confirmation" downgraded to "consistent".
+- Contribution 3 checked: E5 Opus/ARIA seed 1 first draft passed KAT + 1600 masks in the command
+  before `make leak` reported 37 leaky points in diff_A. Stated in 5.5.
+- Wording: "every model tier" -> cheapest and most expensive (Sonnet's genuine leak is a pilot);
+  "two cheapest" -> "the cheapest"; abstract separates patch-confirmed and probability-confirmed
+  artefacts; 5.3 title aligned with its conclusion; rdtscp counts TSC ticks, not cycles;
+  "Elsayed et al."; "roughly" on the noise-maximum remark.
+- Review provenance: the reviews were produced by an LLM at the authors' request and checked by the
+  authors; the paper now says so. ePrint's operations page (checked 2026-12-06) states no
+  generative-AI policy; authors must be identifiable humans and are responsible for the content.
