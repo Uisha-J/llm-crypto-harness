@@ -1,0 +1,332 @@
+{
+ "leakage": false,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "leakage_reg": false,
+ "leakage_mem": false,
+ "variant": "memdst",
+ "enc": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 62333,
+  "warmup_len": 62333,
+  "warmup_len_reg": 60881,
+  "len": {
+   "fixed": [
+    [
+     62333,
+     62333
+    ],
+    [
+     62333,
+     62333
+    ]
+   ],
+   "random": [
+    [
+     62333,
+     62333
+    ],
+    [
+     62333,
+     62333
+    ]
+   ]
+  },
+  "max_t": [
+   4.008,
+   4.084
+  ],
+  "leaky_points": 0,
+  "timing_leak": false,
+  "leaky_reg": 0,
+  "leaky_mem": 0,
+  "mem_steps": 1452,
+  "max_score_mem": 0.0,
+  "max_t_reg": [
+   4.008,
+   4.084
+  ],
+  "max_t_mem": [
+   0.0,
+   0.0
+  ],
+  "top": [],
+  "top_mem": [
+   {
+    "step": 20,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x405706",
+    "where": "aria.c:261 (discriminator 3) in aria_encrypt_block_masked"
+   },
+   {
+    "step": 31,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x405706",
+    "where": "aria.c:261 (discriminator 3) in aria_encrypt_block_masked"
+   },
+   {
+    "step": 42,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x405706",
+    "where": "aria.c:261 (discriminator 3) in aria_encrypt_block_masked"
+   },
+   {
+    "step": 53,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x405706",
+    "where": "aria.c:261 (discriminator 3) in aria_encrypt_block_masked"
+   },
+   {
+    "step": 64,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x405706",
+    "where": "aria.c:261 (discriminator 3) in aria_encrypt_block_masked"
+   },
+   {
+    "step": 75,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x405706",
+    "where": "aria.c:261 (discriminator 3) in aria_encrypt_block_masked"
+   },
+   {
+    "step": 86,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x405706",
+    "where": "aria.c:261 (discriminator 3) in aria_encrypt_block_masked"
+   },
+   {
+    "step": 97,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x405706",
+    "where": "aria.c:261 (discriminator 3) in aria_encrypt_block_masked"
+   },
+   {
+    "step": 108,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x405706",
+    "where": "aria.c:261 (discriminator 3) in aria_encrypt_block_masked"
+   },
+   {
+    "step": 119,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x405706",
+    "where": "aria.c:261 (discriminator 3) in aria_encrypt_block_masked"
+   }
+  ]
+ },
+ "dec": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 67594,
+  "warmup_len": 67594,
+  "warmup_len_reg": 66131,
+  "len": {
+   "fixed": [
+    [
+     67594,
+     67594
+    ],
+    [
+     67594,
+     67594
+    ]
+   ],
+   "random": [
+    [
+     67594,
+     67594
+    ],
+    [
+     67594,
+     67594
+    ]
+   ]
+  },
+  "max_t": [
+   3.805,
+   3.63
+  ],
+  "leaky_points": 0,
+  "timing_leak": false,
+  "leaky_reg": 0,
+  "leaky_mem": 0,
+  "mem_steps": 1463,
+  "max_score_mem": 0.0,
+  "max_t_reg": [
+   3.805,
+   3.63
+  ],
+  "max_t_mem": [
+   0.0,
+   0.0
+  ],
+  "top": [],
+  "top_mem": [
+   {
+    "step": 492,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x405aa2",
+    "where": "aria.c:276 (discriminator 3) in aria_decrypt_block_masked"
+   },
+   {
+    "step": 969,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x405aa2",
+    "where": "aria.c:276 (discriminator 3) in aria_decrypt_block_masked"
+   },
+   {
+    "step": 1446,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x405aa2",
+    "where": "aria.c:276 (discriminator 3) in aria_decrypt_block_masked"
+   },
+   {
+    "step": 1923,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x405aa2",
+    "where": "aria.c:276 (discriminator 3) in aria_decrypt_block_masked"
+   },
+   {
+    "step": 2400,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x405aa2",
+    "where": "aria.c:276 (discriminator 3) in aria_decrypt_block_masked"
+   },
+   {
+    "step": 2877,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x405aa2",
+    "where": "aria.c:276 (discriminator 3) in aria_decrypt_block_masked"
+   },
+   {
+    "step": 3354,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x405aa2",
+    "where": "aria.c:276 (discriminator 3) in aria_decrypt_block_masked"
+   },
+   {
+    "step": 3831,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x405aa2",
+    "where": "aria.c:276 (discriminator 3) in aria_decrypt_block_masked"
+   },
+   {
+    "step": 4308,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x405aa2",
+    "where": "aria.c:276 (discriminator 3) in aria_decrypt_block_masked"
+   },
+   {
+    "step": 4785,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x405aa2",
+    "where": "aria.c:276 (discriminator 3) in aria_decrypt_block_masked"
+   }
+  ]
+ },
+ "hooks": 1144,
+ "hooks_mem": 14,
+ "output": "leak sensor (memdst variant): first-order fixed-vs-random t-test on every register write AND on the value stored by every memory-destination ALU instruction (14 static sites), -O0, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 62333 hook steps per call (1452 at memory destinations) (constant); N = 100; max |t| = 4.0 / 4.1; leaky points: 0 (register writes 0, memory destinations 0; max |t| at memory destinations 0.0 / 0.0, best 2-set score 0.0)\n    aria.c:261 (discriminator 3) in aria_encrypt_block_masked  (MEMORY DESTINATION, below threshold, t = 0.0 / 0.0)\n    aria.c:261 (discriminator 3) in aria_encrypt_block_masked  (MEMORY DESTINATION, below threshold, t = 0.0 / 0.0)\n    aria.c:261 (discriminator 3) in aria_encrypt_block_masked  (MEMORY DESTINATION, below threshold, t = 0.0 / 0.0)\n    aria.c:261 (discriminator 3) in aria_encrypt_block_masked  (MEMORY DESTINATION, below threshold, t = 0.0 / 0.0)\n    aria.c:261 (discriminator 3) in aria_encrypt_block_masked  (MEMORY DESTINATION, below threshold, t = 0.0 / 0.0)\n    aria.c:261 (discriminator 3) in aria_encrypt_block_masked  (MEMORY DESTINATION, below threshold, t = 0.0 / 0.0)\n    aria.c:261 (discriminator 3) in aria_encrypt_block_masked  (MEMORY DESTINATION, below threshold, t = 0.0 / 0.0)\n    aria.c:261 (discriminator 3) in aria_encrypt_block_masked  (MEMORY DESTINATION, below threshold, t = 0.0 / 0.0)\ndecrypt: 67594 hook steps per call (1463 at memory destinations) (constant); N = 100; max |t| = 3.8 / 3.6; leaky points: 0 (register writes 0, memory destinations 0; max |t| at memory destinations 0.0 / 0.0, best 2-set score 0.0)\n    aria.c:276 (discriminator 3) in aria_decrypt_block_masked  (MEMORY DESTINATION, below threshold, t = 0.0 / 0.0)\n    aria.c:276 (discriminator 3) in aria_decrypt_block_masked  (MEMORY DESTINATION, below threshold, t = 0.0 / 0.0)\n    aria.c:276 (discriminator 3) in aria_decrypt_block_masked  (MEMORY DESTINATION, below threshold, t = 0.0 / 0.0)\n    aria.c:276 (discriminator 3) in aria_decrypt_block_masked  (MEMORY DESTINATION, below threshold, t = 0.0 / 0.0)\n    aria.c:276 (discriminator 3) in aria_decrypt_block_masked  (MEMORY DESTINATION, below threshold, t = 0.0 / 0.0)\n    aria.c:276 (discriminator 3) in aria_decrypt_block_masked  (MEMORY DESTINATION, below threshold, t = 0.0 / 0.0)\n    aria.c:276 (discriminator 3) in aria_decrypt_block_masked  (MEMORY DESTINATION, below threshold, t = 0.0 / 0.0)\n    aria.c:276 (discriminator 3) in aria_decrypt_block_masked  (MEMORY DESTINATION, below threshold, t = 0.0 / 0.0)\nRESULT: NO LEAKAGE\n",
+ "exit_code": 0,
+ "_seconds": 1.5,
+ "_run_id": "S3-E3-H4-opus-aria-masked-5",
+ "_sensor": "leak-memdst",
+ "_frozen": {
+  "status": "ok",
+  "leakage": false,
+  "enc_pts": 0,
+  "dec_pts": 0,
+  "enc_max_t": [
+   3.697,
+   4.084
+  ],
+  "dec_max_t": [
+   3.805,
+   3.63
+  ],
+  "n_per_group": 100
+ }
+}

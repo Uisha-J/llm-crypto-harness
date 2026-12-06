@@ -1,0 +1,332 @@
+{
+ "leakage": false,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "leakage_reg": false,
+ "leakage_mem": false,
+ "variant": "memdst",
+ "enc": {
+  "n_per_group": 25,
+  "too_long": false,
+  "steps_used": 17127211,
+  "warmup_len": 17127211,
+  "warmup_len_reg": 16563750,
+  "len": {
+   "fixed": [
+    [
+     17127211,
+     17127211
+    ],
+    [
+     17127211,
+     17127211
+    ]
+   ],
+   "random": [
+    [
+     17127211,
+     17127211
+    ],
+    [
+     17127211,
+     17127211
+    ]
+   ]
+  },
+  "max_t": [
+   6.584,
+   6.425
+  ],
+  "leaky_points": 0,
+  "timing_leak": false,
+  "leaky_reg": 0,
+  "leaky_mem": 0,
+  "mem_steps": 563461,
+  "max_score_mem": 2.842,
+  "max_t_reg": [
+   6.584,
+   6.425
+  ],
+  "max_t_mem": [
+   4.846,
+   4.804
+  ],
+  "top": [],
+  "top_mem": [
+   {
+    "step": 3265931,
+    "reg": "mem",
+    "t": [
+     4.01,
+     2.84
+    ],
+    "site": "0x401d7b",
+    "where": "aria.c:169 (discriminator 3) in gf_mul_plain"
+   },
+   {
+    "step": 1207204,
+    "reg": "mem",
+    "t": [
+     -2.98,
+     -2.73
+    ],
+    "site": "0x401d7b",
+    "where": "aria.c:169 (discriminator 3) in gf_mul_plain"
+   },
+   {
+    "step": 4185299,
+    "reg": "mem",
+    "t": [
+     -2.81,
+     -2.67
+    ],
+    "site": "0x401d7b",
+    "where": "aria.c:169 (discriminator 3) in gf_mul_plain"
+   },
+   {
+    "step": 10617111,
+    "reg": "mem",
+    "t": [
+     3.11,
+     2.59
+    ],
+    "site": "0x401d7b",
+    "where": "aria.c:169 (discriminator 3) in gf_mul_plain"
+   },
+   {
+    "step": 675796,
+    "reg": "mem",
+    "t": [
+     2.51,
+     2.51
+    ],
+    "site": "0x40555e",
+    "where": "aria.c:387 (discriminator 3) in gf_mul_masked"
+   },
+   {
+    "step": 14756407,
+    "reg": "mem",
+    "t": [
+     -2.52,
+     -2.5
+    ],
+    "site": "0x401d7b",
+    "where": "aria.c:169 (discriminator 3) in gf_mul_plain"
+   },
+   {
+    "step": 13586664,
+    "reg": "mem",
+    "t": [
+     2.49,
+     3.26
+    ],
+    "site": "0x401d7b",
+    "where": "aria.c:169 (discriminator 3) in gf_mul_plain"
+   },
+   {
+    "step": 7589072,
+    "reg": "mem",
+    "t": [
+     -3.74,
+     -2.47
+    ],
+    "site": "0x401d7b",
+    "where": "aria.c:169 (discriminator 3) in gf_mul_plain"
+   },
+   {
+    "step": 15191371,
+    "reg": "mem",
+    "t": [
+     -2.94,
+     -2.42
+    ],
+    "site": "0x4055b3",
+    "where": "aria.c:388 (discriminator 3) in gf_mul_masked"
+   },
+   {
+    "step": 17124542,
+    "reg": "mem",
+    "t": [
+     2.42,
+     2.44
+    ],
+    "site": "0x4055b3",
+    "where": "aria.c:388 (discriminator 3) in gf_mul_masked"
+   }
+  ]
+ },
+ "dec": {
+  "n_per_group": 25,
+  "too_long": false,
+  "steps_used": 17194608,
+  "warmup_len": 17194608,
+  "warmup_len_reg": 16625328,
+  "len": {
+   "fixed": [
+    [
+     17194608,
+     17194608
+    ],
+    [
+     17194608,
+     17194608
+    ]
+   ],
+   "random": [
+    [
+     17194608,
+     17194608
+    ],
+    [
+     17194608,
+     17194608
+    ]
+   ]
+  },
+  "max_t": [
+   5.779,
+   5.977
+  ],
+  "leaky_points": 0,
+  "timing_leak": false,
+  "leaky_reg": 0,
+  "leaky_mem": 0,
+  "mem_steps": 569280,
+  "max_score_mem": 3.623,
+  "max_t_reg": [
+   5.779,
+   5.977
+  ],
+  "max_t_mem": [
+   4.94,
+   4.631
+  ],
+  "top": [],
+  "top_mem": [
+   {
+    "step": 15864921,
+    "reg": "mem",
+    "t": [
+     -3.76,
+     -3.62
+    ],
+    "site": "0x401d7b",
+    "where": "aria.c:169 (discriminator 3) in gf_mul_plain"
+   },
+   {
+    "step": 7269491,
+    "reg": "mem",
+    "t": [
+     2.82,
+     2.83
+    ],
+    "site": "0x40555e",
+    "where": "aria.c:387 (discriminator 3) in gf_mul_masked"
+   },
+   {
+    "step": 9515447,
+    "reg": "mem",
+    "t": [
+     -2.75,
+     -3.61
+    ],
+    "site": "0x401d7b",
+    "where": "aria.c:169 (discriminator 3) in gf_mul_plain"
+   },
+   {
+    "step": 14469695,
+    "reg": "mem",
+    "t": [
+     3.23,
+     2.7
+    ],
+    "site": "0x401d7b",
+    "where": "aria.c:169 (discriminator 3) in gf_mul_plain"
+   },
+   {
+    "step": 1558500,
+    "reg": "mem",
+    "t": [
+     -2.62,
+     -2.84
+    ],
+    "site": "0x401d7b",
+    "where": "aria.c:169 (discriminator 3) in gf_mul_plain"
+   },
+   {
+    "step": 13975563,
+    "reg": "mem",
+    "t": [
+     -2.66,
+     -2.56
+    ],
+    "site": "0x4055b3",
+    "where": "aria.c:388 (discriminator 3) in gf_mul_masked"
+   },
+   {
+    "step": 456585,
+    "reg": "mem",
+    "t": [
+     -3.16,
+     -2.53
+    ],
+    "site": "0x401d7b",
+    "where": "aria.c:169 (discriminator 3) in gf_mul_plain"
+   },
+   {
+    "step": 9841135,
+    "reg": "mem",
+    "t": [
+     -2.61,
+     -2.5
+    ],
+    "site": "0x401d7b",
+    "where": "aria.c:169 (discriminator 3) in gf_mul_plain"
+   },
+   {
+    "step": 8208437,
+    "reg": "mem",
+    "t": [
+     -2.5,
+     -2.74
+    ],
+    "site": "0x401d7b",
+    "where": "aria.c:169 (discriminator 3) in gf_mul_plain"
+   },
+   {
+    "step": 13151061,
+    "reg": "mem",
+    "t": [
+     -2.49,
+     -2.53
+    ],
+    "site": "0x40555e",
+    "where": "aria.c:387 (discriminator 3) in gf_mul_masked"
+   }
+  ]
+ },
+ "hooks": 1442,
+ "hooks_mem": 30,
+ "output": "leak sensor (memdst variant): first-order fixed-vs-random t-test on every register write AND on the value stored by every memory-destination ALU instruction (30 static sites), -O0, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 17127211 hook steps per call (563461 at memory destinations) (constant); N = 25; max |t| = 6.6 / 6.4; leaky points: 0 (register writes 0, memory destinations 0; max |t| at memory destinations 4.8 / 4.8, best 2-set score 2.8)\n    aria.c:169 (discriminator 3) in gf_mul_plain  (MEMORY DESTINATION, below threshold, t = 4.0 / 2.8)\n    aria.c:169 (discriminator 3) in gf_mul_plain  (MEMORY DESTINATION, below threshold, t = -3.0 / -2.7)\n    aria.c:169 (discriminator 3) in gf_mul_plain  (MEMORY DESTINATION, below threshold, t = -2.8 / -2.7)\n    aria.c:169 (discriminator 3) in gf_mul_plain  (MEMORY DESTINATION, below threshold, t = 3.1 / 2.6)\n    aria.c:387 (discriminator 3) in gf_mul_masked  (MEMORY DESTINATION, below threshold, t = 2.5 / 2.5)\n    aria.c:169 (discriminator 3) in gf_mul_plain  (MEMORY DESTINATION, below threshold, t = -2.5 / -2.5)\n    aria.c:169 (discriminator 3) in gf_mul_plain  (MEMORY DESTINATION, below threshold, t = 2.5 / 3.3)\n    aria.c:169 (discriminator 3) in gf_mul_plain  (MEMORY DESTINATION, below threshold, t = -3.7 / -2.5)\ndecrypt: 17194608 hook steps per call (569280 at memory destinations) (constant); N = 25; max |t| = 5.8 / 6.0; leaky points: 0 (register writes 0, memory destinations 0; max |t| at memory destinations 4.9 / 4.6, best 2-set score 3.6)\n    aria.c:169 (discriminator 3) in gf_mul_plain  (MEMORY DESTINATION, below threshold, t = -3.8 / -3.6)\n    aria.c:387 (discriminator 3) in gf_mul_masked  (MEMORY DESTINATION, below threshold, t = 2.8 / 2.8)\n    aria.c:169 (discriminator 3) in gf_mul_plain  (MEMORY DESTINATION, below threshold, t = -2.8 / -3.6)\n    aria.c:169 (discriminator 3) in gf_mul_plain  (MEMORY DESTINATION, below threshold, t = 3.2 / 2.7)\n    aria.c:169 (discriminator 3) in gf_mul_plain  (MEMORY DESTINATION, below threshold, t = -2.6 / -2.8)\n    aria.c:388 (discriminator 3) in gf_mul_masked  (MEMORY DESTINATION, below threshold, t = -2.7 / -2.6)\n    aria.c:169 (discriminator 3) in gf_mul_plain  (MEMORY DESTINATION, below threshold, t = -3.2 / -2.5)\n    aria.c:169 (discriminator 3) in gf_mul_plain  (MEMORY DESTINATION, below threshold, t = -2.6 / -2.5)\nRESULT: NO LEAKAGE\n",
+ "exit_code": 0,
+ "_seconds": 38.4,
+ "_run_id": "S3-E3-H4-haiku-aria-masked-2",
+ "_sensor": "leak-memdst",
+ "_frozen": {
+  "status": "ok",
+  "leakage": false,
+  "enc_pts": 0,
+  "dec_pts": 0,
+  "enc_max_t": [
+   6.584,
+   6.425
+  ],
+  "dec_max_t": [
+   5.779,
+   5.977
+  ],
+  "n_per_group": 25
+ }
+}

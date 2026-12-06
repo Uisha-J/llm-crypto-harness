@@ -1,0 +1,312 @@
+{
+  "leakage": true,
+  "status": "ok",
+  "error": null,
+  "threshold": 4.5,
+  "sets": 2,
+  "leakage_reg": false,
+  "leakage_mem": true,
+  "variant": "memdst",
+  "enc": {
+    "n_per_group": 100,
+    "too_long": false,
+    "steps_used": 673,
+    "warmup_len": 673,
+    "warmup_len_reg": 625,
+    "len": {
+      "fixed": [
+        [
+          673,
+          673
+        ],
+        [
+          673,
+          673
+        ]
+      ],
+      "random": [
+        [
+          673,
+          673
+        ],
+        [
+          673,
+          673
+        ]
+      ]
+    },
+    "max_t": [
+      23.388,
+      23.919
+    ],
+    "leaky_points": 11,
+    "timing_leak": false,
+    "leaky_reg": 0,
+    "leaky_mem": 11,
+    "mem_steps": 48,
+    "max_score_mem": 23.388,
+    "max_t_reg": [
+      2.744,
+      2.756
+    ],
+    "max_t_mem": [
+      23.388,
+      23.919
+    ],
+    "top": [],
+    "top_mem": [
+      {
+        "step": 487,
+        "reg": "mem",
+        "t": [
+          23.39,
+          23.92
+        ],
+        "site": "0x4017c3",
+        "where": "aes.c:34 (discriminator 3) in recombine_in_memory"
+      },
+      {
+        "step": 447,
+        "reg": "mem",
+        "t": [
+          22.55,
+          23.19
+        ],
+        "site": "0x4017c3",
+        "where": "aes.c:34 (discriminator 3) in recombine_in_memory"
+      },
+      {
+        "step": 607,
+        "reg": "mem",
+        "t": [
+          -15.23,
+          -13.77
+        ],
+        "site": "0x4017c3",
+        "where": "aes.c:34 (discriminator 3) in recombine_in_memory"
+      },
+      {
+        "step": 567,
+        "reg": "mem",
+        "t": [
+          -13.65,
+          -15.93
+        ],
+        "site": "0x4017c3",
+        "where": "aes.c:34 (discriminator 3) in recombine_in_memory"
+      },
+      {
+        "step": 647,
+        "reg": "mem",
+        "t": [
+          -15.19,
+          -13.51
+        ],
+        "site": "0x4017c3",
+        "where": "aes.c:34 (discriminator 3) in recombine_in_memory"
+      },
+      {
+        "step": 167,
+        "reg": "mem",
+        "t": [
+          12.64,
+          13.91
+        ],
+        "site": "0x4017c3",
+        "where": "aes.c:34 (discriminator 3) in recombine_in_memory"
+      },
+      {
+        "step": 327,
+        "reg": "mem",
+        "t": [
+          -7.02,
+          -7.01
+        ],
+        "site": "0x4017c3",
+        "where": "aes.c:34 (discriminator 3) in recombine_in_memory"
+      },
+      {
+        "step": 207,
+        "reg": "mem",
+        "t": [
+          6.65,
+          8.17
+        ],
+        "site": "0x4017c3",
+        "where": "aes.c:34 (discriminator 3) in recombine_in_memory"
+      },
+      {
+        "step": 47,
+        "reg": "mem",
+        "t": [
+          6.45,
+          6.84
+        ],
+        "site": "0x4017c3",
+        "where": "aes.c:34 (discriminator 3) in recombine_in_memory"
+      },
+      {
+        "step": 247,
+        "reg": "mem",
+        "t": [
+          6.39,
+          7.86
+        ],
+        "site": "0x4017c3",
+        "where": "aes.c:34 (discriminator 3) in recombine_in_memory"
+      }
+    ]
+  },
+  "dec": {
+    "n_per_group": 100,
+    "too_long": false,
+    "steps_used": 673,
+    "warmup_len": 673,
+    "warmup_len_reg": 625,
+    "len": {
+      "fixed": [
+        [
+          673,
+          673
+        ],
+        [
+          673,
+          673
+        ]
+      ],
+      "random": [
+        [
+          673,
+          673
+        ],
+        [
+          673,
+          673
+        ]
+      ]
+    },
+    "max_t": [
+      22.824,
+      20.006
+    ],
+    "leaky_points": 11,
+    "timing_leak": false,
+    "leaky_reg": 0,
+    "leaky_mem": 11,
+    "mem_steps": 48,
+    "max_score_mem": 20.006,
+    "max_t_reg": [
+      2.058,
+      2.449
+    ],
+    "max_t_mem": [
+      22.824,
+      20.006
+    ],
+    "top": [],
+    "top_mem": [
+      {
+        "step": 487,
+        "reg": "mem",
+        "t": [
+          22.82,
+          20.01
+        ],
+        "site": "0x4017c3",
+        "where": "aes.c:34 (discriminator 3) in recombine_in_memory"
+      },
+      {
+        "step": 447,
+        "reg": "mem",
+        "t": [
+          19.69,
+          18.93
+        ],
+        "site": "0x4017c3",
+        "where": "aes.c:34 (discriminator 3) in recombine_in_memory"
+      },
+      {
+        "step": 607,
+        "reg": "mem",
+        "t": [
+          -15.79,
+          -17.44
+        ],
+        "site": "0x4017c3",
+        "where": "aes.c:34 (discriminator 3) in recombine_in_memory"
+      },
+      {
+        "step": 167,
+        "reg": "mem",
+        "t": [
+          16.94,
+          15.5
+        ],
+        "site": "0x4017c3",
+        "where": "aes.c:34 (discriminator 3) in recombine_in_memory"
+      },
+      {
+        "step": 567,
+        "reg": "mem",
+        "t": [
+          -14.75,
+          -15.67
+        ],
+        "site": "0x4017c3",
+        "where": "aes.c:34 (discriminator 3) in recombine_in_memory"
+      },
+      {
+        "step": 647,
+        "reg": "mem",
+        "t": [
+          -13.27,
+          -15.17
+        ],
+        "site": "0x4017c3",
+        "where": "aes.c:34 (discriminator 3) in recombine_in_memory"
+      },
+      {
+        "step": 47,
+        "reg": "mem",
+        "t": [
+          7.14,
+          9.81
+        ],
+        "site": "0x4017c3",
+        "where": "aes.c:34 (discriminator 3) in recombine_in_memory"
+      },
+      {
+        "step": 327,
+        "reg": "mem",
+        "t": [
+          -6.76,
+          -8.02
+        ],
+        "site": "0x4017c3",
+        "where": "aes.c:34 (discriminator 3) in recombine_in_memory"
+      },
+      {
+        "step": 247,
+        "reg": "mem",
+        "t": [
+          7.82,
+          6.43
+        ],
+        "site": "0x4017c3",
+        "where": "aes.c:34 (discriminator 3) in recombine_in_memory"
+      },
+      {
+        "step": 367,
+        "reg": "mem",
+        "t": [
+          -6.32,
+          -8.32
+        ],
+        "site": "0x4017c3",
+        "where": "aes.c:34 (discriminator 3) in recombine_in_memory"
+      }
+    ]
+  },
+  "hooks": 106,
+  "hooks_mem": 3
+}

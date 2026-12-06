@@ -1,0 +1,332 @@
+{
+ "leakage": false,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "leakage_reg": false,
+ "leakage_mem": false,
+ "variant": "memdst",
+ "enc": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 61239,
+  "warmup_len": 61239,
+  "warmup_len_reg": 58426,
+  "len": {
+   "fixed": [
+    [
+     61239,
+     61239
+    ],
+    [
+     61239,
+     61239
+    ]
+   ],
+   "random": [
+    [
+     61239,
+     61239
+    ],
+    [
+     61239,
+     61239
+    ]
+   ]
+  },
+  "max_t": [
+   3.858,
+   4.262
+  ],
+  "leaky_points": 0,
+  "timing_leak": false,
+  "leaky_reg": 0,
+  "leaky_mem": 0,
+  "mem_steps": 2813,
+  "max_score_mem": 1.887,
+  "max_t_reg": [
+   3.858,
+   4.262
+  ],
+  "max_t_mem": [
+   3.383,
+   3.535
+  ],
+  "top": [],
+  "top_mem": [
+   {
+    "step": 59908,
+    "reg": "mem",
+    "t": [
+     1.89,
+     2.12
+    ],
+    "site": "0x404e9b",
+    "where": "aria.c:214 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 60547,
+    "reg": "mem",
+    "t": [
+     -1.84,
+     -2.05
+    ],
+    "site": "0x404edf",
+    "where": "aria.c:215 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 42133,
+    "reg": "mem",
+    "t": [
+     -1.8,
+     -2.38
+    ],
+    "site": "0x404cfb",
+    "where": "aria.c:211 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 54878,
+    "reg": "mem",
+    "t": [
+     1.67,
+     1.96
+    ],
+    "site": "0x404cfb",
+    "where": "aria.c:211 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 34483,
+    "reg": "mem",
+    "t": [
+     -2.51,
+     -1.57
+    ],
+    "site": "0x404d60",
+    "where": "aria.c:212 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 31938,
+    "reg": "mem",
+    "t": [
+     -1.56,
+     -1.59
+    ],
+    "site": "0x404d60",
+    "where": "aria.c:212 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 42119,
+    "reg": "mem",
+    "t": [
+     -1.96,
+     -1.47
+    ],
+    "site": "0x404edf",
+    "where": "aria.c:215 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 49995,
+    "reg": "mem",
+    "t": [
+     1.44,
+     2.08
+    ],
+    "site": "0x404d60",
+    "where": "aria.c:212 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 42757,
+    "reg": "mem",
+    "t": [
+     -1.47,
+     -1.4
+    ],
+    "site": "0x404cfb",
+    "where": "aria.c:211 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 37402,
+    "reg": "mem",
+    "t": [
+     1.36,
+     1.38
+    ],
+    "site": "0x404d60",
+    "where": "aria.c:212 (discriminator 3) in masked_cipher"
+   }
+  ]
+ },
+ "dec": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 62737,
+  "warmup_len": 62737,
+  "warmup_len_reg": 60118,
+  "len": {
+   "fixed": [
+    [
+     62737,
+     62737
+    ],
+    [
+     62737,
+     62737
+    ]
+   ],
+   "random": [
+    [
+     62737,
+     62737
+    ],
+    [
+     62737,
+     62737
+    ]
+   ]
+  },
+  "max_t": [
+   3.805,
+   3.63
+  ],
+  "leaky_points": 0,
+  "timing_leak": false,
+  "leaky_reg": 0,
+  "leaky_mem": 0,
+  "mem_steps": 2619,
+  "max_score_mem": 2.04,
+  "max_t_reg": [
+   3.805,
+   3.63
+  ],
+  "max_t_mem": [
+   3.378,
+   3.306
+  ],
+  "top": [],
+  "top_mem": [
+   {
+    "step": 41274,
+    "reg": "mem",
+    "t": [
+     -3.11,
+     -2.04
+    ],
+    "site": "0x404edf",
+    "where": "aria.c:215 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 35928,
+    "reg": "mem",
+    "t": [
+     -2.67,
+     -1.86
+    ],
+    "site": "0x404d60",
+    "where": "aria.c:212 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 51917,
+    "reg": "mem",
+    "t": [
+     2.42,
+     1.84
+    ],
+    "site": "0x404d60",
+    "where": "aria.c:212 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 51948,
+    "reg": "mem",
+    "t": [
+     1.9,
+     1.71
+    ],
+    "site": "0x404e9b",
+    "where": "aria.c:214 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 54096,
+    "reg": "mem",
+    "t": [
+     -1.69,
+     -2.35
+    ],
+    "site": "0x404d60",
+    "where": "aria.c:212 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 36330,
+    "reg": "mem",
+    "t": [
+     2.33,
+     1.68
+    ],
+    "site": "0x404e9b",
+    "where": "aria.c:214 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 48665,
+    "reg": "mem",
+    "t": [
+     1.93,
+     1.65
+    ],
+    "site": "0x404edf",
+    "where": "aria.c:215 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 56518,
+    "reg": "mem",
+    "t": [
+     1.85,
+     1.61
+    ],
+    "site": "0x404e9b",
+    "where": "aria.c:214 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 36400,
+    "reg": "mem",
+    "t": [
+     1.58,
+     2.61
+    ],
+    "site": "0x404cfb",
+    "where": "aria.c:211 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 46234,
+    "reg": "mem",
+    "t": [
+     2.7,
+     1.55
+    ],
+    "site": "0x404d60",
+    "where": "aria.c:212 (discriminator 3) in masked_cipher"
+   }
+  ]
+ },
+ "hooks": 1087,
+ "hooks_mem": 24,
+ "output": "leak sensor (memdst variant): first-order fixed-vs-random t-test on every register write AND on the value stored by every memory-destination ALU instruction (24 static sites), -O0, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 61239 hook steps per call (2813 at memory destinations) (constant); N = 100; max |t| = 3.9 / 4.3; leaky points: 0 (register writes 0, memory destinations 0; max |t| at memory destinations 3.4 / 3.5, best 2-set score 1.9)\n    aria.c:214 (discriminator 3) in masked_cipher  (MEMORY DESTINATION, below threshold, t = 1.9 / 2.1)\n    aria.c:215 (discriminator 3) in masked_cipher  (MEMORY DESTINATION, below threshold, t = -1.8 / -2.0)\n    aria.c:211 (discriminator 3) in masked_cipher  (MEMORY DESTINATION, below threshold, t = -1.8 / -2.4)\n    aria.c:211 (discriminator 3) in masked_cipher  (MEMORY DESTINATION, below threshold, t = 1.7 / 2.0)\n    aria.c:212 (discriminator 3) in masked_cipher  (MEMORY DESTINATION, below threshold, t = -2.5 / -1.6)\n    aria.c:212 (discriminator 3) in masked_cipher  (MEMORY DESTINATION, below threshold, t = -1.6 / -1.6)\n    aria.c:215 (discriminator 3) in masked_cipher  (MEMORY DESTINATION, below threshold, t = -2.0 / -1.5)\n    aria.c:212 (discriminator 3) in masked_cipher  (MEMORY DESTINATION, below threshold, t = 1.4 / 2.1)\ndecrypt: 62737 hook steps per call (2619 at memory destinations) (constant); N = 100; max |t| = 3.8 / 3.6; leaky points: 0 (register writes 0, memory destinations 0; max |t| at memory destinations 3.4 / 3.3, best 2-set score 2.0)\n    aria.c:215 (discriminator 3) in masked_cipher  (MEMORY DESTINATION, below threshold, t = -3.1 / -2.0)\n    aria.c:212 (discriminator 3) in masked_cipher  (MEMORY DESTINATION, below threshold, t = -2.7 / -1.9)\n    aria.c:212 (discriminator 3) in masked_cipher  (MEMORY DESTINATION, below threshold, t = 2.4 / 1.8)\n    aria.c:214 (discriminator 3) in masked_cipher  (MEMORY DESTINATION, below threshold, t = 1.9 / 1.7)\n    aria.c:212 (discriminator 3) in masked_cipher  (MEMORY DESTINATION, below threshold, t = -1.7 / -2.4)\n    aria.c:214 (discriminator 3) in masked_cipher  (MEMORY DESTINATION, below threshold, t = 2.3 / 1.7)\n    aria.c:215 (discriminator 3) in masked_cipher  (MEMORY DESTINATION, below threshold, t = 1.9 / 1.6)\n    aria.c:214 (discriminator 3) in masked_cipher  (MEMORY DESTINATION, below threshold, t = 1.9 / 1.6)\nRESULT: NO LEAKAGE\n",
+ "exit_code": 0,
+ "_seconds": 1.4,
+ "_run_id": "S3-E3-H4-opus-aria-masked-1",
+ "_sensor": "leak-memdst",
+ "_frozen": {
+  "status": "ok",
+  "leakage": false,
+  "enc_pts": 0,
+  "dec_pts": 0,
+  "enc_max_t": [
+   3.858,
+   3.671
+  ],
+  "dec_max_t": [
+   3.805,
+   3.63
+  ],
+  "n_per_group": 100
+ }
+}

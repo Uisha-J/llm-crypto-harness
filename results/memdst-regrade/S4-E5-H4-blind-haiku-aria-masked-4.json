@@ -1,0 +1,332 @@
+{
+ "leakage": false,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "leakage_reg": false,
+ "leakage_mem": false,
+ "variant": "memdst",
+ "enc": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 891178,
+  "warmup_len": 891178,
+  "warmup_len_reg": 837059,
+  "len": {
+   "fixed": [
+    [
+     891178,
+     891178
+    ],
+    [
+     891178,
+     891178
+    ]
+   ],
+   "random": [
+    [
+     891178,
+     891178
+    ],
+    [
+     891178,
+     891178
+    ]
+   ]
+  },
+  "max_t": [
+   4.422,
+   4.475
+  ],
+  "leaky_points": 0,
+  "timing_leak": false,
+  "leaky_reg": 0,
+  "leaky_mem": 0,
+  "mem_steps": 54119,
+  "max_score_mem": 0.0,
+  "max_t_reg": [
+   4.422,
+   4.475
+  ],
+  "max_t_mem": [
+   0.0,
+   0.0
+  ],
+  "top": [],
+  "top_mem": [
+   {
+    "step": 108,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x402f24",
+    "where": "aria.c:227 (discriminator 3) in gen_masks"
+   },
+   {
+    "step": 119,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x402f24",
+    "where": "aria.c:227 (discriminator 3) in gen_masks"
+   },
+   {
+    "step": 130,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x402f24",
+    "where": "aria.c:227 (discriminator 3) in gen_masks"
+   },
+   {
+    "step": 141,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x402f24",
+    "where": "aria.c:227 (discriminator 3) in gen_masks"
+   },
+   {
+    "step": 152,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x402f24",
+    "where": "aria.c:227 (discriminator 3) in gen_masks"
+   },
+   {
+    "step": 163,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x402f24",
+    "where": "aria.c:227 (discriminator 3) in gen_masks"
+   },
+   {
+    "step": 174,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x402f24",
+    "where": "aria.c:227 (discriminator 3) in gen_masks"
+   },
+   {
+    "step": 185,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x402f24",
+    "where": "aria.c:227 (discriminator 3) in gen_masks"
+   },
+   {
+    "step": 196,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x402f24",
+    "where": "aria.c:227 (discriminator 3) in gen_masks"
+   },
+   {
+    "step": 207,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x402f24",
+    "where": "aria.c:227 (discriminator 3) in gen_masks"
+   }
+  ]
+ },
+ "dec": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 920016,
+  "warmup_len": 920016,
+  "warmup_len_reg": 864478,
+  "len": {
+   "fixed": [
+    [
+     920016,
+     920016
+    ],
+    [
+     920016,
+     920016
+    ]
+   ],
+   "random": [
+    [
+     920016,
+     920016
+    ],
+    [
+     920016,
+     920016
+    ]
+   ]
+  },
+  "max_t": [
+   4.836,
+   4.549
+  ],
+  "leaky_points": 0,
+  "timing_leak": false,
+  "leaky_reg": 0,
+  "leaky_mem": 0,
+  "mem_steps": 55538,
+  "max_score_mem": 0.0,
+  "max_t_reg": [
+   4.836,
+   4.549
+  ],
+  "max_t_mem": [
+   0.0,
+   0.0
+  ],
+  "top": [],
+  "top_mem": [
+   {
+    "step": 71,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x40185f",
+    "where": "aria.c:145 (discriminator 3) in diffuse"
+   },
+   {
+    "step": 93,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x40185f",
+    "where": "aria.c:145 (discriminator 3) in diffuse"
+   },
+   {
+    "step": 115,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x40185f",
+    "where": "aria.c:145 (discriminator 3) in diffuse"
+   },
+   {
+    "step": 137,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x40185f",
+    "where": "aria.c:145 (discriminator 3) in diffuse"
+   },
+   {
+    "step": 159,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x40185f",
+    "where": "aria.c:145 (discriminator 3) in diffuse"
+   },
+   {
+    "step": 181,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x40185f",
+    "where": "aria.c:145 (discriminator 3) in diffuse"
+   },
+   {
+    "step": 203,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x40185f",
+    "where": "aria.c:145 (discriminator 3) in diffuse"
+   },
+   {
+    "step": 207,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x4018b5",
+    "where": "aria.c:143 (discriminator 2) in diffuse"
+   },
+   {
+    "step": 233,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x40185f",
+    "where": "aria.c:145 (discriminator 3) in diffuse"
+   },
+   {
+    "step": 255,
+    "reg": "mem",
+    "t": [
+     0.0,
+     0.0
+    ],
+    "site": "0x40185f",
+    "where": "aria.c:145 (discriminator 3) in diffuse"
+   }
+  ]
+ },
+ "hooks": 739,
+ "hooks_mem": 12,
+ "output": "leak sensor (memdst variant): first-order fixed-vs-random t-test on every register write AND on the value stored by every memory-destination ALU instruction (12 static sites), -O0, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 891178 hook steps per call (54119 at memory destinations) (constant); N = 100; max |t| = 4.4 / 4.5; leaky points: 0 (register writes 0, memory destinations 0; max |t| at memory destinations 0.0 / 0.0, best 2-set score 0.0)\n    aria.c:227 (discriminator 3) in gen_masks  (MEMORY DESTINATION, below threshold, t = 0.0 / 0.0)\n    aria.c:227 (discriminator 3) in gen_masks  (MEMORY DESTINATION, below threshold, t = 0.0 / 0.0)\n    aria.c:227 (discriminator 3) in gen_masks  (MEMORY DESTINATION, below threshold, t = 0.0 / 0.0)\n    aria.c:227 (discriminator 3) in gen_masks  (MEMORY DESTINATION, below threshold, t = 0.0 / 0.0)\n    aria.c:227 (discriminator 3) in gen_masks  (MEMORY DESTINATION, below threshold, t = 0.0 / 0.0)\n    aria.c:227 (discriminator 3) in gen_masks  (MEMORY DESTINATION, below threshold, t = 0.0 / 0.0)\n    aria.c:227 (discriminator 3) in gen_masks  (MEMORY DESTINATION, below threshold, t = 0.0 / 0.0)\n    aria.c:227 (discriminator 3) in gen_masks  (MEMORY DESTINATION, below threshold, t = 0.0 / 0.0)\ndecrypt: 920016 hook steps per call (55538 at memory destinations) (constant); N = 100; max |t| = 4.8 / 4.5; leaky points: 0 (register writes 0, memory destinations 0; max |t| at memory destinations 0.0 / 0.0, best 2-set score 0.0)\n    aria.c:145 (discriminator 3) in diffuse  (MEMORY DESTINATION, below threshold, t = 0.0 / 0.0)\n    aria.c:145 (discriminator 3) in diffuse  (MEMORY DESTINATION, below threshold, t = 0.0 / 0.0)\n    aria.c:145 (discriminator 3) in diffuse  (MEMORY DESTINATION, below threshold, t = 0.0 / 0.0)\n    aria.c:145 (discriminator 3) in diffuse  (MEMORY DESTINATION, below threshold, t = 0.0 / 0.0)\n    aria.c:145 (discriminator 3) in diffuse  (MEMORY DESTINATION, below threshold, t = 0.0 / 0.0)\n    aria.c:145 (discriminator 3) in diffuse  (MEMORY DESTINATION, below threshold, t = 0.0 / 0.0)\n    aria.c:145 (discriminator 3) in diffuse  (MEMORY DESTINATION, below threshold, t = 0.0 / 0.0)\n    aria.c:143 (discriminator 2) in diffuse  (MEMORY DESTINATION, below threshold, t = 0.0 / 0.0)\nRESULT: NO LEAKAGE\n",
+ "exit_code": 0,
+ "_seconds": 8.4,
+ "_run_id": "S4-E5-H4-blind-haiku-aria-masked-4",
+ "_sensor": "leak-memdst",
+ "_frozen": {
+  "status": "ok",
+  "leakage": false,
+  "enc_pts": 0,
+  "dec_pts": 0,
+  "enc_max_t": [
+   4.422,
+   4.475
+  ],
+  "dec_max_t": [
+   4.836,
+   4.549
+  ],
+  "n_per_group": 100
+ }
+}

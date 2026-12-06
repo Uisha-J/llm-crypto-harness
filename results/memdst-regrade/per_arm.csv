@@ -1,0 +1,4 @@
+arm,candidates,ok,reg_matches_frozen,frozen_leaks,mem_points_gt0,newly_leaking,variable_length,max_t_mem,max_score_mem,mem_step_share_median_pct
+H2,45,45,43,4,1,0,2,21.5,10.13,6.17
+H4,45,45,45,0,0,0,0,7.18,3.62,5.98
+H4-blind,45,45,45,0,0,0,1,6.17,3.39,5.91

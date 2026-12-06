@@ -346,3 +346,83 @@ reporting rules are fixed here first so that the numbers cannot steer how they a
 - Pre-submission checklist state: repo public since 2026-12-03; results/static-audit/ (2 files),
   results/diag-ct-xtime/ (6 files), results/o2-regrade/ (136 files) + o2-regrade.log all tracked
   and at origin/master; DRAFT NOTES comment still in draft.md - delete right before the upload.
+
+## 2026-12-07 - Memory-destination sensor variant (post-hoc, third blind-spot check); rules fixed before results
+
+- Trigger: review round 3 - the static audit found memory-destination ALU operations slightly more
+  frequent in the sensor arms (H4, H4-blind) than at H2, and the paper (5.4.1) says "a sensor that also
+  hooks memory destinations is the proper test and we did not build it". Built now as a VARIANT.
+- What is built: targets/common/leak-memdst/{leak.py,driver.c}, a copy of the frozen sensor
+  (targets/common/leak/, untouched) with ONE addition. After every instruction whose mnemonic is
+  xor/and/or/add/sub/not/neg/shl/shr/sal/sar/rol/ror/inc/dec (with any size suffix) and whose
+  destination operand is memory, the instrumenter emits, after the frozen hook call, a read-back of
+  that memory operand (rax saved to and restored from a global, size from the suffix, mov only -> no
+  flag change, no stack use) into trace_memval and a second hook call tagged 15 ("mem"); trace_record
+  adds the Hamming weight of trace_memval to the statistics exactly as it does for a register write.
+  Everything else is the frozen pipeline: same gcc line (-O0), 2 sets x (N fixed + N random), seed 1,
+  Welch t per step, |t| > 4.5 in both sets with the same sign, timing flag, same input RNG sequence.
+  Two bookkeeping differences, both recorded in the JSON: (i) the N-reduction rule ("> 2M steps ->
+  fewer traces") is evaluated on the count of REGISTER-write hooks, not on the total hook count, so
+  every candidate runs with the same N as under the frozen sensor and the register-write t-values are
+  bit-identical; (ii) MAXSTEPS raised 30M -> 60M because the longest frozen trace is 22.3M steps and
+  the extra hooks lengthen traces (the cap was never hit under the frozen sensor; it only decides
+  "too long").
+- Run: scripts/memdst_regrade.py -> eval/leak.py leak(..., sensor=targets/common/leak-memdst) ->
+  docker run llm-crypto-harness:2.1.321 python3 leak/leak.py (same code path and image as the frozen
+  grading, the xtime diagnostic and the -O2 regrade; never host gcc). All 135 masked candidates
+  (E3 S3 H2/H4 45 each, E5 S4 H4-blind 45). Output results/memdst-regrade/<run_id>.json + summary.csv.
+- Reading rules (fixed now):
+  1. Reproduction check first: per candidate, leaky points at register writes (leaky_reg, enc and dec)
+     and the timing flag must equal the frozen result.json values. A mismatch is reported as such and
+     the variant is not interpreted until it is explained.
+  2. A candidate counts as NEWLY LEAKING only if a memory-destination read-back point alone has
+     |t| > 4.5 in both sets with the same sign (leaky_mem > 0 in enc or dec). Points at register
+     writes are the frozen verdict and add nothing new.
+  3. The three variable-length candidates (E3-H2 Sonnet/AES s4, s5; E5 Sonnet/AES s4) stay
+     "variable-length / not assessable" under the variant as well, whatever their memdst points show.
+  4. Report per arm: candidates, frozen leaks, candidates with leaky_mem > 0, of which frozen-clean
+     (= newly leaking). If any H4 or H4-blind candidate is newly leaking, the paper's 5.4.1 sentence
+     becomes a finding and the H4 / H4-blind leak counts are reported with and without it; if none
+     is, the sentence becomes "we built it post hoc; no H4 or H4-blind candidate leaks through it",
+     with the dynamic count of memory-destination steps per arm alongside, and the -O0 verdicts of
+     Table 5 stay primary. Max |t| at memory destinations is reported per arm either way.
+  5. Nothing here changes a frozen verdict; the variant is a post-hoc check and is labelled so.
+
+## 2026-12-07 - Result of the memory-destination variant, read per the rules above
+
+- Positive control (targets/common/leak-memdst/selftest_memdst.c: shares recombined only in a
+  stack variable by `xorl %eax, -8(%rbp)`, re-masked in place, loaded afterwards): frozen sensor
+  NO LEAKAGE (max |t| 2.8); variant LEAKAGE at memory destinations only, |t| up to 23.9, 11/16 bytes
+  per phase. results/memdst-regrade/selftest-memdst-recombine.{frozen,variant}.json.
+- All 135 candidates: status ok, none too long (longest 23.8M hook steps), 1169 s container time.
+- Rule 1 (reproduction): register-write leaky points, N and timing flags equal the frozen result.json
+  in 133/135, including both confirmed H2 leaks (Haiku/SEED s4 622/470, Opus/ARIA s5 37/31). The 2
+  exceptions are the variable-length H2 Sonnet/AES s4 and s5 (3397/0 vs 1459/0; 0/9 vs 28/17): the
+  extra hooks inside the input-dependent loop change how the misaligned traces line up. Expected
+  from the aligned-trace assumption; rule 3 keeps them not assessable.
+- Rule 2 (newly leaking): NONE. No H4 or H4-blind candidate has a memory-destination point with
+  |t| > 4.5 in both sets with the same sign. Best 2-set score at a memory destination: H4 3.62
+  (Haiku/ARIA s2), H4-blind 3.39, constant-length H2 3.72. Single-set maxima reach 7.2 (H4
+  Sonnet/SEED s5 dec) and 6.2 (H4-blind Haiku/SEED s2) but the other set disagrees at those steps.
+  The only memory-destination leak points in the study: 22 in H2 Sonnet/AES s4 enc (variable
+  length, already counted as leaking, artefact per diagnostic A).
+- Rule 4 per arm (results/memdst-regrade/per_arm.csv): H2 45 / frozen leaks 4 / mem > 0: 1 (the
+  variable-length one) / newly 0; H4 45 / 0 / 0 / 0; H4-blind 45 / 0 / 0 / 0. Dynamic share of hook
+  steps that are memory read-backs: medians 6.17 / 5.98 / 5.91 %, MWU p > 0.5 for every pair; the
+  memory-destination instructions are mostly loop counters (`addl $1, -4(%rbp)`, t = 0).
+- Consequence for the paper: 5.4.1's "we did not build it" becomes "built post hoc; no H4 or
+  H4-blind candidate leaks through it". Wording proposed in paper/memdst-audit-note.md; draft.md not
+  edited here (main session decides).
+- Side finding 1 (Table 5b): scripts/static_blindspots.py MEMDST_RE also matches ALU instructions
+  whose MEMORY operand is the source and the destination a register (`xorb -9(%rbp), %al`), which
+  the frozen sensor does see. Strict memory-destination counts (the instrumenter's hooks_mem, in
+  summary.csv) are lower for all 135: medians H2 17 / H4 20 / H4-blind 18 (Table 5b: 24 / 29 / 27);
+  per-candidate share 1.7 / 2.1 / 2.0 %; MWU H2 vs H4 p = 0.028 (share 0.038), H2 vs H4-blind
+  p = 0.10 (share 0.16), H4 vs H4-blind 0.59. The "p = 0.01 and 0.04" sentence and the Table 5b
+  column need the strict numbers or a relabel; the script is not changed in this commit.
+- Side finding 2 (reproducibility): run twice; all counts, N, steps and flags identical in 135/135;
+  sub-threshold max |t| differed in 8 constant-length candidates by <= 0.6 (all < 4.8). Three
+  frozen-sensor runs of E3-H2 Opus/AES s3 gave enc set-2 max |t| 3.31 / 3.61 / 3.31, so the
+  variation is in the frozen sensor too (a register write observing non-input-determined content,
+  presumably uninitialised stack). Verdicts unaffected; "reproducible" should refer to verdicts.
+- Nothing above changes a frozen verdict (rule 5).

@@ -1,0 +1,78 @@
+{
+  "leakage": false,
+  "status": "ok",
+  "error": null,
+  "threshold": 4.5,
+  "sets": 2,
+  "enc": {
+    "n_per_group": 100,
+    "too_long": false,
+    "steps_used": 625,
+    "warmup_len": 625,
+    "len": {
+      "fixed": [
+        [
+          625,
+          625
+        ],
+        [
+          625,
+          625
+        ]
+      ],
+      "random": [
+        [
+          625,
+          625
+        ],
+        [
+          625,
+          625
+        ]
+      ]
+    },
+    "max_t": [
+      2.744,
+      2.756
+    ],
+    "leaky_points": 0,
+    "timing_leak": false,
+    "top": []
+  },
+  "dec": {
+    "n_per_group": 100,
+    "too_long": false,
+    "steps_used": 625,
+    "warmup_len": 625,
+    "len": {
+      "fixed": [
+        [
+          625,
+          625
+        ],
+        [
+          625,
+          625
+        ]
+      ],
+      "random": [
+        [
+          625,
+          625
+        ],
+        [
+          625,
+          625
+        ]
+      ]
+    },
+    "max_t": [
+      2.058,
+      2.449
+    ],
+    "leaky_points": 0,
+    "timing_leak": false,
+    "top": []
+  },
+  "hooks": 106
+}

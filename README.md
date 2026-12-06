@@ -32,6 +32,7 @@ targets/common/kat/       test.c (shared KAT driver, KAT_VERBOSITY=min|mid|full)
 targets/common/bench/     bench.c (1 KiB ECB, rdtsc, median of 1000, candidate vs reference in one binary)
 targets/common/leak/      leak.py + driver.c: E3 leak sensor (instruction-level register t-test, runs as `make leak` and in grading);
                           leak-blind.sh: the `make leak` of H4-blind (E5) - hands <alg>.c to the host, prints the host's report
+targets/common/leak-memdst/ post-hoc VARIANT of the sensor (2026-12-07) that also reads back memory-destination ALU results; not used in grading; selftest_memdst.c = positive control
 targets/verify_refs.py    4.1 check
 harness/                  common/CLAUDE.md.tmpl + TASK.md, <H>/Makefile, gen.py (H alg T -> dir), verify.py (4.2 check)
 eval/                     kat.py cost.py static.py extract.py bench.py leak.py collect.py (+ selftest.py = 4.3 check)
@@ -53,6 +54,7 @@ python eval/leak.py --selftest                # G4: leak sensor (masked ref clea
 python -I scripts/diag_ct_xtime.py          # review 2026-12-06 A: constant-time-xtime diagnostic on the 3 variable-length candidates
 python -I scripts/o2_regrade.py              # review 2026-12-06 B: regrade all 135 masked candidates at -O2 (results/o2-regrade/)
 python -I scripts/static_blindspots.py        # review 2026-12-06 round 3: static blind-spot audit of the 135 candidates, compiled in the container (results/static-audit/)
+python -I scripts/memdst_regrade.py --runs runs  # review 2026-12-07: memory-destination sensor VARIANT (targets/common/leak-memdst/) on the 135 candidates, in the container (results/memdst-regrade/)
 docker build -t llm-crypto-harness:2.1.321 docker/
 .\scripts\run_one.ps1 -Stage S0 -Block E1 -Harness H2 -Model sonnet -Alg aes -Seed 0
 .\scripts\run_all.ps1 -Stage S0               # pilot (5 runs), then -Stage S1 (54), -Stage S2, -Stage S3, -Stage S4 (E5, 45)

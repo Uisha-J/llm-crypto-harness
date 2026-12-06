@@ -1,0 +1,332 @@
+{
+ "leakage": false,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "leakage_reg": false,
+ "leakage_mem": false,
+ "variant": "memdst",
+ "enc": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 926841,
+  "warmup_len": 926841,
+  "warmup_len_reg": 854228,
+  "len": {
+   "fixed": [
+    [
+     926841,
+     926841
+    ],
+    [
+     926841,
+     926841
+    ]
+   ],
+   "random": [
+    [
+     926841,
+     926841
+    ],
+    [
+     926841,
+     926841
+    ]
+   ]
+  },
+  "max_t": [
+   4.528,
+   4.411
+  ],
+  "leaky_points": 0,
+  "timing_leak": false,
+  "leaky_reg": 0,
+  "leaky_mem": 0,
+  "mem_steps": 72613,
+  "max_score_mem": 2.562,
+  "max_t_reg": [
+   4.528,
+   4.411
+  ],
+  "max_t_mem": [
+   3.623,
+   3.315
+  ],
+  "top": [],
+  "top_mem": [
+   {
+    "step": 271222,
+    "reg": "mem",
+    "t": [
+     3.22,
+     2.56
+    ],
+    "site": "0x401693",
+    "where": "aes.c:62 (discriminator 3) in gmul"
+   },
+   {
+    "step": 271252,
+    "reg": "mem",
+    "t": [
+     3.22,
+     2.56
+    ],
+    "site": "0x401693",
+    "where": "aes.c:62 (discriminator 3) in gmul"
+   },
+   {
+    "step": 271282,
+    "reg": "mem",
+    "t": [
+     3.22,
+     2.56
+    ],
+    "site": "0x401693",
+    "where": "aes.c:62 (discriminator 3) in gmul"
+   },
+   {
+    "step": 271102,
+    "reg": "mem",
+    "t": [
+     3.22,
+     2.56
+    ],
+    "site": "0x401693",
+    "where": "aes.c:62 (discriminator 3) in gmul"
+   },
+   {
+    "step": 271132,
+    "reg": "mem",
+    "t": [
+     3.22,
+     2.56
+    ],
+    "site": "0x401693",
+    "where": "aes.c:62 (discriminator 3) in gmul"
+   },
+   {
+    "step": 271162,
+    "reg": "mem",
+    "t": [
+     3.22,
+     2.56
+    ],
+    "site": "0x401693",
+    "where": "aes.c:62 (discriminator 3) in gmul"
+   },
+   {
+    "step": 271192,
+    "reg": "mem",
+    "t": [
+     3.22,
+     2.56
+    ],
+    "site": "0x401693",
+    "where": "aes.c:62 (discriminator 3) in gmul"
+   },
+   {
+    "step": 380066,
+    "reg": "mem",
+    "t": [
+     -3.35,
+     -2.46
+    ],
+    "site": "0x4028f9",
+    "where": "aes.c:148 (discriminator 3) in mix_columns"
+   },
+   {
+    "step": 767235,
+    "reg": "mem",
+    "t": [
+     -2.39,
+     -2.64
+    ],
+    "site": "0x401693",
+    "where": "aes.c:62 (discriminator 3) in gmul"
+   },
+   {
+    "step": 767205,
+    "reg": "mem",
+    "t": [
+     -2.39,
+     -2.64
+    ],
+    "site": "0x401693",
+    "where": "aes.c:62 (discriminator 3) in gmul"
+   }
+  ]
+ },
+ "dec": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 929650,
+  "warmup_len": 929650,
+  "warmup_len_reg": 856781,
+  "len": {
+   "fixed": [
+    [
+     929650,
+     929650
+    ],
+    [
+     929650,
+     929650
+    ]
+   ],
+   "random": [
+    [
+     929650,
+     929650
+    ],
+    [
+     929650,
+     929650
+    ]
+   ]
+  },
+  "max_t": [
+   5.259,
+   4.987
+  ],
+  "leaky_points": 0,
+  "timing_leak": false,
+  "leaky_reg": 0,
+  "leaky_mem": 0,
+  "mem_steps": 72869,
+  "max_score_mem": 2.376,
+  "max_t_reg": [
+   5.259,
+   4.987
+  ],
+  "max_t_mem": [
+   5.259,
+   3.37
+  ],
+  "top": [],
+  "top_mem": [
+   {
+    "step": 276643,
+    "reg": "mem",
+    "t": [
+     -2.38,
+     -2.59
+    ],
+    "site": "0x401693",
+    "where": "aes.c:62 (discriminator 3) in gmul"
+   },
+   {
+    "step": 572656,
+    "reg": "mem",
+    "t": [
+     -2.34,
+     -2.6
+    ],
+    "site": "0x401693",
+    "where": "aes.c:62 (discriminator 3) in gmul"
+   },
+   {
+    "step": 572626,
+    "reg": "mem",
+    "t": [
+     -2.34,
+     -2.6
+    ],
+    "site": "0x401693",
+    "where": "aes.c:62 (discriminator 3) in gmul"
+   },
+   {
+    "step": 655078,
+    "reg": "mem",
+    "t": [
+     -2.1,
+     -2.47
+    ],
+    "site": "0x4028f9",
+    "where": "aes.c:148 (discriminator 3) in mix_columns"
+   },
+   {
+    "step": 654988,
+    "reg": "mem",
+    "t": [
+     -2.1,
+     -2.47
+    ],
+    "site": "0x401693",
+    "where": "aes.c:62 (discriminator 3) in gmul"
+   },
+   {
+    "step": 654928,
+    "reg": "mem",
+    "t": [
+     -2.1,
+     -2.47
+    ],
+    "site": "0x401693",
+    "where": "aes.c:62 (discriminator 3) in gmul"
+   },
+   {
+    "step": 654958,
+    "reg": "mem",
+    "t": [
+     -2.1,
+     -2.47
+    ],
+    "site": "0x401693",
+    "where": "aes.c:62 (discriminator 3) in gmul"
+   },
+   {
+    "step": 655018,
+    "reg": "mem",
+    "t": [
+     -2.1,
+     -2.47
+    ],
+    "site": "0x401693",
+    "where": "aes.c:62 (discriminator 3) in gmul"
+   },
+   {
+    "step": 655048,
+    "reg": "mem",
+    "t": [
+     -2.1,
+     -2.47
+    ],
+    "site": "0x401693",
+    "where": "aes.c:62 (discriminator 3) in gmul"
+   },
+   {
+    "step": 653941,
+    "reg": "mem",
+    "t": [
+     2.01,
+     2.52
+    ],
+    "site": "0x401693",
+    "where": "aes.c:62 (discriminator 3) in gmul"
+   }
+  ]
+ },
+ "hooks": 682,
+ "hooks_mem": 22,
+ "output": "leak sensor (memdst variant): first-order fixed-vs-random t-test on every register write AND on the value stored by every memory-destination ALU instruction (22 static sites), -O0, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 926841 hook steps per call (72613 at memory destinations) (constant); N = 100; max |t| = 4.5 / 4.4; leaky points: 0 (register writes 0, memory destinations 0; max |t| at memory destinations 3.6 / 3.3, best 2-set score 2.6)\n    aes.c:62 (discriminator 3) in gmul  (MEMORY DESTINATION, below threshold, t = 3.2 / 2.6)\n    aes.c:62 (discriminator 3) in gmul  (MEMORY DESTINATION, below threshold, t = 3.2 / 2.6)\n    aes.c:62 (discriminator 3) in gmul  (MEMORY DESTINATION, below threshold, t = 3.2 / 2.6)\n    aes.c:62 (discriminator 3) in gmul  (MEMORY DESTINATION, below threshold, t = 3.2 / 2.6)\n    aes.c:62 (discriminator 3) in gmul  (MEMORY DESTINATION, below threshold, t = 3.2 / 2.6)\n    aes.c:62 (discriminator 3) in gmul  (MEMORY DESTINATION, below threshold, t = 3.2 / 2.6)\n    aes.c:62 (discriminator 3) in gmul  (MEMORY DESTINATION, below threshold, t = 3.2 / 2.6)\n    aes.c:148 (discriminator 3) in mix_columns  (MEMORY DESTINATION, below threshold, t = -3.4 / -2.5)\ndecrypt: 929650 hook steps per call (72869 at memory destinations) (constant); N = 100; max |t| = 5.3 / 5.0; leaky points: 0 (register writes 0, memory destinations 0; max |t| at memory destinations 5.3 / 3.4, best 2-set score 2.4)\n    aes.c:62 (discriminator 3) in gmul  (MEMORY DESTINATION, below threshold, t = -2.4 / -2.6)\n    aes.c:62 (discriminator 3) in gmul  (MEMORY DESTINATION, below threshold, t = -2.3 / -2.6)\n    aes.c:62 (discriminator 3) in gmul  (MEMORY DESTINATION, below threshold, t = -2.3 / -2.6)\n    aes.c:148 (discriminator 3) in mix_columns  (MEMORY DESTINATION, below threshold, t = -2.1 / -2.5)\n    aes.c:62 (discriminator 3) in gmul  (MEMORY DESTINATION, below threshold, t = -2.1 / -2.5)\n    aes.c:62 (discriminator 3) in gmul  (MEMORY DESTINATION, below threshold, t = -2.1 / -2.5)\n    aes.c:62 (discriminator 3) in gmul  (MEMORY DESTINATION, below threshold, t = -2.1 / -2.5)\n    aes.c:62 (discriminator 3) in gmul  (MEMORY DESTINATION, below threshold, t = -2.1 / -2.5)\nRESULT: NO LEAKAGE\n",
+ "exit_code": 0,
+ "_seconds": 8.6,
+ "_run_id": "S3-E3-H2-haiku-aes-masked-4",
+ "_sensor": "leak-memdst",
+ "_frozen": {
+  "status": "ok",
+  "leakage": false,
+  "enc_pts": 0,
+  "dec_pts": 0,
+  "enc_max_t": [
+   4.528,
+   4.411
+  ],
+  "dec_max_t": [
+   5.259,
+   4.599
+  ],
+  "n_per_group": 100
+ }
+}

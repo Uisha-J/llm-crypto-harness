@@ -54,11 +54,13 @@ void {alg}_decrypt_block_masked(const uint8_t *rk, const uint8_t *in0, const uin
 """
 
 
-def leak(alg, src, traces=100, timeout=1200, image=IMAGE, seed=1, opt="O0"):
+def leak(alg, src, traces=100, timeout=1200, image=IMAGE, seed=1, opt="O0", sensor=SENSOR):
     """opt: optimisation level the candidate is compiled with before instrumentation.
     "O0" is the frozen sensor used for every graded run; any other value (e.g. "O2") rewrites the
     *copy* of leak.py in the temporary mount - the template under targets/common/leak is untouched
-    (secondary -O2 regrade, decision 2026-12-06)."""
+    (secondary -O2 regrade, decision 2026-12-06).
+    sensor: directory holding leak.py + driver.c to mount; default = the frozen sensor. The post-hoc
+    memory-destination variant (decision 2026-12-07) passes targets/common/leak-memdst."""
     res = {"leakage": None, "status": "failed", "error": None, "output": ""}
     if not src or not os.path.exists(src):
         res["error"] = f"source file missing: {src}"
@@ -67,7 +69,7 @@ def leak(alg, src, traces=100, timeout=1200, image=IMAGE, seed=1, opt="O0"):
     try:
         os.makedirs(os.path.join(work, "leak"))
         for f in ("leak.py", "driver.c"):
-            shutil.copyfile(os.path.join(SENSOR, f), os.path.join(work, "leak", f))
+            shutil.copyfile(os.path.join(sensor, f), os.path.join(work, "leak", f))
         if opt != "O0":
             p = os.path.join(work, "leak", "leak.py")
             with open(p, encoding="utf-8") as fh:

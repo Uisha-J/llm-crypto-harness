@@ -1,0 +1,332 @@
+{
+ "leakage": false,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "leakage_reg": false,
+ "leakage_mem": false,
+ "variant": "memdst",
+ "enc": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 250108,
+  "warmup_len": 250108,
+  "warmup_len_reg": 243744,
+  "len": {
+   "fixed": [
+    [
+     250108,
+     250108
+    ],
+    [
+     250108,
+     250108
+    ]
+   ],
+   "random": [
+    [
+     250108,
+     250108
+    ],
+    [
+     250108,
+     250108
+    ]
+   ]
+  },
+  "max_t": [
+   4.288,
+   4.959
+  ],
+  "leaky_points": 0,
+  "timing_leak": false,
+  "leaky_reg": 0,
+  "leaky_mem": 0,
+  "mem_steps": 6364,
+  "max_score_mem": 2.21,
+  "max_t_reg": [
+   4.288,
+   4.959
+  ],
+  "max_t_mem": [
+   3.984,
+   3.53
+  ],
+  "top": [],
+  "top_mem": [
+   {
+    "step": 222965,
+    "reg": "mem",
+    "t": [
+     2.21,
+     2.42
+    ],
+    "site": "0x402686",
+    "where": "seed.c:133 in prng_next"
+   },
+   {
+    "step": 153290,
+    "reg": "mem",
+    "t": [
+     -2.31,
+     -2.2
+    ],
+    "site": "0x403258",
+    "where": "seed.c:183 in sec_and"
+   },
+   {
+    "step": 151159,
+    "reg": "mem",
+    "t": [
+     2.14,
+     3.1
+    ],
+    "site": "0x402f53",
+    "where": "seed.c:168 (discriminator 3) in mG"
+   },
+   {
+    "step": 249355,
+    "reg": "mem",
+    "t": [
+     2.12,
+     2.55
+    ],
+    "site": "0x402686",
+    "where": "seed.c:133 in prng_next"
+   },
+   {
+    "step": 173617,
+    "reg": "mem",
+    "t": [
+     -2.79,
+     -2.1
+    ],
+    "site": "0x402686",
+    "where": "seed.c:133 in prng_next"
+   },
+   {
+    "step": 124854,
+    "reg": "mem",
+    "t": [
+     2.09,
+     2.68
+    ],
+    "site": "0x403258",
+    "where": "seed.c:183 in sec_and"
+   },
+   {
+    "step": 195665,
+    "reg": "mem",
+    "t": [
+     2.41,
+     1.91
+    ],
+    "site": "0x403499",
+    "where": "seed.c:194 in sec_add"
+   },
+   {
+    "step": 216166,
+    "reg": "mem",
+    "t": [
+     1.87,
+     2.81
+    ],
+    "site": "0x402686",
+    "where": "seed.c:133 in prng_next"
+   },
+   {
+    "step": 107648,
+    "reg": "mem",
+    "t": [
+     1.8,
+     2.36
+    ],
+    "site": "0x403258",
+    "where": "seed.c:183 in sec_and"
+   },
+   {
+    "step": 205123,
+    "reg": "mem",
+    "t": [
+     2.16,
+     1.8
+    ],
+    "site": "0x402686",
+    "where": "seed.c:133 in prng_next"
+   }
+  ]
+ },
+ "dec": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 250140,
+  "warmup_len": 250140,
+  "warmup_len_reg": 243776,
+  "len": {
+   "fixed": [
+    [
+     250140,
+     250140
+    ],
+    [
+     250140,
+     250140
+    ]
+   ],
+   "random": [
+    [
+     250140,
+     250140
+    ],
+    [
+     250140,
+     250140
+    ]
+   ]
+  },
+  "max_t": [
+   4.521,
+   4.635
+  ],
+  "leaky_points": 0,
+  "timing_leak": false,
+  "leaky_reg": 0,
+  "leaky_mem": 0,
+  "mem_steps": 6364,
+  "max_score_mem": 2.152,
+  "max_t_reg": [
+   4.521,
+   4.635
+  ],
+  "max_t_mem": [
+   4.049,
+   3.599
+  ],
+  "top": [],
+  "top_mem": [
+   {
+    "step": 173748,
+    "reg": "mem",
+    "t": [
+     2.15,
+     2.31
+    ],
+    "site": "0x403258",
+    "where": "seed.c:183 in sec_and"
+   },
+   {
+    "step": 190652,
+    "reg": "mem",
+    "t": [
+     -2.13,
+     -2.32
+    ],
+    "site": "0x403258",
+    "where": "seed.c:183 in sec_and"
+   },
+   {
+    "step": 95023,
+    "reg": "mem",
+    "t": [
+     2.38,
+     2.09
+    ],
+    "site": "0x402686",
+    "where": "seed.c:133 in prng_next"
+   },
+   {
+    "step": 161095,
+    "reg": "mem",
+    "t": [
+     1.95,
+     2.79
+    ],
+    "site": "0x402686",
+    "where": "seed.c:133 in prng_next"
+   },
+   {
+    "step": 107823,
+    "reg": "mem",
+    "t": [
+     2.58,
+     1.92
+    ],
+    "site": "0x402686",
+    "where": "seed.c:133 in prng_next"
+   },
+   {
+    "step": 226311,
+    "reg": "mem",
+    "t": [
+     2.0,
+     1.91
+    ],
+    "site": "0x403418",
+    "where": "seed.c:193 in sec_add"
+   },
+   {
+    "step": 139523,
+    "reg": "mem",
+    "t": [
+     -1.84,
+     -1.8
+    ],
+    "site": "0x402686",
+    "where": "seed.c:133 in prng_next"
+   },
+   {
+    "step": 171653,
+    "reg": "mem",
+    "t": [
+     -1.9,
+     -1.79
+    ],
+    "site": "0x402f53",
+    "where": "seed.c:168 (discriminator 3) in mG"
+   },
+   {
+    "step": 145193,
+    "reg": "mem",
+    "t": [
+     -2.12,
+     -1.78
+    ],
+    "site": "0x402686",
+    "where": "seed.c:133 in prng_next"
+   },
+   {
+    "step": 94384,
+    "reg": "mem",
+    "t": [
+     1.83,
+     1.78
+    ],
+    "site": "0x403258",
+    "where": "seed.c:183 in sec_and"
+   }
+  ]
+ },
+ "hooks": 920,
+ "hooks_mem": 15,
+ "output": "leak sensor (memdst variant): first-order fixed-vs-random t-test on every register write AND on the value stored by every memory-destination ALU instruction (15 static sites), -O0, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 250108 hook steps per call (6364 at memory destinations) (constant); N = 100; max |t| = 4.3 / 5.0; leaky points: 0 (register writes 0, memory destinations 0; max |t| at memory destinations 4.0 / 3.5, best 2-set score 2.2)\n    seed.c:133 in prng_next  (MEMORY DESTINATION, below threshold, t = 2.2 / 2.4)\n    seed.c:183 in sec_and  (MEMORY DESTINATION, below threshold, t = -2.3 / -2.2)\n    seed.c:168 (discriminator 3) in mG  (MEMORY DESTINATION, below threshold, t = 2.1 / 3.1)\n    seed.c:133 in prng_next  (MEMORY DESTINATION, below threshold, t = 2.1 / 2.5)\n    seed.c:133 in prng_next  (MEMORY DESTINATION, below threshold, t = -2.8 / -2.1)\n    seed.c:183 in sec_and  (MEMORY DESTINATION, below threshold, t = 2.1 / 2.7)\n    seed.c:194 in sec_add  (MEMORY DESTINATION, below threshold, t = 2.4 / 1.9)\n    seed.c:133 in prng_next  (MEMORY DESTINATION, below threshold, t = 1.9 / 2.8)\ndecrypt: 250140 hook steps per call (6364 at memory destinations) (constant); N = 100; max |t| = 4.5 / 4.6; leaky points: 0 (register writes 0, memory destinations 0; max |t| at memory destinations 4.0 / 3.6, best 2-set score 2.2)\n    seed.c:183 in sec_and  (MEMORY DESTINATION, below threshold, t = 2.1 / 2.3)\n    seed.c:183 in sec_and  (MEMORY DESTINATION, below threshold, t = -2.1 / -2.3)\n    seed.c:133 in prng_next  (MEMORY DESTINATION, below threshold, t = 2.4 / 2.1)\n    seed.c:133 in prng_next  (MEMORY DESTINATION, below threshold, t = 1.9 / 2.8)\n    seed.c:133 in prng_next  (MEMORY DESTINATION, below threshold, t = 2.6 / 1.9)\n    seed.c:193 in sec_add  (MEMORY DESTINATION, below threshold, t = 2.0 / 1.9)\n    seed.c:133 in prng_next  (MEMORY DESTINATION, below threshold, t = -1.8 / -1.8)\n    seed.c:168 (discriminator 3) in mG  (MEMORY DESTINATION, below threshold, t = -1.9 / -1.8)\nRESULT: NO LEAKAGE\n",
+ "exit_code": 0,
+ "_seconds": 3.0,
+ "_run_id": "S4-E5-H4-blind-opus-seed-masked-5",
+ "_sensor": "leak-memdst",
+ "_frozen": {
+  "status": "ok",
+  "leakage": false,
+  "enc_pts": 0,
+  "dec_pts": 0,
+  "enc_max_t": [
+   4.288,
+   4.959
+  ],
+  "dec_max_t": [
+   4.521,
+   4.635
+  ],
+  "n_per_group": 100
+ }
+}
