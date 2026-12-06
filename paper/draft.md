@@ -321,8 +321,15 @@ been read, as a follow-up block with its own environment pin, and its H2 control
 days (27 and 28 November 2026) with the same pinned image and agent version; (iv) one
 host-side interruption during E5 (a shell error-handling bug that triggered after a
 session had completed) was repaired by grading the finished session with the unchanged
-pipeline. The two post-hoc measurements added after external review (Section 5.4) had
-their reporting rules written into the same log before they were run.
+pipeline. Five post-hoc measurements were added after external review (Section 5.4): the
+`xtime` patch of the three variable-length candidates, the `-O2` regrade of all 135
+candidates and the memory-destination variant of the sensor, each with its reporting
+rules written into the same log before it was run; the repetitions of the frozen sensor
+with further seeds and with address-space randomisation on and off, whose rule (only a
+change of verdict counts) was logged before the seed runs but after the first
+repetitions had shown that sub-threshold maxima vary; and the static blind-spot audit,
+which is descriptive and had no reading rule, and whose counting pattern was corrected
+once after the variant showed it over-counted (both counts are given in Section 5.4.1).
 
 Statistics: pass/fail contrasts use Fisher's exact test (one-sided in the direction
 stated in the design document, two-sided also reported) and odds ratios with Haldane
@@ -570,7 +577,9 @@ N and timing flags, including the two confirmed H2 leaks); for the 3 variable-le
 candidates the extra hooks change the trace offsets and the counts are not comparable (2
 of the 3 differ). No H4 or H4-blind candidate leaks through the blind spot: in the 90
 candidates no memory-destination point reaches |t| > 4.5 in both sets with the same sign,
-the largest two-set score at a memory destination being 3.62 at H4 and 3.39 at H4-blind
+the largest two-set score at a memory destination - the smaller of the two |t| when the
+sets agree in sign and 0 otherwise, so that the frozen criterion is a score above 4.5 -
+being 3.62 at H4 and 3.39 at H4-blind
 (3.72 among the constant-length H2 candidates). Dynamically, about 6 % of the hook steps
 in every arm are memory-destination results (medians 6.2, 6.0 and 5.9 %; p > 0.5 for
 every pair), mostly loop counters. The static over-representation at H4 is therefore not
@@ -586,7 +595,8 @@ them, so we do not expect that to hide a first-order leak, but we cannot exclude
 | H4-blind / Haiku, Sonnet, Opus | 0, 0, 0 | 1, 3, 0 | 21, 17, 18 | 970, 905, 955 |
 
 Table 5b: Static audit of the sensor's blind spots in the 135 masked candidates
-(15 per cell; medians over the 15), compiled inside the pinned container image with the sensor's compiler line
+(15 per cell; medians over the 15; the per-arm medians quoted in the text pool the 45 of
+an arm), compiled inside the pinned container image with the sensor's compiler line
 (gcc 12.2.0, Debian 12.2.0-14+deb12u1, `-std=c99 -O0 -g -mno-red-zone
 -fno-asynchronous-unwind-tables`). A memory-destination ALU op is one whose destination
 (last) operand is memory; the count agrees with the dynamic variant's hook count for all
@@ -766,9 +776,11 @@ reading the sensor's own output (varying lengths are printed; the timing flag ca
 zero leaky instructions) and confirmed, for the first, by a one-line, semantics-preserving
 patch to the candidates and, for the second, by the probability of the branch. A leakage
 sensor placed in an agent's loop will be trusted by the agent
-exactly as it was trusted by us; it must refuse to grade variable-length traces and must
-test instruction-count distributions, and we report the uncorrected verdicts alongside
-the corrected ones so that the correction can be checked.
+exactly as it was trusted by us; it must refuse to grade variable-length traces, must
+test instruction-count distributions, and must run with address-space randomisation
+disabled, since its sub-threshold statistics otherwise depend on the stack layout
+(Section 5.4.1); and we report the uncorrected verdicts alongside the corrected ones so
+that the correction can be checked.
 
 **What the genuine leaks were.** None of the three was a conceptual misunderstanding of
 masking: the agents split the state into shares, wrote masked S-box tables and ISW
@@ -787,8 +799,10 @@ cheapest and the most expensive model alike.
 only large effects are detectable, and after the audit the E3/E5 contrasts are not
 significant at any conventional level. The rule line and the sensor are confounded (no
 placebo arm). The leakage sensor is a software model of first-order register-value
-leakage at `-O0`, not a power measurement, with the blind spots listed in Section 3.2 and
-the two defects of Section 5.4.1; its self-test covers AES only; 8 of the 45 Haiku
+leakage at `-O0`, not a power measurement, with the blind spots listed in Section 3.2
+(one of them, memory destinations, closed post hoc by the variant of Section 5.4.1), the
+two defects of Section 5.4.1 and the address-layout dependence of its sub-threshold
+statistics; its self-test covers AES only; 8 of the 45 Haiku
 candidates were graded with N = 25 because their traces exceed 2 M instructions, which
 lowers the power for weak leaks in exactly the arm with the longest code; and the `-O2`
 regrade (Section 5.4.2) shows how much of the `-O0` picture survives optimisation. The

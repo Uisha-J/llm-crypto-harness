@@ -470,3 +470,21 @@ reporting rules are fixed here first so that the numbers cannot steer how they a
     Patched E5 Sonnet/AES s4 - seeds 2-11: 10/10 "clean" but variable-length in every run -> stays not
     assessable. The false-positive reading of 5.4.1 stands; the threshold-adjacent maxima of the two
     H2 copies never coincide across the two sets in 40 runs. Paper v0.7 reports this.
+
+## 2026-12-07 - Review of v0.7: Table 5b column re-derived; rule-timing stated exactly
+
+- Reviewer suspected the memory-destination column of Table 5b (19/16/20, 19/19/22, 21/17/18) had
+  reverted to the v0.6 host-MSYS2 values. Re-derived from results/static-audit/candidates.csv (container,
+  strict pattern, commit 119d41c): identical to the table, and equal to the variant sensor's hooks_mem for
+  135/135. The coincidence with the MSYS2 table is explained, not accidental: the destination-only count
+  is a property of the -O0 code (one instruction per read-modify-write of a stack variable) and does not
+  depend on the gcc version, whereas the loose pattern matched memory-SOURCE operands only in the
+  container's asm formatting (hence 24/22/25 there). Pooled arm medians 17/20/18 vs per-model medians:
+  H2 sorted pooled values put 17 at the middle because Opus (6, 8, 8, 10, 13 ...) and Sonnet (9, 10, 10 ...)
+  contribute many low values. Table unchanged; caption now says the text's arm medians pool the 45.
+- Correction to the previous entry's framing: rule 2 (ASLR repetitions) was written after the 30-run
+  and 15-run tabulations had been seen, before the diagnostic dump was analysed; rule 1 (patched seeds)
+  was written before any of those runs were read. Section 4 of the paper now says exactly this and
+  lists all five post-hoc measurements with their rule status (the static audit: descriptive, no rule).
+- Also added: ASLR requirement in Discussion and Threats; definition of "two-set score" (min of the two
+  |t| when signs agree, else 0) at its first use.
