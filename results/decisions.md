@@ -641,3 +641,45 @@ reporting rules are fixed here first so that the numbers cannot steer how they a
   - Self-test sentence corrected: unmasked ARIA/SEED references give |t| 31-34 (32-bit words, within
     the value-model bound); only the unmasked AES reference (59-127, timing flag) exceeds it.
   - Not done: placebo arm (45 new sessions) and E4 re-run; both remain stated as limitations.
+- v0.8f (2026-12-08): a fourth external review (TCHES-criteria review of the 2026-12-07 draft)
+  applied in full; no new measurements. Items already resolved by v0.8c-v0.8e were checked and left.
+  - Literature (all verified against arXiv/ePrint abstract pages before citing): HarnessTax
+    2612.05657 (Pan et al.; title confirmed, 8 models x 3 production harnesses x 4 benchmarks, cost
+    up to 5.1x between harnesses; the "SD 1.8 vs 15.9 points" figure quoted by the review was NOT
+    found verbatim and is not used), 2609.20804 (Fan et al.), 2609.11987 (Arjmandi, +-1.25 pp),
+    2610.04433 (Liu and Han), 2608.26218 (Lewis), 2609.32459 (Hu et al.), 2609.00006 (Barbaste et
+    al., harness-as-runtime terminology), 2607.14340 (Philipp, prover-driven loop, agent bypassed a
+    weak check), 2610.25916 (FALCON; title is "Secure agentic coding through counterexample-grounded
+    feedback"), 2609.21344 (CESBench, 380 items), 2507.15224 (SimdBench), ePrint 2026/2224 (Tower of
+    Babel: LLMs as SCA distinguishers, not as implementers; cited as adjacent), 2605.17406 (SCAgent;
+    title is "Rethinking side-channel analysis..."), 2612.05468 (Kundu and Kompella, conceptual, no
+    implementation; one clause), Zhang/Ding et al. CARDIS 2017 (ePrint 2017/287; author order
+    Zhang first, LNCS volume not verified so cited with the ePrint number). Schneider and Moradi
+    CHES 2015 was already in the bibliography (key welch) and Papagiannopoulos and Veshchikov
+    COSADE 2017 (key ascold); both reused.
+  - New Sect. 2 paragraph "Harness studies": runtime-sense harness literature; E1/E2 agree with its
+    null result on success, E3 is the exception (property-specific oracle). Sect. 2.1 now says the
+    literature uses "harness" for the runtime, we use it for the working directory, and that the
+    separation from prompt engineering is incomplete (rule line). Title changed to "Sensors in the
+    Loop: What a Harness Changes When LLM Coding Agents Implement AES, ARIA and SEED" to avoid the
+    near-collision with HarnessTax's title; README and ePrint kit follow.
+  - IACR Generative AI Policy (iacr.org/policy/AIPolicy.html, last revised 2026-11-10, applies to
+    ePrint): "Use of AI (IACR designation: Substantial AI contribution)" block placed directly after
+    the abstract; detail paragraph in Appendix A; the Sect. 7 paragraph removed. ePrint kit gets a
+    section on the designation and the upload-condition choice.
+  - M1: two-sided Fisher p added in 5.1 (0.057 and 0.118, recomputed with scipy), effect called
+    "suggestive". M6: reduced-N candidates by arm 6/5/2 and the N = 25 planted-error reading. M8:
+    contribution 2 and Availability/Appendix A now say the sensor is released as graded with its
+    three variants and the planted-error wrappers, plus the requirements. M9: balasch2014, ascold,
+    coco cited at "fold shares". M10: ding2017 at the TVLA threshold and at the tail-probability
+    sentence. M12: see 2.1. Moderate: hook preserves flags/registers, realigns stack, no red zone,
+    no vector state, and does not itself compare output with the vectors (Sect. 3); Read/Write-only
+    control named as not run; first-draft definition difference stated; Threats paragraph split
+    into Sect. 7.1 Limitations (design confounds / validity of the instrument / external validity);
+    "45/45 read the sensor source" and the -O2 result promoted into contributions 4 and 2; E2
+    caption says model rows pool ciphers and ratios are the grader's host measurement; SimdBench
+    contrast in 5.2; Fig. 2 y-axis label no longer truncated (regenerated); claudecode reference
+    gets an access date. Long sentences: 16 over 60 words cut to 7, the rest being list sentences.
+  - Not applied: the review's suggestion to cite Schneider-Moradi as new (already cited); HarnessTax
+    numbers that could not be verified verbatim; "Harness Engineering: Anatomy" v1 date shows July
+    2026 under a 2609 identifier, so it is cited by identifier and year only. 35 pages.

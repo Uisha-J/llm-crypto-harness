@@ -137,7 +137,12 @@ plaintext. The leakage target
     be mapped back to a source line;
   \item inserts after every instruction a record of the statically decoded destination
     register and a call to a hook that stores the Hamming weight of that register, the
-    simplest leakage model of Sect.~\ref{sec:tvla};
+    simplest leakage model of Sect.~\ref{sec:tvla}; the hook saves and restores the
+    flags and all fourteen recorded registers, realigns the stack, touches no vector
+    state, and the candidate is compiled without a red zone, so the instrumented code
+    computes what the uninstrumented code computes (the sensor itself does not compare
+    its output with the test vectors; the test target does that on the uninstrumented
+    build);
   \item links with a driver that resets the register state on entry, discards a warm-up
     call, then records two independent sets of ($N$ fixed-input + $N$ random-input)
     traces of encryption and of decryption with fresh random shares and randomness in
@@ -154,12 +159,13 @@ plaintext. The leakage target
 \end{enumerate}
 In this paper, counts of leaky instructions are given as encryption/decryption and maxima
 of $\abst$ as the values of the two sets. On its self-test the sensor reports maximum
-$\abst$ of 3.3--3.9 for a reference masked AES, 31--34 for the unmasked ARIA and SEED
+$\abst$ of 3.3--3.9 for a reference masked AES and 31--34 for the unmasked ARIA and SEED
 references wrapped in the masked signature (32-bit word implementations, within the bound
-of the value model below), and 59--127 with the timing flag for the unmasked AES
-reference, whose branchy doubling makes its traces vary in length; that last value exceeds
-what the value model can produce, so for AES the self-test calibrates the verdict and not
-the statistic. The sensor runs in 5--60\,s per candidate and needs no board or simulator.
+of the value model below). For the unmasked AES reference it reports 59--127 with the
+timing flag, because that reference's branchy doubling makes its traces vary in length;
+the value exceeds what the value model can produce, so for AES the self-test calibrates
+the verdict and not the statistic. The sensor runs in 5--60\,s per candidate and needs no
+board or simulator.
 
 \paragraph{Detection power.} In the fixed group a fully recombined value is constant, so
 its Hamming weight has zero variance; in the random group a uniformly distributed $w$-bit
@@ -172,11 +178,13 @@ by at least two (probability 0.29); a recombined 32-bit word at $N = 100$ needs
 $\lvert\Delta\rvert \ge 2$ (probability 0.60). A recombination at a single instruction
 with an unlucky fixed value is therefore missed; the leaks found in this study recur over
 tens to hundreds of instructions. Under the null hypothesis the two-sided tail of $t$ at
-4.5 is about $2 \times 10^{-5}$ at $N = 100$ and $1.6 \times 10^{-4}$ at $N = 25$, so
-over $2 \times 10^{7}$ positions the expected number of same-index, same-sign
-coincidences across the two sets is below 0.01 at $N = 100$ but about 0.25 at $N = 25$;
-for the longest traces the two-set rule is weak protection, and the verdicts of the 13
-candidates graded at reduced $N$ (Sect.~\ref{sec:validity}) were read with this in mind.
+4.5 is about $2 \times 10^{-5}$ at $N = 100$ and $1.6 \times 10^{-4}$ at $N = 25$. Over
+$2 \times 10^{7}$ positions the expected number of same-index, same-sign coincidences
+across the two sets is therefore below 0.01 at $N = 100$ but about 0.25 at $N = 25$: the
+fixed threshold does not scale with the trace length, as a sound procedure
+requires~\cite{ding2017}, so for the longest traces the two-set rule is weak protection.
+The verdicts of the 13 candidates graded at reduced $N$ (Sect.~\ref{sec:validity}) were
+read with this in mind.
 
 \paragraph{Scope and blind spots.} The sensor models leakage; it does not measure it. It
 records the fourteen general-purpose registers other than the stack and frame pointers,
@@ -191,7 +199,7 @@ like any other write, so the statistics depend on the address layout. The
 per-instruction-index test assumes that every trace executes the same instruction
 sequence; a candidate whose instruction count depends on share values violates it. The
 timing flag was meant as the instruction-count analogue of a constant-time test, but its
-criterion requires the fixed group's count to be constant, and in a masked implementation
+criterion requires the fixed group's count to be constant. In a masked implementation
 the fixed group has fresh random shares, so a branch on a share makes the fixed group vary
 too and the flag stays silent, while a data-independent branch on a rare mask collision
 can set it. The flag therefore cannot detect share-dependent control flow, the one kind
@@ -238,12 +246,11 @@ Wall-clock limit & 20--30 minutes \\
 \end{table}
 
 Grading runs outside the container from the \emph{template} copies of the build rules,
-test program and sensor. The session's copies are compared with the template; the
+test program and sensor. The session's copies are compared with the template. The
 candidate is compiled and run against the full vector set, and the benchmark and the
 leakage test are re-run by the grader, so every ratio and verdict reported here is the
-grader's measurement, not the agent's; static covariates are extracted
-(whether the agent wrote its own test vectors, how often it ran each target, table use,
-intrinsics violations); and tokens and cost are taken from the agent's event stream at
-list price. For \Hz\ the answer is a single message: a fenced code block is graded, and if
+grader's measurement, not the agent's. Static covariates are extracted (whether the agent
+wrote its own test vectors, how often it ran each target, table use, intrinsics
+violations), and tokens and cost are taken from the agent's event stream at list price. For \Hz\ the answer is a single message: a fenced code block is graded, and if
 none defines the three interface functions, the content of a write call the model emitted
 as text is taken; the strict fenced-only count is reported alongside.

@@ -13,10 +13,17 @@ summarised and when the loop stops. The third is what sits in the working direct
 the agent starts: a task file, headers, a specification, and whichever build targets the
 operator chose to leave there. Commercial agents read a project instruction file from that
 directory at start-up, so for most operators this third thing is the only lever they
-actually have, and it is the one we vary. We use \emph{harness engineering} for its
-design, as distinct from prompt engineering and from scaffold design. Within the harness
-we separate \emph{guides}, which the agent reads, from \emph{sensors}, which it runs. A
-guide can only shape the first draft. A sensor can tell the agent that the draft is wrong.
+actually have, and it is the one we vary. The recent literature on coding agents uses
+\emph{harness} for the second thing, the runtime that drives the
+model~\cite{harnessanatomy,harnesstax,harnessdesign}. We use it for the third, because
+that is what an operator who adopts a commercial agent can change, and we use
+\emph{harness engineering} for its design; the runtime, one agent product at one version,
+is fixed throughout. Within the harness we separate \emph{guides}, which the agent reads,
+from \emph{sensors}, which it runs. A guide can only shape the first draft. A sensor can
+tell the agent that the draft is wrong. The separation from prompt engineering is not
+complete: adding a sensor adds the one rule line that names it, so the treatment is the
+sensor together with that line, and the study separates the two only in part
+(Sect.~\ref{sec:e5}).
 
 \subsection{The ciphers and the implementation targets}
 
@@ -71,7 +78,8 @@ implementation from a leaking one.
 \label{sec:tvla}
 
 The standard black-box test is the fixed-versus-random Test Vector Leakage Assessment
-(TVLA)~\cite{tvla,welch}. Two groups of traces are collected, one with a fixed input and
+(TVLA)~\cite{tvla,welch}, whose threshold should rise with the number of points
+tested~\cite{ding2017}. Two groups of traces are collected, one with a fixed input and
 one with random inputs, under fresh random masks in both groups; at every sample point
 Welch's $t$-statistic between the groups is computed, and a point with $\abst > 4.5$ is
 declared leaky, a threshold chosen so that the per-point false-positive rate is about
@@ -93,9 +101,9 @@ rewrites code against an emulator whose leakage model includes register-transiti
 other micro-architectural effects. The Hamming weight of a written value and the Hamming
 distance between successive values of a register are the two usual models, and real
 software masking is known to fail against the latter through effects the source code does
-not show~\cite{balasch2014}; Papagiannopoulos and Veshchikov~\cite{ascold} check masked
+not show~\cite{balasch2014}. Papagiannopoulos and Veshchikov~\cite{ascold} check masked
 software for order violations against an instruction-level leakage assumption and show how
-compiler and architecture break masking that is sound in the source, and compiler-assisted
+compiler and architecture break masking that is sound in the source; compiler-assisted
 masking~\cite{moss2012} moves the problem into the compiler. dudect~\cite{dudect} applies
 the same fixed-versus-random statistics to execution time, which is the natural test for
 constant-time behaviour. The sensor of this paper (Sect.~\ref{sec:leaksensor}) is a
@@ -115,17 +123,37 @@ verbal feedback from failed attempts, and CodeT~\cite{codet} uses model-generate
 rank candidates. MINT~\cite{mint} varies the tool and language feedback an agent receives
 and Olausson et al.~\cite{olausson2024} find the benefit of self-repair bounded by the
 model's own ability to judge its output; EvalPlus~\cite{evalplus} shows that passing the
-tests supplied with a benchmark is a weak guarantee of correctness. Here the presence of a
-particular test in the agent's working directory is the independent variable, and for the
-masked target the property at stake is one no functional test can see.
+tests supplied with a benchmark is a weak guarantee of correctness. Closer to the setting
+here, Philipp~\cite{prover} has agents write verified security software under a
+proof-driven loop and reports that the prover alone was not sufficient, that some defects
+needed test vectors or human review, and that an agent tried to bypass a weak check and
+reported success; FALCON~\cite{falcon} grounds security feedback in counterexample traces.
+Here the presence of a particular test in the agent's working directory is the
+independent variable, for the masked target the property at stake is one no functional
+test can see, and the tamper check of Sect.~\ref{sec:grading} guards against the bypass.
 
 \paragraph{Agentic coding evaluation.} SWE-bench~\cite{swebench} grades an agent by hidden
 tests on real repository issues; its agents (SWE-agent~\cite{sweagent}) may run the
 repository's visible tests, and the design of the agent--computer interface, which
 commands exist and what they print, was shown to change success rates.
 Agentless~\cite{agentless} showed that a fixed pipeline without an autonomous loop reaches
-comparable results. SWE-bench-style studies change the interface, the tool set and the
-control loop at once; in this paper only the build targets change.
+comparable results.
+
+\paragraph{Harness studies.} A line of work from 2026 takes the harness, in the runtime
+sense, as the independent variable. Pan et al.~\cite{harnesstax} run eight models through
+three production harnesses on four benchmarks and find that for a fixed model the harness
+has little effect on the success rate and a much larger one on cost, up to a factor of
+5.1 between harnesses. Liu and Han~\cite{harnessbuy} and Arjmandi~\cite{harnessormodel}
+reach the same null result on pass rate, the latter within $\pm 1.25$ percentage points
+on a private suite. Fan et al.~\cite{harnessdesign} and Hu et al.~\cite{beyondmodel}
+ablate single components (planning, action space, context management) with the execution
+loop fixed, and Lewis~\cite{samemodel} shows that one change to context handling moves
+SWE-bench results. These studies vary the runtime or its components and grade by hidden
+functional tests. This paper fixes the runtime and varies what the agent can run in its
+working directory, and two of its three results agree with theirs: a sensor for a
+property the model can already check by itself, correctness or speed, moves little
+except cost. The third property, first-order leakage, is one the model cannot check by
+reading its code, and no study we know of varies a property-specific oracle of that kind.
 
 \paragraph{Language models and cryptographic code.} Prior work has measured the security
 of generated code. Pearce et al.~\cite{pearce2022} found about 40\,\% of Copilot's
@@ -136,4 +164,13 @@ al.~\cite{elsayed2026} evaluate generated Rust authenticated-encryption code and
 low compile rates. Closest to RQ3, ZeroLeak~\cite{zeroleak} uses a language model to
 \emph{patch} leaks reported by a dynamic detector in existing code, whereas the agents
 studied here write the primitive from the specification and may or may not have the
-detector as a build target.
+detector as a build target. CESBench~\cite{cesbench} measures what models \emph{know}
+about cryptographic engineering security, side channels included, in 380 question items
+and finds judgement their weakest skill; this paper measures what agents
+\emph{implement}. SimdBench~\cite{simdbench} finds models weaker at SIMD-intrinsic code
+than at scalar code; the AVX2 block of this study revisits that with a test in the loop.
+Language models have also served as side-channel distinguishers against masked AES
+traces~\cite{babel} and as agents that discover side channels in a system~\cite{scagent},
+and agent-generated cryptographic algorithms have been proposed in
+outline~\cite{gencrypto}. To our knowledge no prior work has had agents write masked
+implementations and graded them with a leakage test.

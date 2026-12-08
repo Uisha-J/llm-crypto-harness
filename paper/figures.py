@@ -49,7 +49,7 @@ for mi, (mid, mname) in enumerate(MODELS):
     pos += 0.5
 ax.axhline(1.0, color="black", linestyle=":", linewidth=0.8)
 ax.set_yscale("log")
-ax.set_ylabel("TSC ticks/byte, candidate / scalar ref.")
+ax.set_ylabel("TSC ticks per byte\n(candidate / scalar reference)")
 ax.set_xticks(ticks)
 ax.set_xticklabels(labels)
 ax.set_ylim(0.06, 3)

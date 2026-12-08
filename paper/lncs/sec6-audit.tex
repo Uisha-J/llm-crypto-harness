@@ -13,24 +13,27 @@ were run; the other analyses were added after the reviews of the first draft and
 descriptive. One limitation applies throughout: for
 13 of the 135 candidates the trace exceeded two million instructions and $N$ was scaled
 down, to between 25 and 72 (eight Haiku, two Sonnet and one Opus candidate in E3, two in
-the blind arm), which lowers the power for weak leaks in the model tier with the longest
-code (Sect.~\ref{sec:sensors}). None of the 13 shows an isolated leaky instruction; the
-one that leaks, the Haiku SEED recombination, does so at 622/470 instructions with
-$\abst$ up to 19 at $N = 25$.
+the blind arm; by arm, six at \Ht, five at \Hf\ and two at \Hb). This lowers the power
+for weak leaks in the model tier with the longest code (Sect.~\ref{sec:sensors}); the
+reduction is spread over the arms, so it does not favour the sensor arm's zero count. None
+of the 13 shows an isolated leaky instruction; the one that leaks, the Haiku SEED
+recombination, does so at 622/470 instructions with $\abst$ up to 19 at $N = 25$, and
+the planted errors of Sect.~\ref{sec:controls} show that at $N = 25$ a recombination of
+every output byte is still caught while a one-byte shared-mask error is not.
 
 \subsection{Repeatability and the address layout}
 \label{sec:repeat}
 
 Across 10 further seeds and 10 repetitions at the original seed on the two patched \Ht\
-candidates (40 runs), no leaky point appears and every trace is constant-length;
-single-set maxima range from 4.1 to 5.7 and never coincide across the two sets. (The
+candidates (40 runs), no leaky point appears and every trace is constant-length.
+Single-set maxima range from 4.1 to 5.7 and never coincide across the two sets. The
 patched \Hb\ copy is likewise ``clean'' in 10 of 10 runs at new seeds, but variable-length
-in every one, so it stays not assessable.)
+in every one, so it stays not assessable.
 
 Sub-threshold maxima are, however, not reproducible across processes even at a fixed
 seed. 30 runs at one seed on a non-leaking Opus/AES candidate with constant trace length
 give no leaky point every time but two distinct maxima in the second encryption set (3.31
-in 23 runs, 3.37--4.24 in the other 7), while 15 runs with address-space layout
+in 23 runs, 3.37--4.24 in the other 7). Fifteen runs with address-space layout
 randomisation disabled are identical. Listing every instruction with $\abst > 3$
 identifies the run-dependent instructions as two \texttt{add}s in the candidate's masked
 table lookup that form the address of a stack-resident table from its base and a masked
@@ -73,8 +76,8 @@ verdicts exactly, including the two confirmed \Ht\ leaks; for the 3 variable-len
 candidates the extra hooks change the trace offsets and the counts are not comparable. No
 \Hf\ or \Hb\ candidate leaks through the blind spot: in the 89 constant-length candidates
 of those arms no memory-destination point reaches $\abst > 4.5$ in both sets with the
-same sign, the largest two-set score (the smaller of the two $\abst$ when the signs agree,
-else 0) being 3.62 at \Hf\ and 3.39 at \Hb, against 3.72 among the constant-length \Ht\
+same sign. The largest two-set score (the smaller of the two $\abst$ when the signs agree,
+else 0) is 3.62 at \Hf\ and 3.39 at \Hb, against 3.72 among the constant-length \Ht\
 candidates. In the variant's recordings about 6\,\% of hook records in every arm are
 memory-destination results, mostly loop counters. The static over-representation at \Hf\
 is thus not a hidden recombination. Conversely, the 15 \Ht\ candidates that call
@@ -85,8 +88,8 @@ expected, but cannot be excluded.
 \subsection{Regrading at \texttt{-O2}}
 \label{sec:o2}
 
-Compilers are known to fold shares back together; Appendix~\ref{app:blind} shows one
-such fold instruction by instruction. Table~\ref{tab:o2} regrades all 135
+Compilers are known to fold shares back together~\cite{balasch2014,ascold,coco};
+Appendix~\ref{app:blind} shows one such fold instruction by instruction. Table~\ref{tab:o2} regrades all 135
 candidates with the identical sensor at \texttt{-O2}; the \texttt{-O0} verdict remains the
 primary endpoint because it is what the agents' sensor measured. One blind spot grows at
 \texttt{-O2}: gcc~12 vectorises at that level, and compiled with the regrade's own line
@@ -151,11 +154,11 @@ instructions, so that it is graded at $N = 25$). The candidate's code is untouch
 wrapper renames its two masked functions, calls them, and then performs the error on the
 output shares, or for the shared-mask error on the input shares before the call. Every
 control still returns the correct recombined block and passes the known-answer test. The
-errors are, from coarse to fine, every output byte recombined in a register and re-masked,
-one output byte, two input bytes masked with the same mask byte and XORed (the mechanism of
-the Opus/ARIA leak; the unmasked value is $p_0 \oplus p_1$, of Hamming weight~5 for the
-sensor's fixed block), four bytes of each share assembled into a 32-bit word and the two
-words XORed, and bit~0 of each share of one byte extracted separately and XORed.
+errors are, from coarse to fine: every output byte recombined in a register and re-masked;
+one output byte; two input bytes masked with the same mask byte and XORed, the mechanism
+of the Opus/ARIA leak (the unmasked value is $p_0 \oplus p_1$, of Hamming weight~5 for the
+sensor's fixed block); four bytes of each share assembled into a 32-bit word and the two
+words XORed; and bit~0 of each share of one byte extracted separately and XORed.
 
 \begin{table}[t]
 \centering

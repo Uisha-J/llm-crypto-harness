@@ -8,7 +8,7 @@ the benchmark acts only as a stopping criterion once its threshold is met. For m
 check the agent has by default cannot see the property of interest: the known-answer test
 passed all six leaking implementations of this study, three recombinations and three
 share-dependent branches (one recombination was detected by the sensor in the tool
-invocation immediately following the checks), and two of the recombinations were the same
+invocation immediately following the checks). Two of the recombinations were the same
 error made by the same model in 2 of its 15 masked ARIA sessions. In a harness whose other
 check is a correctness test, a sensor for the property is the only defence against an
 error a model repeats; a masking verifier or a formal check~\cite{maskverif,coco,scverif}
@@ -65,25 +65,36 @@ under a register-transition model (Sect.~\ref{sec:hd}) 107 of the 135 candidates
 every arm alike. The \Hf\ verdict ``no leakage'' therefore certifies the value model of
 the \texttt{-O0} build and nothing stronger.
 
-\paragraph{Threats to validity.} The study uses a single vendor, a single agent product
+\subsection{Limitations}
+\label{sec:limitations}
+
+\paragraph{Design confounds.} The rule line and the sensor are confounded, since there
+is no placebo arm. The \Ho\ arm confounds the compiler with the shell, and the obvious
+control, a loop with file tools but no shell, was not run. The blind arm's control is the
+\Ht\ arm of an earlier block. The first drafts compared across arms are not defined
+alike: at \Ht\ the first draft is the final code, at \Hf\ and \Hb\ it is what the sensor
+saw on its first run. The design was fixed in advance and is published with the released
+code and data, but it was not registered with a third party.
+
+\paragraph{Validity of the instrument.} The leakage sensor is a software model of
+first-order register-value leakage at \texttt{-O0}, not a power measurement. Its
+detection power and blind spots are those of Sects.~\ref{sec:sensors}
+and~\ref{sec:blind}; it misattributes instructions and its timing flag is silent on
+share-dependent branches (Sect.~\ref{sec:audit}); its sub-threshold statistics depend on
+the address layout (Sect.~\ref{sec:repeat}); and it has no view of SIMD registers at
+\texttt{-O2} (Sect.~\ref{sec:o2}). Its negative control covers AES only, and at the
+reduced trace count of 13 candidates it misses a one-byte shared-mask error
+(Sect.~\ref{sec:controls}). The final-code verdicts at \Hf\ and \Hb\ come from the sensor
+the agents iterated against. The benchmark has a built-in ceiling (Sect.~\ref{sec:e2}).
+
+\paragraph{External validity.} The study uses a single vendor, a single agent product
 and a single agent version; the model identifiers were pinned, but a vendor-side change
-behind a pinned identifier cannot be excluded, and the blind arm's control is the \Ht\
-arm of an earlier block. With five seeds per cell only large effects are detectable
-(Sect.~\ref{sec:setup}), and the leakage contrasts are not significant at any
-conventional level. The rule line and the sensor are confounded, since there is no placebo
-arm; the \Ho\ arm confounds the compiler with the shell. The final-code verdicts at \Hf\
-and \Hb\ come from the sensor the agents iterated against. The design was fixed in
-advance and is published with the released code and data, but it was not registered with
-a third party. The leakage sensor is a software model of first-order register-value
-leakage at \texttt{-O0}, not a power measurement, with the detection power and blind spots
-of Sects.~\ref{sec:sensors} and~\ref{sec:blind}, the misattribution and the silent timing
-flag of Sect.~\ref{sec:audit}, the address-layout dependence of Sect.~\ref{sec:repeat}
-and no view of SIMD registers at \texttt{-O2} (Sect.~\ref{sec:o2}); its negative control
-covers AES only, and at the reduced trace count of 13 candidates it misses a one-byte
-shared-mask error (Sect.~\ref{sec:controls}). The masked interface supplies sixteen bytes of randomness per call, so every
-agent expands them with its own generator, which may itself invite mask reuse. The
-benchmark has a built-in ceiling (Sect.~\ref{sec:e2}). The ciphers are all well specified
-and, for AES, saturated in training data.
+behind a pinned identifier cannot be excluded. With five seeds per cell only large
+effects are detectable (Sect.~\ref{sec:setup}), and the leakage contrasts are not
+significant at any conventional level. The masked interface supplies sixteen bytes of
+randomness per call, so every agent expands them with its own generator, which may itself
+invite mask reuse. The ciphers are all well specified and, for AES, saturated in training
+data.
 
 \section{Conclusion}
 
@@ -98,21 +109,15 @@ mistake made twice by the same model, and only the leakage test saw them. Whethe
 leakage test lowers their rate the study cannot say: four against zero is not a significant
 difference at five seeds per cell. And the sensor that found them named the wrong
 instructions in half of its reports, has a timing flag that cannot see a branch on a share,
-and certifies only the value model of the \texttt{-O0} build: at \texttt{-O2}, where it
+and certifies only the value model of the \texttt{-O0} build. At \texttt{-O2}, where it
 is also blind to the vector registers, about half of the implementations at every level
 leak regardless, and under a register-transition model three quarters do.
 
-\paragraph{Use of language-model tools.} The experiment pipeline, the first analysis and
-the first draft of this paper were produced with a language-model coding agent, and the
-audit of the leakage sensor was prompted by a review that was itself generated by a
-language model at the authors' request. Every result was verified by the authors against
-the code and the data.
-
-\paragraph{Availability.} The testbed, test programs, sensor and sensor variant, all
-verdicts as graded and as audited, the pipeline log, and the transcripts and snapshots of
-all 430 sessions are available at
+\paragraph{Availability.} The testbed, test programs, the sensor as graded and its three
+variants, the planted-error wrappers, all verdicts as graded and as audited, the pipeline
+log, and the transcripts and snapshots of all 430 sessions are available at
 \begin{center}\url{https://github.com/Uisha-J/llm-crypto-harness}\end{center}
-and every analysis in this paper can be recomputed from them; the sessions themselves can
-be replayed from their transcripts but not re-run, since the models are closed and offer
-no sampling seed. The session data are distributed as a release asset whose SHA-256 digest
+Every analysis in this paper can be recomputed from them. The sessions themselves can be
+replayed from their transcripts but not re-run, since the models are closed and offer no
+sampling seed. The session data are distributed as a release asset whose SHA-256 digest
 is given in Appendix~\ref{app:repro}.

@@ -5,7 +5,7 @@
 
 ## 1. Title
 
-Does the Harness Matter? Sensors in the Loop of LLM Coding Agents Implementing AES, ARIA and SEED
+Sensors in the Loop: What a Harness Changes When LLM Coding Agents Implement AES, ARIA and SEED
 
 ## 2. Authors (논문 순서대로 "Add another author"로 한 명씩)
 
@@ -35,7 +35,17 @@ LLM coding agents, harness engineering, AES, ARIA, SEED, Boolean masking, leakag
 
 ## 7. PDF
 
-`paper/lncs/main.pdf` (LNCS 판형, 32쪽, v0.8, 세 저자 이메일이 첫 페이지에 있음). 저장소의 같은 경로에도 있다.
+`paper/lncs/main.pdf` (LNCS 판형, 35쪽, v0.8, 세 저자 이메일이 첫 페이지에 있음). 저장소의 같은 경로에도 있다.
+
+## 7a. AI 사용 표기 (IACR Generative AI Policy, 2026-11-10 개정, ePrint에도 적용)
+
+- 논문 첫 페이지 초록 바로 아래에 **"Use of AI (IACR designation: Substantial AI contribution)"** 선언문이
+  들어 있고, 상세 내용은 Appendix A에 있다. 폼에 AI 사용 등급을 묻는 칸이 있으면 **Substantial AI
+  contribution**을 고른다.
+- 정책은 제출 시 "AI 업로드 조건"도 고르게 한다. 조건 2(리뷰어가 AI에 업로드해도 됨)나 3(업로드 금지)을
+  고르면 지정 문구를 제목 바로 앞뒤에 넣어야 한다. 조건 3은 "Limited or no AI contribution" 선언자만
+  고를 수 있으므로 우리는 해당 없음. 조건 1(제한 없음)을 고르면 추가 문구가 필요 없다 (권장).
+- 정책 원문: https://iacr.org/policy/AIPolicy.html
 
 ## 8. Additional notes (선택, 공개됨) - 넣고 싶으면
 

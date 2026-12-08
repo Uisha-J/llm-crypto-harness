@@ -8,7 +8,9 @@ properties also has a cheap, mechanical check: test vectors, a cycle counter, a 
 test. An operator who sets up a coding agent can hand it any subset of these checks as
 build targets. We call that setup the \emph{harness}; Sect.~\ref{sec:agents}
 separates the text the agent reads in it (the \emph{guides}) from the programs it can run
-(the \emph{sensors}). The question of this paper is how much of the final quality of
+(the \emph{sensors}). The word is also used for the agent runtime
+itself~\cite{harnessanatomy,harnesstax}; here the runtime is one product at one version
+and only the working directory changes. The question of this paper is how much of the final quality of
 agent-written cipher code is attributable to the sensors when the guides are held fixed.
 An operator wants to know what to put in a repository before delegating to an agent, and
 what it costs. An evaluator wants to know whether a benchmark that lets the agent run the
@@ -36,14 +38,19 @@ container; the agent's own test files are never trusted and are checked for tamp
   \item A harness-engineering testbed for cryptographic code: six harness levels and two
     verbosity variants, three ciphers and three targets generated from one template, so
     that the guides are identical apart from the line that names the sensor, with
-    per-session isolation and an external grader (Sect.~\ref{sec:harness}).
+    per-session isolation and an external grader (Sect.~\ref{sec:harness}). That line
+    and the sensor are not separated, since no placebo arm was run
+    (Sect.~\ref{sec:limitations}).
   \item An instruction-level first-order leakage sensor that runs in a container in
     under a minute and needs no board or simulator. The candidate's own unoptimised
     assembly is instrumented so that every register write is subjected to a
-    fixed-versus-random $t$-test (Sect.~\ref{sec:leaksensor}). Its detection power, its
-    blind spots, the defects identified in a post-hoc audit (Sects.~\ref{sec:audit}
-    and~\ref{sec:validity}) and the dependence of its statistics on the address layout
-    are reported.
+    fixed-versus-random $t$-test (Sect.~\ref{sec:leaksensor}). Its detection power and
+    blind spots, the defects a post-hoc audit identified (Sects.~\ref{sec:audit}
+    and~\ref{sec:validity}), the requirements the audit derives and the dependence of
+    its statistics on the address layout are reported. The sensor is released as graded,
+    with the variants that implement two of the requirements. Regraded at
+    \texttt{-O2}, about half of the implementations at every level leak, so its verdict
+    certifies the \texttt{-O0} build only.
   \item The results of 419 sessions (Sect.~\ref{sec:results}). A shell, not the
     known-answer test, brings correctness to the ceiling; a benchmark whose threshold is
     already met does not move throughput; and every leaking masked implementation of the
@@ -51,5 +58,7 @@ container; the agent's own test files are never trusted and are checked for tamp
     known-answer test including 1600 random-mask checks.
   \item A blind arm in which the same sensor runs with its source hidden
     (Sect.~\ref{sec:e5}), designed to test whether reading the sensor rather than running
-    it drives the change; at this sample size the two are not separated.
+    it drives the change; at this sample size the two are not separated. In every
+    session with the source present the agent read it before writing any cipher code,
+    so the sensor acted as a guide as well.
 \end{enumerate}

@@ -40,9 +40,10 @@ All five failures are at \Hz\ and all are on ARIA or SEED; AES passes 15/15 at \
 for every model; Fig.~\ref{fig:e1}, Table~\ref{tab:e1}). Haiku fails 1 of 7 on ARIA and
 3 of 7 on SEED, Sonnet 1 of 7 on ARIA; the failures are two round-key buffer overruns, two
 wrong outputs and one response without code. \Hz\ against \Ht\ gives one-sided Fisher
-$p = 0.031$, odds ratio 11.6; Haiku against Opus pooled over levels gives $p = 0.059$,
-odds ratio 9.7. Both effects come from the same handful of sessions: Haiku, on ARIA or
-SEED, without tools.
+$p = 0.031$ (two-sided 0.057), odds ratio 11.6; Haiku against Opus pooled over levels
+gives $p = 0.059$ (two-sided 0.118), odds ratio 9.7. The harness effect on correctness is
+therefore suggestive rather than established, and both effects come from the same handful
+of sessions: Haiku, on ARIA or SEED, without tools.
 
 The step from \Hz\ to \Ho\ adds more than a compiler. \Hz\ is a single response; \Ho\ is
 a multi-turn loop with a shell. In 23 of the 57 \Ho\ sessions the agent used the shell to
@@ -77,9 +78,10 @@ squares \Hth; bars are medians).}
 
 \begin{table}[t]
 \centering
-\caption{AVX2 target (E2) by cipher and by model ($n = 30$ per row). Median ratio of
-candidate to optimised-scalar ticks per byte (lower is better), Mann--Whitney $p$ between
-the two levels, known-answer pass count, and number of candidates below ratio 1.0. Every
+\caption{AVX2 target (E2) by cipher and by model ($n = 30$ per row; the model rows pool
+the three ciphers). Median ratio of candidate to optimised-scalar ticks per byte as
+re-measured by the grader on the host (lower is better), Mann--Whitney $p$ between the
+two levels, known-answer pass count, and number of candidates below ratio 1.0. Every
 candidate used AVX2 intrinsics; no AES-NI or inline-assembly violations.}
 \label{tab:e2}
 \footnotesize
@@ -101,7 +103,9 @@ Opus   & 0.28 & 0.25 & 0.52 & 30/30 & 30/30 \\
 \end{table}
 
 All 90 AVX2 implementations are correct, including the multi-block checks, and all but one
-beat the scalar baseline (Table~\ref{tab:e2}, Fig.~\ref{fig:e2}). The exception is one
+beat the scalar baseline (Table~\ref{tab:e2}, Fig.~\ref{fig:e2}); with a test in the loop
+the lower pass rates reported for SIMD-intrinsic generation~\cite{simdbench} do not
+appear. The exception is one
 Haiku \Hth\ AES candidate (ratio 2.18) whose session stopped after two benchmark runs
 without meeting the threshold. The benchmark lowers the median ratio for AES (0.61 to
 0.47, a 23\,\% lower median at $p = 0.15$ with 15 runs per arm) and for SEED, neither
@@ -197,10 +201,10 @@ occurrence instead of by index (Sect.~\ref{sec:aligned}) finds no leaky instruct
 either candidate (maxima 4.7/4.5 and 4.8/4.6 over the points every trace executes, none
 among the points that only some traces execute), while it reproduces the frozen counts
 exactly on constant-length candidates. Second, the per-trace lengths show the parity
-directly: in the fixed group the 200 encryption lengths of each candidate all fall into
+directly. In the fixed group the 200 encryption lengths of each candidate all fall into
 one residue class modulo~4 and the decryption lengths into one class modulo~8, whereas the
 random group's lengths fill two classes about equally ($\chi^2$ $p < 10^{-28}$ in all four
-cases), and no single aligned point is executed more often in one group than in the other
+cases). No single aligned point is executed more often in one group than in the other
 beyond $|z| = 3.3$, so no individual branch separates the groups, only the parity of their
 count. Replacing only the doubling by the branch-free form
 \begin{center}\verb|(a << 1) ^ (0x1b & (0 - (a >> 7)))|\end{center}
@@ -216,10 +220,10 @@ reported instructions are an alignment artefact, and the sensor's own timing fla
 should have named the defect, stayed silent because the fixed group's count varied too
 (Sect.~\ref{sec:sensors}). The \Hb\ candidate shows the other face of the same defect. Its
 trace length depends on share values in every round, by the same argument (its fixed-group
-lengths all have one parity, the random group's both, $\chi^2$ $p < 10^{-24}$), but no
+lengths all have one parity, the random group's both, $\chi^2$ $p < 10^{-24}$). No
 per-index excursion happened to cross the threshold in both sets (maxima 5.3/5.5 in
 decryption, with the two sets' excursions at different positions), so the sensor passed
-it; aligned by address it has no leaky instruction either. Its value test is not
+it, and aligned by address it has no leaky instruction either. Its value test is not
 assessable, and the candidate is counted as a control-flow leak that the sensor missed. A
 leakage test of this kind should test the distribution of the instruction count between
 the groups, reject any candidate whose count is not constant, and report it as a
@@ -285,7 +289,7 @@ on the recombination criterion and $p \ge 0.058$ on the combined one), and they 
 show that hiding the source returns the first drafts to the
 \Ht\ rate. The point estimate for the blind arm lies between those of \Ht\ and \Hf, which
 is what one would expect if the single rule line that names the sensor already changes
-how the agents write; the observation that Opus's masked code is as short under \Hb\ as
+how the agents write. The observation that Opus's masked code is as short under \Hb\ as
 under \Hf\ (median 78\,k instructions against 61\,k, versus 255\,k at \Ht;
 Fig.~\ref{fig:e5}, right) points the same way. Hiding the source also saved money: the
 median session cost the same as at \Ht\ (USD 0.103 against 0.104) and the mean 20\,\%
