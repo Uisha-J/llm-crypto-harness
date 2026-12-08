@@ -662,7 +662,10 @@ reporting rules are fixed here first so that the numbers cannot steer how they a
     literature uses "harness" for the runtime, we use it for the working directory, and that the
     separation from prompt engineering is incomplete (rule line). Title changed to "Sensors in the
     Loop: What a Harness Changes When LLM Coding Agents Implement AES, ARIA and SEED" to avoid the
-    near-collision with HarnessTax's title; README and ePrint kit follow.
+    near-collision with HarnessTax's title; README and ePrint kit follow. Reverted the same day at
+    the first author's decision: the title stays "Does the Harness Matter? Sensors in the Loop of
+    LLM Coding Agents Implementing AES, ARIA and SEED"; the Sect. 2 terminology paragraph carries
+    the distinction from HarnessTax instead.
   - IACR Generative AI Policy (iacr.org/policy/AIPolicy.html, last revised 2026-11-10, applies to
     ePrint): "Use of AI (IACR designation: Substantial AI contribution)" block placed directly after
     the abstract; detail paragraph in Appendix A; the Sect. 7 paragraph removed. ePrint kit gets a
