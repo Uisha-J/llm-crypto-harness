@@ -788,4 +788,4 @@ reporting rules are fixed here first so that the numbers cannot steer how they a
   v0.8h in the paper, README, ePrint kit and this log, and is replaced everywhere (the commit
   message of v0.8 keeps the old spelling, as history). ORCID iDs recorded in the ePrint kit:
   Seo 0000-0003-0069-9061, Eum 0000-0002-9583-5427 (both verified by employment and works);
-  Kim 0009-0004-2617-9659 found under Hansung University, to be confirmed by the first author.
+  Kim 0009-0004-2617-9659 confirmed by the first author (2026-12-09).
