@@ -563,3 +563,4 @@ reporting rules are fixed here first so that the numbers cannot steer how they a
   sensor's limitations into the audit reduced to one; placebo remark kept once (Discussion);
   "uncorrected and corrected verdicts" kept once (Availability). Appendix A reduced to what is
   released; probe-session sentence removed. 26 pages. Submission-kit abstract re-synchronised.
+- Co-author name romanisation "Siwoo Eom" confirmed by the first author (2026-12-08).
