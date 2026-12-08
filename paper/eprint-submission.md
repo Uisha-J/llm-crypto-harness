@@ -35,7 +35,7 @@ LLM coding agents, harness engineering, AES, ARIA, SEED, Boolean masking, leakag
 
 ## 7. PDF
 
-`paper/lncs/main.pdf` (LNCS 판형, 27쪽, v0.8, 세 저자 이메일이 첫 페이지에 있음). 저장소의 같은 경로에도 있다.
+`paper/lncs/main.pdf` (LNCS 판형, 26쪽, v0.8, 세 저자 이메일이 첫 페이지에 있음). 저장소의 같은 경로에도 있다.
 
 ## 8. Additional notes (선택, 공개됨) - 넣고 싶으면
 

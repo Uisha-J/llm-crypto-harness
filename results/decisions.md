@@ -564,3 +564,4 @@ reporting rules are fixed here first so that the numbers cannot steer how they a
   "uncorrected and corrected verdicts" kept once (Availability). Appendix A reduced to what is
   released; probe-session sentence removed. 26 pages. Submission-kit abstract re-synchronised.
 - Co-author name romanisation "Siwoo Eom" confirmed by the first author (2026-12-08).
+- v0.8b follow-up (2026-12-08): the last tooling words in the prose replaced - "Makefile" (x4) by "build targets"/"build rules", "forwarding script" by "forwarding target". Literal rule names remain only in Fig. 1, Table 1 and Appendix B by design. Rebuilt: 26 pages, no "Makefile"/"script" in the PDF text.
