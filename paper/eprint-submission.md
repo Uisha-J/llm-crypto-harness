@@ -5,7 +5,7 @@
 
 ## 1. Title
 
-Does the Harness Matter? Sensor Layers for LLM Coding Agents Implementing AES, ARIA and SEED
+Does the Harness Matter? Sensors in the Loop of LLM Coding Agents Implementing AES, ARIA and SEED
 
 ## 2. Authors (논문 순서대로 "Add another author"로 한 명씩)
 
@@ -19,7 +19,7 @@ ORCID는 선택 사항. 있으면 넣는다.
 
 ## 3. Abstract (64자 이상, LaTeX 명령 금지, 수식 없음 - 아래는 그대로 통과한다)
 
-A coding agent reads more than its prompt. The operator also places files, build targets and tools in its working directory, and we call that environment the harness. We ask how much of the quality of agent-written cryptographic code the harness accounts for. Our harness levels differ only in the sensors the agent can run (a compiler, a known-answer test, a throughput benchmark, a first-order leakage test); every text the agent reads is identical except for the one line that names the sensor. Three model tiers of one agent product implement AES, ARIA and SEED as portable C, as AVX2 code and as first-order Boolean-masked code, in 419 isolated sessions graded outside the agent's container. With tool access every model passes every test vector, and the cheapest model then matches the most expensive at less than a tenth of the cost. A benchmark whose threshold the agents already meet does not change throughput; model tier changes it by a factor of two. Of 45 masked implementations written with a known-answer test alone, two pass every vector and 1600 random-mask checks yet leak at first order through classical masking errors. With the leakage test available none of 45 leaks, a contrast that is not significant at five repetitions per cell; the same masking error recurs in a later session of the same model, where the test reports it on the first run and the agent repairs it in one edit. An audit of the sensor finds that half of its leak reports were artefacts of two defects, that its sub-threshold statistics depend on the randomised address layout, and that at -O2 about half of the implementations at every level leak. Code, verdicts and session transcripts are public.
+A coding agent reads more than its prompt: the operator also places files, build targets and tools in its working directory. We call that environment the harness and ask how much of the quality of agent-written cryptographic code it accounts for. Our harness levels differ only in the sensors the agent can run (compiler, known-answer test, throughput benchmark, first-order leakage test); every text the agent reads is identical except for the one line that names the sensor. Three model tiers of one agent product implement AES, ARIA and SEED as portable C, AVX2 and first-order Boolean-masked code in 419 isolated, externally graded sessions. With a shell every model passes every test vector and the cheapest model matches the most expensive at under a tenth of the cost; a known-answer test adds nothing measurable. A benchmark whose threshold the agents already meet does not detectably change throughput; model tier changes it twofold. Of 45 masked implementations written with a known-answer test alone, two pass 1600 random-mask checks yet recombine shares and two more branch on a share; none of 45 first drafts written with the leakage test does either, a contrast not significant at five repetitions per cell. The same recombination error recurs in a later session of the same model, where the test catches it on the first run. An audit of the sensor finds misattributed instructions, a timing flag blind to branches on shares, address-layout-dependent statistics, and leakage in about half of the implementations at every level once compiled at -O2. Code, verdicts and transcripts are public.
 
 ## 4. Category (하나 선택)
 
@@ -35,7 +35,7 @@ LLM coding agents, harness engineering, AES, ARIA, SEED, Boolean masking, leakag
 
 ## 7. PDF
 
-`paper/lncs/main.pdf` (LNCS 판형, 25쪽, v0.8, 세 저자 이메일이 첫 페이지에 있음). 저장소의 같은 경로에도 있다.
+`paper/lncs/main.pdf` (LNCS 판형, 29쪽, v0.8, 세 저자 이메일이 첫 페이지에 있음). 저장소의 같은 경로에도 있다.
 
 ## 8. Additional notes (선택, 공개됨) - 넣고 싶으면
 

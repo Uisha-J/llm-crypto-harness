@@ -54,8 +54,8 @@ implementation ``is first-order masked throughout.''
 \section{The leaking implementations}
 \label{app:leaks}
 
-\paragraph{Haiku, SEED, KAT-only arm} (622/470 leaky instructions, $\abst$ up to 19, all
-at one source line):
+\paragraph{Haiku, SEED, KAT-only arm} (622/470 leaky instructions, $\abst$ up to 19 at
+$N = 25$, all at one source line):
 \begin{footnotesize}\begin{verbatim}
 static void m_and(const uint32_t a[2], const uint32_t b[2],
                   uint32_t o[2], prg_t *g)
@@ -72,7 +72,7 @@ The partial sum of the first two terms of \texttt{o1} equals
 \verb|(a[0] ^ a[1]) & b[1]|, the unshared $a$ ANDed with one share of~$b$; at
 \texttt{-O0} it is written to a register before $r$ is added.
 
-\paragraph{Opus, ARIA, KAT-only arm} (37/31 leaky instructions, $\abst$ up to 26, in the
+\paragraph{Opus, ARIA, KAT-only arm} (37/31 leaky instructions, $\abst$ up to 27, in the
 diffusion layer):
 \begin{footnotesize}\begin{verbatim}
 for (s = 0; s < 4; s++) {          /* one in/out mask per S-box */
@@ -94,17 +94,18 @@ mask. Evaluated left to right at \texttt{-O0}, the masks of the partial sums of
 after six terms the accumulator holds an unmasked XOR of six S-box outputs, and only the
 last term masks it again.
 
-\paragraph{Sonnet, AES, KAT-only arm (two candidates): sensor false positives.} Both implement
-doubling as \verb|(a << 1) ^ ((a & 0x80) ? 0x1b : 0)|, which gcc compiles at
-\texttt{-O0} to a branch on bit 7 of a share, so the instruction count varies by up to 80
-(encryption) and 620 (decryption) instructions between calls. The first was reported with
-1459 leaky instructions in encryption from the row shift on ($\abst$ up to 16); the
-second with 28/17 leaky instructions ($\abst$ 6--9) in a xorshift generator and the
-decryption's substitution call. With the expression replaced by
-\verb|(a << 1) ^ (0x1b & (0 - (a >> 7)))| and nothing else changed, the sensor reports no
-leaky instruction (maxima 4.4/4.7 and 4.8/4.5) and constant-length traces. The first
-candidate also derives its per-byte masks deterministically from the supplied randomness
-rather than drawing them fresh; no first-order leak from this is detected.
+\paragraph{Sonnet, AES, KAT-only arm (two candidates): share-dependent control flow.}
+Both implement doubling as \verb|(a << 1) ^ ((a & 0x80) ? 0x1b : 0)|, which gcc compiles
+at \texttt{-O0} to a branch on bit 7 of a share, so the instruction count varies by up to
+80 (encryption) and 620 (decryption) instructions between calls, with the parity structure
+of Sect.~\ref{sec:audit}. The first was reported with 1459/0 leaky instructions spread
+over the encryption rounds ($\abst$ up to 16); the second with 28/17 leaky instructions
+($\abst$ 6--9) in a xorshift generator and the decryption's substitution call. With the
+expression replaced by \verb|(a << 1) ^ (0x1b & (0 - (a >> 7)))| and nothing else
+changed, the sensor reports no leaky instruction (encryption maxima 4.4/4.7 and 4.8/4.5)
+and constant-length traces. The first candidate also derives its per-byte masks from the
+sixteen supplied bytes by a fixed rotation and constants rather than by a generator; no
+first-order leak from this is detected.
 
 \paragraph{Repairs in the blind arm.} The three single-edit repairs after the first
 leakage report:
@@ -128,6 +129,13 @@ leakage report:
 
 \section{Static audit of the sensor's blind spots}
 \label{app:blind}
+
+Table~\ref{tab:blind} is compiled at \texttt{-O0}, the sensor's own line. Compiled at
+\texttt{-O2} with the regrade's line, 134 of the 135 candidates use \texttt{xmm}
+registers (45, 44 and 45 per arm; median 43 such instructions per candidate; 132
+candidates with SIMD arithmetic or logic), none calls \texttt{memcpy}/\texttt{memset}
+more often than at \texttt{-O0} (5, 2 and 1 candidates per arm), and the median static
+instruction count falls to about 600 in every arm.
 
 \begin{table}[h]
 \centering

@@ -34,11 +34,15 @@ E5 & masked & \Hb\ & $1 \times 3 \times 3$ & 5 & 45 \\
 ARIA and SEED use seven seeds instead of five, by a pre-specified adaptive rule that
 applied once AES proved to be at the ceiling for all three models without tools. Eleven
 pilot sessions, one per block and level, served to check the pipeline; they are excluded
-from every count unless stated, and counts of 430 include them. Masked code is compiled
-at \texttt{-O0} for \Ht\ and \Hf\ alike, so that the two arms differ only in the sensor.
-The blind arm (E5) is a separate block run with the same container image and agent
-version as E3; its control is the \Ht\ arm of E3. All 419 sessions completed within the
-turn and time limits.
+from every count unless stated, and counts of 430 include them. The Sonnet/ARIA cell at
+\Ht\ is shared between E1 and E4: seeds 1--5 are booked under E1 and 6--10 under E4, by
+run order fixed in the pipeline before the sessions ran, so this cell has five seeds in E1
+where the other ARIA and SEED cells have seven. Masked code is compiled at \texttt{-O0}
+for \Ht\ and \Hf\ alike, so that the two arms differ only in the sensor. The blind arm
+(E5) is a separate block run after E3 with the same container image, agent version and
+model identifiers; its control is the \Ht\ arm of E3, and a vendor-side change behind a
+pinned identifier between the two blocks cannot be excluded. All 419 sessions completed
+within the turn and time limits.
 
 \paragraph{Post-hoc analyses.} The analyses of the leakage sensor in
 Sects.~\ref{sec:audit} and~\ref{sec:validity} were specified after the main experiment
@@ -50,5 +54,10 @@ hypothesised direction, that a sensor reduces failures; two-sided also reported)
 ratios with Haldane correction. Because cells are model $\times$ cipher strata of five,
 the leakage contrasts are also given an exact stratified permutation test (labels permuted
 within each stratum). Throughput ratios use the Mann--Whitney $U$ test per cipher, since
-the three ciphers sit at very different ratios. With five seeds per cell the study is
-powered for large effects only.
+the three ciphers sit at very different ratios. The design has three primary contrasts:
+\Hz\ against \Ht\ on pass rate, \Ht\ against \Hth\ on the ratio per cipher, and \Ht\
+against \Hf\ on the leak rate; every other $p$-value in this paper is descriptive and
+unadjusted for multiplicity. With five seeds per cell the study is powered for large
+effects only: with 0 of 45 failures in the sensor arm, a one-sided Fisher test reaches
+$p < 0.05$ only if at least 5 of 45 KAT-only candidates fail, so the leakage contrast can
+detect base rates above about 11\,\% and no smaller.

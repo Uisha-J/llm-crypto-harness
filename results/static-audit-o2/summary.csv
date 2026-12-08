@@ -1,0 +1,10 @@
+arm,model,candidates,xmm_gt0,xmm_alu_gt0,xmm_median,libc_gt0,libc_names,memdst_median,instr_median,compiler
+H2,haiku,15,15,14,39,0,,1,599,gcc (Debian 12.2.0-14+deb12u1) 12.2.0
+H2,opus,15,15,15,56,1,init_tables.part.0,0,675,gcc (Debian 12.2.0-14+deb12u1) 12.2.0
+H2,sonnet,15,15,15,42,4,init_tables.part.0,0,547,gcc (Debian 12.2.0-14+deb12u1) 12.2.0
+H4,haiku,15,14,14,47,1,init_tables.part.0,0,702,gcc (Debian 12.2.0-14+deb12u1) 12.2.0
+H4,opus,15,15,15,40,0,,0,670,gcc (Debian 12.2.0-14+deb12u1) 12.2.0
+H4,sonnet,15,15,15,68,1,init_tables.part.0,1,527,gcc (Debian 12.2.0-14+deb12u1) 12.2.0
+H4-blind,haiku,15,15,15,52,0,,0,612,gcc (Debian 12.2.0-14+deb12u1) 12.2.0
+H4-blind,opus,15,15,14,38,0,,0,747,gcc (Debian 12.2.0-14+deb12u1) 12.2.0
+H4-blind,sonnet,15,15,15,34,1,init_tables.part.0,0,553,gcc (Debian 12.2.0-14+deb12u1) 12.2.0

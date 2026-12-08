@@ -25,7 +25,7 @@ test suite measures the same thing as one that does not. We ask three questions.
 \end{description}
 
 The guides are identical at every harness level; only the build targets present and the
-single rule line that tells the agent to use them differ. One agent product (Claude
+rule lines that tell the agent to use them differ. One agent product (Claude
 Code~\cite{claudecode}) is used with three model tiers of the same family, three ciphers
 with very different exposure in training data (AES, and the two Korean national standards
 ARIA and SEED), and three implementation targets. Grading is done outside the agent's
@@ -33,21 +33,23 @@ container; the agent's own test files are never trusted and are checked for tamp
 
 \paragraph{Contributions.}
 \begin{enumerate}
-  \item A harness-engineering testbed for cryptographic code: eight harness levels, three
-    ciphers and three targets generated from one template, so that the guides are
-    identical apart from the one line that names the sensor, with per-session isolation
-    and an external grader (Sect.~\ref{sec:harness}).
+  \item A harness-engineering testbed for cryptographic code: six harness levels and two
+    verbosity variants, three ciphers and three targets generated from one template, so
+    that the guides are identical apart from the line that names the sensor, with
+    per-session isolation and an external grader (Sect.~\ref{sec:harness}).
   \item An instruction-level first-order leakage sensor that runs in a container in
     under a minute and needs no board or simulator. The candidate's own unoptimised
     assembly is instrumented so that every register write is subjected to a
-    fixed-versus-random $t$-test (Sect.~\ref{sec:leaksensor}). Its scope and blind spots,
-    two defects identified in a post-hoc audit, and the dependence of its sub-threshold
-    statistics on the address layout are reported (Sect.~\ref{sec:validity}).
-  \item The results of 419 sessions (Sect.~\ref{sec:results}). Tool access alone brings
-    correctness to the ceiling; a benchmark whose threshold is already met does not move
-    throughput; and the three genuine first-order leaks of the study all pass the
-    known-answer test, including 1600 random-mask checks.
-  \item A comparison of the same sensor with readable and with hidden source
-    (Sects.~\ref{sec:e3} and~\ref{sec:e5}), which separates the effect of reading the
-    sensor from the effect of running it.
+    fixed-versus-random $t$-test (Sect.~\ref{sec:leaksensor}). Its detection power, its
+    blind spots, the defects identified in a post-hoc audit (Sects.~\ref{sec:audit}
+    and~\ref{sec:validity}) and the dependence of its statistics on the address layout
+    are reported.
+  \item The results of 419 sessions (Sect.~\ref{sec:results}). A shell, not the
+    known-answer test, brings correctness to the ceiling; a benchmark whose threshold is
+    already met does not move throughput; and every leaking masked implementation of the
+    study, three that recombine shares and three that branch on a share, passed the
+    known-answer test including 1600 random-mask checks.
+  \item A blind arm in which the same sensor runs with its source hidden
+    (Sect.~\ref{sec:e5}), designed to test whether reading the sensor rather than running
+    it drives the change; at this sample size the two are not separated.
 \end{enumerate}

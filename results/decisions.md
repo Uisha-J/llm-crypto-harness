@@ -566,3 +566,43 @@ reporting rules are fixed here first so that the numbers cannot steer how they a
 - Co-author name romanisation "Siwoo Eom" confirmed by the first author (2026-12-08).
 - v0.8b follow-up (2026-12-08): the last tooling words in the prose replaced - "Makefile" (x4) by "build targets"/"build rules", "forwarding script" by "forwarding target". Literal rule names remain only in Fig. 1, Table 1 and Appendix B by design. Rebuilt: 26 pages, no "Makefile"/"script" in the PDF text.
 - v0.8c (2026-12-08): form pass from three independent reviews (register, structure, LLM-prose tells). Sections reordered: RQ3 results -> trace-alignment artefacts -> hidden-source arm, then a separate Section 6 "Audit of the leakage sensor" (repeatability, blind spots, -O2); Discussion reordered and stripped of restated results, Conclusion halved, cost paragraph replaces the cost table, verbosity ablation folded into 5.1, blind-spot table moved to Appendix D. Terminology fixed: level (design) vs arm (within a block), "condition" removed; "random-share" -> "random-mask checks"; "oracle" -> grader/check/reference; "agents" as a count unit -> sessions; "artefact" used only for sensor false positives. Abstract shortened (~230 words) and triplet/colon-summary constructions reduced throughout. 25 pages.
+- v0.8d (2026-12-08): content pass from three independent mock reviews (side-channel, empirical
+  software engineering, consistency). Findings applied:
+  - The two Sonnet/AES H2 verdicts previously called sensor false positives are reclassified as
+    share-dependent control-flow leaks: the branchy xtime applied to both shares gives a branch count
+    whose parity is bit 7 of the unshared byte, so the fixed group's trace length lies on a lattice of
+    twice the branch cost (recorded ranges confirm it: fixed-group lengths all multiples of 4 in 8/8
+    set x direction combinations, random group not) and the per-index means are biased after the first
+    branch. Verdict right, instruction attribution wrong, timing flag silent by design (it tests
+    constancy of the fixed group, not the distribution). The H4-blind Sonnet/AES seed 4 (bit-serial
+    GF(2^8) loop over share bits) is the same class, passed by the sensor. Table 6 now reports both
+    criteria: recombination 2/0/"0 of 44" (p = 0.25) and combined 4/0/1 first-draft 4/0/3 (one-sided
+    p = 0.058, two-sided 0.12, stratified exact 0.056). Sensor error account: 7 reports = 3 correct
+    recombinations, 3 control-flow leaks at the wrong instructions, 1 timing-flag artefact; 1 miss.
+  - Notation corrected: leaky-instruction counts a/b are encryption/decryption; maxima a/b are the
+    two sets of one direction. E5 Sonnet/AES final maxima 4.4/4.3 (enc) and 4.7/4.6 (dec), not 4.4/4.7.
+    "1459" is 1459/0. N-scaling rule stated as implemented (proportional above 2M instructions, floor
+    25): 13 candidates at reduced N (25-72): 8 Haiku, 2 Sonnet, 1 Opus in E3, 2 in the blind arm.
+  - "2.4 sensor runs at H4" corrected: leak runs 1.16 per session at H4 (52) and 1.11 blind (50);
+    the old figure counted make test as well.
+  - New analytic "Detection power" paragraph in Sect. 3 (fixed-group variance 0, |t| = delta *
+    sqrt(4N/w); byte at N=100 missed when fixed HW = 4, p 0.27; N=25 needs |delta| >= 2; 32-bit word
+    at N=100 needs |delta| >= 2; null two-set coincidence rate < 0.01 at N=100, ~0.25 at N=25;
+    self-test |t| 31-118 exceeds the 64-bit bound 80, so it is inflated by misalignment of the
+    reference's own branchy xtime).
+  - New -O2 static audit (scripts/static_blindspots_o2.py, results/static-audit-o2/, gcc 12.2.0 in the
+    pinned image): 134/135 candidates use xmm registers at -O2 (median 43 instructions; 132 with SIMD
+    ALU), none at -O0; the -O2 leak counts are lower bounds. Reported in Sect. 6.3 and Appendix D.
+  - Threats extended: vendor-side change behind pinned identifiers; blind-arm control from an earlier
+    block; H1 confounds compiler with shell; H4/H4-blind final verdicts come from the sensor the agents
+    iterated against; 16-byte randomness interface pushes every agent to its own PRG; ASLR enabled in
+    graded runs (setarch -R recommended for future deployments).
+  - Statistics: three primary contrasts named (E1 H0 vs H1, E2 H2 vs H3, E3 H2 vs H4); all other
+    p-values descriptive and unadjusted; power statement (>= 5 of 45 needed to separate from 0/45).
+  - Related work: 12 verified references added (MINT, Olausson et al., EvalPlus, Pearce et al.,
+    ASCOLD, MAPS, Coco, scVerif, chi-square test, Herbst et al., Moss et al., Whitnall & Oswald).
+  - Title: "Sensor Layers" -> "Sensors in the Loop" (sensors are not layers in the text). Abstract
+    262 words; model identifiers, agent version and the network allow-list in Table 2.
+  - Not done (stated as limitations or future work, no new sessions run): placebo arm, HD-model
+    regrade, graded positive controls for ARIA/SEED, address-based trace alignment, chi-square timing
+    test, re-running E4 on a failing target. 29 pages. README and submission kit updated.

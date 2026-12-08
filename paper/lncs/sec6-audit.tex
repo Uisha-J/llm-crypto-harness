@@ -2,15 +2,19 @@
 \label{sec:validity}
 
 The leakage sensor is the instrument on which RQ3 rests, and Sect.~\ref{sec:audit} has
-already shown that half of its leak reports were artefacts. This section examines the
-sensor itself, exactly as deployed in the sessions and executed in the same container
-image, in three further analyses: the repeatability of its statistics, the constructs it
-cannot see, and the optimisation level at which it grades. The reading rules for the
-memory-destination variant and the \texttt{-O2} regrade were fixed before those analyses
-were run; the repetitions and the static audit are descriptive. One limitation applies
-throughout: 8 of the 45 Haiku candidates were graded with $N = 25$ because their traces
-exceed two million instructions, which lowers the power for weak leaks in exactly the arm
-with the longest code.
+already shown that two of its four graded verdicts named the wrong instructions and that
+it passed one control-flow leak. This section examines the sensor itself, exactly as
+deployed in the sessions and executed in the same container image, in three further
+analyses: the repeatability of its statistics, the constructs it cannot see, and the
+optimisation level at which it grades. The reading rules for the memory-destination
+variant and the \texttt{-O2} regrade were fixed before those analyses were run; the
+repetitions and the static audit are descriptive. One limitation applies throughout: for
+13 of the 135 candidates the trace exceeded two million instructions and $N$ was scaled
+down, to between 25 and 72 (eight Haiku, two Sonnet and one Opus candidate in E3, two in
+the blind arm), which lowers the power for weak leaks in the model tier with the longest
+code (Sect.~\ref{sec:sensors}). None of the 13 shows an isolated leaky instruction; the
+one that leaks, the Haiku SEED recombination, does so at 622/470 instructions with
+$\abst$ up to 19 at $N = 25$.
 
 \subsection{Repeatability and the address layout}
 \label{sec:repeat}
@@ -33,8 +37,12 @@ randomised base make it a different function of the index in every process. The 
 fixes the inputs and the masks, not the addresses, so sub-threshold maxima are
 reproducible only to about one unit of~$t$. No verdict changed in any repetition, but a
 verdict within one unit of the threshold in both sets carries that noise, and a sensor of
-this kind should run with address-space randomisation disabled so that its statistics are
-a function of the inputs alone.
+this kind should run with address-space randomisation disabled (with \texttt{setarch -R}
+or the equivalent personality flag) so that its statistics are a function of the inputs
+alone. The graded runs of Tables~\ref{tab:e3} and~\ref{tab:o2} ran with randomisation
+enabled, the container default; no super-threshold statistic depended on it in the
+repetitions, and the released sensor is unchanged, so the recommendation applies to future
+deployments.
 
 \subsection{Blind spots}
 \label{sec:blind}
@@ -50,8 +58,9 @@ instructions.
 
 The one qualification is the memory-destination ALU operations, which the hook does not
 record. They are rare everywhere (about 2\,\% of the static instructions) but slightly
-\emph{more} frequent at \Hf\ than at \Ht\ (Mann--Whitney $p = 0.03$ for the count, 0.04
-for the share), while \Hb\ is not distinguishable from \Ht\ ($p = 0.10$ and 0.16). A
+\emph{more} frequent at \Hf\ than at \Ht\ (descriptive Mann--Whitney $p = 0.03$ for the
+count, 0.04 for the share, one of many post-hoc comparisons), while \Hb\ is not
+distinguishable from \Ht\ ($p = 0.10$ and 0.16). A
 recombination compiled as a read-modify-write to the stack would be invisible to the
 sensor. A variant of the sensor that reads every memory-destination result back into a
 register and feeds it to the same hook closes this blind spot; on a positive control that
@@ -60,13 +69,13 @@ recombines the shares only in a stack variable the deployed sensor reports no le
 Regraded with the variant, all 132 constant-length candidates reproduce the deployed
 verdicts exactly, including the two confirmed \Ht\ leaks; for the 3 variable-length
 candidates the extra hooks change the trace offsets and the counts are not comparable. No
-\Hf\ or \Hb\ candidate leaks through the blind spot: in those 90 candidates no
-memory-destination point reaches $\abst > 4.5$ in both sets with the same sign, the
-largest two-set score (the smaller of the two $\abst$ when the signs agree, else 0) being
-3.62 at \Hf\ and 3.39 at \Hb, against 3.72 among the constant-length \Ht\ candidates.
-Dynamically about 6\,\% of recorded register writes in every arm are memory-destination
-results, mostly loop counters. The static over-representation at \Hf\ is thus not a hidden
-recombination. Conversely, the 15 \Ht\ candidates that call
+\Hf\ or \Hb\ candidate leaks through the blind spot: in the 89 constant-length candidates
+of those arms no memory-destination point reaches $\abst > 4.5$ in both sets with the
+same sign, the largest two-set score (the smaller of the two $\abst$ when the signs agree,
+else 0) being 3.62 at \Hf\ and 3.39 at \Hb, against 3.72 among the constant-length \Ht\
+candidates. In the variant's recordings about 6\,\% of hook records in every arm are
+memory-destination results, mostly loop counters. The static over-representation at \Hf\
+is thus not a hidden recombination. Conversely, the 15 \Ht\ candidates that call
 \texttt{memcpy}/\texttt{memset} have a few uninstrumented instructions each; the calls
 move shares and masks without recombining them, so a hidden first-order leak there is not
 expected, but cannot be excluded.
@@ -76,7 +85,13 @@ expected, but cannot be excluded.
 
 Compilers are known to fold shares back together. Table~\ref{tab:o2} regrades all 135
 candidates with the identical sensor at \texttt{-O2}; the \texttt{-O0} verdict remains the
-primary endpoint because it is what the agents' sensor measured.
+primary endpoint because it is what the agents' sensor measured. One blind spot grows at
+\texttt{-O2}: gcc~12 vectorises at that level, and compiled with the regrade's own line
+134 of the 135 candidates use \texttt{xmm} registers (median 43 such instructions per
+candidate, 132 of them with SIMD arithmetic or logic rather than moves alone, against none
+at \texttt{-O0}), which the sensor does not record. The \texttt{-O2} leak counts are
+therefore lower bounds, and a clean \texttt{-O2} verdict says only that the
+general-purpose registers are clean.
 
 \begin{table}[t]
 \centering
@@ -85,7 +100,7 @@ timing-flag only; median instruction count 2.3 times lower than at \texttt{-O0})
 one candidate has a variable-length trace at \texttt{-O2}, the \Hb\ Sonnet/AES candidate
 of Sect.~\ref{sec:audit}; its verdict (no leak) is likewise not assessable.}
 \label{tab:o2}
-\small
+\footnotesize
 \begin{tabular}{@{}lccc@{}}
 \toprule
 Arm & Leaking at \texttt{-O2} & AES / ARIA / SEED & Haiku / Sonnet / Opus \\
@@ -110,11 +125,13 @@ with XORs, so Boolean masking needs these gadgets, and at \texttt{-O2} the compi
 recombines their intermediate shares; AES and ARIA need only table recomputation, where
 there is less to recombine. Opus's candidates leak most often (29 of 45 across arms,
 against 20 for Haiku and 16 for Sonnet); a plausible but untested explanation is that its
-short, table-driven code leaves the optimiser the most scope. The two confirmed
-\texttt{-O0} leaks still leak at \texttt{-O2}, while the two \texttt{-O0} false positives
-are clean there, because the optimiser compiles their doubling branch-free and removes
-the variable length and the artefact with it; this is consistent with
-Sect.~\ref{sec:audit} rather than an independent confirmation of it. No causal conclusion
+short, table-driven code, the shortest of the three tiers at \texttt{-O0}
+(Sect.~\ref{sec:e3}), leaves the optimiser the most scope. The two \texttt{-O0}
+recombinations still leak at \texttt{-O2}, while the two share-dependent doublings are
+clean there, because the optimiser compiles the doubling branch-free and removes the
+variable length, and with it both the control-flow leak and the misattributed
+instructions; this is consistent with Sect.~\ref{sec:audit} rather than an independent
+confirmation of it. No causal conclusion
 is drawn from \texttt{-O2} beyond one: the first-order security of an agent-written masked
 implementation is not a property of the source alone, and a sensor that compiles at
 \texttt{-O0} certifies only the \texttt{-O0} build. A harness meant to certify the shipped
