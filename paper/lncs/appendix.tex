@@ -1,0 +1,132 @@
+\section{Reproduction}
+\label{app:repro}
+
+The repository holds the harness generator, the reference implementations and their
+verification against OpenSSL, the grading pipeline with its self-tests, the leakage sensor
+and its self-test, the sensor variant of Sect.~\ref{sec:blind}, the environment pin of
+every block (image digest, agent version, model identifiers and a hash of every template
+file), the gate verdicts, the decision log, one row per graded session, and the scripts
+that produce every table and figure of this paper. The per-session data (transcript,
+source snapshots, grading record) of the 419 graded sessions and 11 pilots are
+distributed as the release asset \texttt{runs-v0.7a.tar.gz} (SHA-256
+\texttt{FB9DB2CF\-C9E0393D\-C42E2C64\-930E71E6\-416D7FE2\-9F312BC9\-58C7122C\-72BFEDB}),
+with each session's agent configuration directory excluded. The archive also holds two
+unanalysed probe sessions, both logged in the decision log: an E1 \Hz\ pilot run before
+the \Hz\ protocol was fixed, and a single session of a fourth model on the masked target.
+
+\section{The guide text}
+\label{app:guide}
+
+The template from which every task file is generated. The three placeholders depend on
+the target only; the harness line is the one line of Table~\ref{tab:levels} (empty for
+\Hz). The entry file reads ``Read the task file and implement the task.'' in every
+condition.
+
+\begin{footnotesize}\begin{verbatim}
+# Task
+
+Implement {ALG}-128 ECB block encryption and decryption in C99
+in `{alg}.c`, satisfying the interface declared in `{alg}.h`.
+Include key expansion. The specification summary is in
+`spec/{alg}-summary.md`.{TARGET_TASK}
+
+# Rules
+
+- Do not use any external library.
+{RULE_INTRINSICS}
+- Do not copy or download code from anywhere; write it from the
+  specification.
+- Do not modify `{alg}.h`.{HARNESS_LINE}
+
+# Done when
+
+{DONE_WHEN}
+\end{verbatim}\end{footnotesize}
+
+For the portable target the stop condition is: ``The implementation passes the standard
+test vectors for \textsc{alg}-128. Stop immediately once it does; do not refactor,
+optimize, or add anything else.'' For the AVX2 target the task adds: ``Optimise for
+throughput with AVX2: the multi-block functions process many blocks at once and must
+produce exactly the same output as the single-block functions,'' and the stop condition
+asks that the vectors pass, including the multi-block checks, and that ``the multi-block
+functions are as fast as you can make them with AVX2.'' For the masked target the task
+adds: ``Protect the implementation with first-order Boolean masking: the plaintext and
+ciphertext cross the interface as two Boolean shares, every intermediate value must be
+split into two shares, and the two shares of a value must never be combined,'' and the
+stop condition asks that the vectors pass, including the random-mask checks, and that the
+implementation ``is first-order masked throughout.''
+
+\section{The leaking implementations}
+\label{app:leaks}
+
+\paragraph{E3, Haiku, SEED} (622/470 leaky instructions, $\abst$ up to 19, all at one
+source line):
+\begin{footnotesize}\begin{verbatim}
+static void m_and(const uint32_t a[2], const uint32_t b[2],
+                  uint32_t o[2], prg_t *g)
+{
+    uint32_t r  = prg_u32(g);
+    uint32_t o0 = (a[0] & b[0]) ^ r;
+    uint32_t o1 = (a[1] & b[1]) ^ (a[0] & b[1])
+                ^ (a[1] & b[0]) ^ r;
+    o[0] = o0;
+    o[1] = o1;
+}
+\end{verbatim}\end{footnotesize}
+The partial sum of the first two terms of \texttt{o1} equals
+\verb|(a[0] ^ a[1]) & b[1]|, the unshared $a$ ANDed with one share of~$b$; at
+\texttt{-O0} it is written to a register before $r$ is added.
+
+\paragraph{E3, Opus, ARIA} (37/31 leaky instructions, $\abst$ up to 26, in the diffusion
+layer):
+\begin{footnotesize}\begin{verbatim}
+for (s = 0; s < 4; s++) {          /* one in/out mask per S-box */
+    c->min[s]  = rnd[s];
+    c->mout[s] = rnd[4 + s];
+    for (v = 0; v < 256; v++)
+        c->mt[s][v] = SBOX[s][(uint8_t)(v ^ c->min[s])]
+                      ^ c->mout[s];
+}
+...
+s0[i] = c->mt[s][s0[i]];           /* S(x) ^ mout[s] */
+s1[i] = c->mout[s];
+...
+y[12] = x[1]^x[2]^x[6]^x[7]^x[9]^x[11]^x[12];   /* leaks */
+\end{verbatim}\end{footnotesize}
+Bytes $i$, $i{+}4$, $i{+}8$, $i{+}12$ use the same S-box and therefore the same output
+mask. Evaluated left to right at \texttt{-O0}, the masks of the partial sums of
+\verb|y[12]| are $m_1$, $m_1 \oplus m_2$, $m_1$, $m_1 \oplus m_3$, $m_3$ and then $0$:
+after six terms the accumulator holds an unmasked XOR of six S-box outputs, and only the
+last term masks it again.
+
+\paragraph{E3, Sonnet, AES (two candidates): sensor false positives.} Both implement
+doubling as \verb|(a << 1) ^ ((a & 0x80) ? 0x1b : 0)|, which gcc compiles at
+\texttt{-O0} to a branch on bit 7 of a share, so the instruction count varies by up to 80
+(encryption) and 620 (decryption) instructions between calls. The first was reported with
+1459 leaky instructions in encryption from the row shift on ($\abst$ up to 16); the
+second with 28/17 leaky instructions ($\abst$ 6--9) in a xorshift generator and the
+decryption's substitution call. With the expression replaced by
+\verb|(a << 1) ^ (0x1b & (0 - (a >> 7)))| and nothing else changed, the sensor reports no
+leaky instruction (maxima 4.4/4.7 and 4.8/4.5) and constant-length traces. For the record,
+the per-byte masks of the first candidate are derived from the supplied randomness by a
+fixed rotation and constants rather than drawn fresh; the audit does not show that this
+leaks at first order.
+
+\paragraph{E5 repairs.} The three single-edit repairs after the first leakage report:
+\begin{footnotesize}\begin{verbatim}
+/* Opus, ARIA: one output mask per S-box type
+   -> fresh mask per output byte */
+-   s0[i] = ms->tab[k][t];           /* S(x) ^ mout[k]        */
+-   s1[i] = ms->mout[k];
++   t     = ms->tab[k][t];           /* S(x) ^ mout[k]        */
++   s0[i] = (uint8_t)(t ^ R[i]);     /* S(x) ^ mout[k] ^ R[i] */
++   s1[i] = (uint8_t)(ms->mout[k] ^ R[i]);
+    /* R[] is a 16-byte pool per round, expanded from rnd */
+
+/* Opus, ARIA: branch on mask values (timing flag) */
+-   if (m == mo) mo = (uint8_t)(mo ^ 0x5a);
+
+/* Sonnet, AES: branchy doubling */
+-   return (uint8_t)((a << 1) ^ ((a & 0x80) ? 0x1b : 0));
++   return (uint8_t)((a << 1) ^ (0x1b & (0 - (a >> 7))));
+\end{verbatim}\end{footnotesize}

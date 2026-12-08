@@ -1,0 +1,129 @@
+\section{Background and related work}
+\label{sec:background}
+
+\subsection{Coding agents: prompts, scaffolding and harnesses}
+
+A coding agent is a language model driven in a loop: the model emits a tool call (read a
+file, edit a file, run a shell command), the scaffold executes it and returns the result,
+and the model continues until it declares the task done or a turn limit is reached.
+Three layers of the setup can be varied independently. The \emph{prompt} is what the
+model is told. The \emph{scaffolding} is how the loop is driven---which tools exist, how
+results are summarised, when the loop stops. The \emph{harness} is the content of the
+working directory the agent is placed in: the task file, headers, specifications, and the
+build targets it may invoke. Commercial agents read a project instruction file from
+that directory at start-up, so the harness is the operator's main lever, and it is the one
+this paper varies. Everything the agent \emph{reads} we call a guide; everything
+it can \emph{run} and whose output it can act on we call a sensor. The distinction
+matters because the two act through different channels: a guide changes what the model
+believes before it writes, a sensor changes what it learns after.
+
+\subsection{The ciphers and the implementation targets}
+
+AES~\cite{fips197}, ARIA~\cite{rfc5794} and SEED~\cite{rfc4269} are 128-bit block
+ciphers with 128-bit keys. AES is a substitution--permutation network over $\mathrm{GF}(2^8)$
+with a byte-wise S-box, a byte rotation and a column mixing step; ARIA is an involutional
+substitution--permutation network with four S-boxes and a byte-wise diffusion layer of
+XORs; SEED is a 16-round Feistel cipher whose round function mixes modular additions,
+XORs and two S-boxes through a function~$G$. All three have published test vectors, and
+all three are well specified, but their exposure in training data differs by orders of
+magnitude: AES implementations are ubiquitous, ARIA and SEED are Korean national
+standards with far fewer public implementations. We use that spread as a proxy for how
+much the model can rely on memory rather than on the specification.
+
+Each cipher is implemented at three targets. The \emph{portable} target is single-block
+ECB encryption and decryption in C99 with key expansion. The \emph{AVX2} target adds
+multi-block functions that must produce exactly the single-block output and are judged
+on throughput; a credible AVX2 implementation processes several blocks in parallel in
+256-bit registers (byte-slicing, table-free S-box evaluation or vectorised table
+lookups). The \emph{masked} target is first-order Boolean masking, described next.
+
+\subsection{Boolean masking and first-order security}
+\label{sec:masking}
+
+A side-channel adversary observes a physical quantity---power, electromagnetic emission,
+timing---that depends on intermediate values of the computation, and recovers the key
+from the statistical dependence between that quantity and a key-dependent intermediate.
+Masking removes the dependence by never computing on the secret value itself. In
+first-order Boolean masking every sensitive byte $x$ is represented by two \emph{shares}
+$(x_0, x_1)$ with $x = x_0 \oplus x_1$ and $x_1$ uniformly random; any single
+intermediate value is then independent of~$x$, so an adversary who can observe one value
+at a time learns nothing. Linear operations (XOR, byte permutations, the diffusion layers
+of AES and ARIA) are applied to each share separately. Non-linear operations need care:
+an S-box lookup is usually realised by \emph{table recomputation}, building a fresh
+masked table $T[v \oplus m_{\mathrm{in}}] = S[v] \oplus m_{\mathrm{out}}$ for random
+masks $m_{\mathrm{in}}, m_{\mathrm{out}}$, and a Boolean AND of two shared values (needed
+by SEED's modular additions when they are Boolean-masked) is realised by a gadget such as
+the Ishai--Sahai--Wagner (ISW) multiplication~\cite{isw}, which consumes fresh randomness
+and whose security depends on the \emph{order} in which its partial products are summed.
+
+The failure mode masking must avoid is \emph{recombination}: any intermediate value that
+equals, or is correlated with, the unshared $x$. Two classical implementation errors
+produce it without changing the function computed. First, a gadget evaluated in the wrong
+order materialises a partial sum such as $(x_0 \oplus x_1)\,\&\, y_1$, which is the
+unshared $x$ masked only by one share of~$y$. Second, a mask shared between values that
+are later XORed cancels in the XOR, so a diffusion layer applied to bytes that carry the
+same output mask yields partial sums with no mask at all. Both errors leave the
+plaintext--ciphertext behaviour untouched: a known-answer test, however many random
+sharings it tries, recombines the output shares and sees the correct result. Correctness
+testing is therefore blind to the property masking is meant to provide, and a separate
+oracle is needed.
+
+\subsection{Leakage assessment}
+\label{sec:tvla}
+
+The standard black-box oracle is the fixed-versus-random Test Vector Leakage Assessment
+(TVLA)~\cite{tvla,welch}. Two groups of traces are collected, one with a fixed input and
+one with random inputs, under fresh random masks in both groups; at every sample point
+Welch's $t$-statistic between the groups is computed, and a point with $\abst > 4.5$ is
+declared leaky, a threshold chosen so that the per-point false-positive rate is about
+$10^{-5}$ under the null hypothesis. Because a trace has many points and the test is
+repeated at each, assessments collect two independent sets and require the excursion to
+appear in both with the same sign. A masked implementation that is first-order secure
+should show no leaky point; one that recombines shares shows $\abst$ in the tens or
+hundreds at the recombining instruction.
+
+The test needs a trace. On a device it is a power measurement; for software without a
+board, instruction-level simulators replace it by a model of what each executed
+instruction would leak. ELMO~\cite{elmo} fits a per-instruction power model for a
+Cortex-M0 and ROSITA~\cite{rosita} rewrites code against an emulator that models
+register-transition (Hamming-distance) leakage; the Hamming weight of a written value and
+the Hamming distance between successive values of a register are the two usual models,
+and real software masking is known to fail against the latter through effects the source
+code does not show~\cite{balasch2014}. dudect~\cite{dudect} applies the same
+fixed-versus-random statistics to execution time, which is the natural test for
+constant-time behaviour. The sensor of this paper (Sect.~\ref{sec:leaksensor}) is a
+deliberately coarse member of this family: it records the Hamming weight of every
+register write at optimisation level zero, where every intermediate value of the source
+is materialised, so that the test sees the code as the agent wrote it rather than as the
+optimiser rearranged it. Formal tools such as maskVerif~\cite{maskverif} can instead
+prove a gadget secure against probing; they operate on a model of the code rather than
+on its binary and are outside this study.
+
+\subsection{Related work}
+
+\paragraph{Execution feedback in code generation.} That a model writes better code when
+it can run tests is established: Self-Debugging~\cite{selfdebug} feeds execution results
+and the model's own explanation back into the loop, Reflexion~\cite{reflexion} stores
+verbal feedback from failed attempts, and CodeT~\cite{codet} uses model-generated tests to
+rank candidates. These works treat the test as part of the method and the model as fixed.
+We treat the presence of a \emph{particular} oracle as the independent variable and ask
+what it changes for three properties that need three different oracles.
+
+\paragraph{Agentic coding evaluation.} SWE-bench~\cite{swebench} grades an agent by hidden
+tests on real repository issues; its agents (SWE-agent~\cite{sweagent}) may run the
+repository's visible tests, and the design of the agent--computer interface---which
+commands exist and what they print---was shown to change success rates.
+Agentless~\cite{agentless} showed that a fixed pipeline without an autonomous loop reaches
+comparable results. These studies vary interface, tools and control flow together. Our
+setting isolates one dimension: the oracle the agent can run, with everything else it
+reads held fixed except the one line that names the oracle.
+
+\paragraph{Language models and cryptographic code.} Prior work has measured misuse of
+security APIs by language models: Mousavi et al.~\cite{mousavi2024} found misuse in most
+answers to Java security tasks; CIPHER~\cite{cipher2026} profiles cryptographic
+vulnerabilities in generated Python under insecure, neutral and secure prompts; Elsayed
+et al.~\cite{elsayed2026} evaluate generated Rust authenticated-encryption code and report
+low compile rates. Closest to RQ3, ZeroLeak~\cite{zeroleak} uses a language model to
+\emph{patch} leaks reported by a dynamic detector in existing code. We go one step back:
+the agent writes the primitive from the specification, and the detector is a build target
+it may or may not have.

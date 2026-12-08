@@ -8,9 +8,11 @@ implementations? Design: `experiment-design-v2.md`; task list:
 ## Paper
 
 *Does the Harness Matter? Sensor Layers for LLM Coding Agents Implementing
-AES, ARIA and SEED.* Uijae Kim (chrisvt424@gmail.com) and Hwajeong Seo
-(corresponding author, hwajeong84@gmail.com), Hansung University. Draft: `paper/draft.md` /
-`paper/draft.pdf`; figures from `paper/figures.py`; Korean walkthrough
+AES, ARIA and SEED.* Uijae Kim (chrisvt424@gmail.com), Siwoo Eom (shuraatum@gmail.com)
+and Hwajeong Seo (corresponding author, hwajeong84@gmail.com), Hansung University.
+Paper (LNCS format, v0.8): `paper/lncs/main.pdf`, sources in `paper/lncs/` (build:
+`docker build -t llncs-build paper/lncs` then `latexmk -pdf main.tex` inside it);
+superseded report-style draft kept for the record: `paper/draft.md` / `paper/draft.pdf` (v0.7); figures from `paper/figures.py`; Korean walkthrough
 `paper/draft-ko.md`; audit of the sensor's verdicts and the -O2 regrade in
 `results/diag-ct-xtime/` and `results/o2-regrade/` (decisions.md 2026-12-06). 419 graded
 sessions (E1-E5) in `results/results.csv`;

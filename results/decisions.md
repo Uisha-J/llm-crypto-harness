@@ -488,3 +488,28 @@ reporting rules are fixed here first so that the numbers cannot steer how they a
   lists all five post-hoc measurements with their rule status (the static audit: descriptive, no rule).
 - Also added: ASLR requirement in Discussion and Threats; definition of "two-set score" (min of the two
   |t| when signs agree, else 0) at its first use.
+
+## 2026-12-08 - v0.8: rewrite as an LNCS-format paper (lab review by Siwoo Eom)
+
+- Review points (KakaoTalk, 2026-12-08): the draft reads as a report, not a paper; margins and
+  format should be LNCS; experiment-log content (dates, "three days later", "run between ... and ...")
+  and references to repository files and paths (results/decisions.md, scripts, runs/...) do not belong
+  in a paper; an overview figure is needed that shows where the harness sits and how the agent loop
+  iterates; the background should explain masking, how the leakage check works and what each sensor
+  does and why. Author decision: adopt all of it ("이거대로 엎자").
+- Done: `paper/lncs/` (llncs class, splncs04 bibliography, 27 pages). All five experiments, every
+  number, every table and the three figures are carried over unchanged from draft.md v0.7a; nothing
+  was re-measured. New: Section 2 (coding agents: prompt vs scaffolding vs harness; ciphers; Boolean
+  masking and the two classical recombination errors; TVLA and software leakage models; related work),
+  the TikZ overview figure (Fig. 1), a levels table without file names, and a reproduction appendix
+  that names the release asset and its digest but no file paths. The decision log, scripts and result
+  directories are no longer cited by path in the paper; the text says the decisions "are logged with
+  the artefact". Draft notes, dates and block run-dates removed; the gate between E1 and E2 that
+  raised ARIA/SEED seeds is described without dates.
+- Two references added and verified online: Schneider and Moradi, CHES 2015, LNCS 9293, 495-513
+  (DOI 10.1007/978-3-662-48324-4_25); Balasch, Gierlichs, Grosso, Reparaz, Standaert, CARDIS 2014,
+  LNCS 8968, 64-81 (DOI 10.1007/978-3-319-16763-3_5).
+- Co-author added at the author's request: Siwoo Eom (Hansung University, shuraatum@gmail.com), second
+  author. Romanisation of the name to be confirmed by the author.
+- Build: Docker image `llncs-build` (pandoc/latex + tlmgr llncs, aliascnt), `latexmk -pdf main.tex`.
+  draft.md / draft.pdf (v0.7a) are kept unchanged as the record of the report-style version.

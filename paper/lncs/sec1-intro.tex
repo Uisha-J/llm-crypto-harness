@@ -1,0 +1,65 @@
+\section{Introduction}
+
+Large-language-model coding agents are now routinely asked to write code that must be
+exactly right. Cryptographic primitives are an extreme case: a block cipher is either
+bit-exact or useless, an optimised implementation is judged in time per byte, and a
+side-channel countermeasure is judged by a statistical test that no amount of reading the
+code replaces. They are also an unusually \emph{well-instrumented} case. For each of these
+three properties a cheap, mechanical oracle exists: a known-answer test (KAT), a cycle
+counter and a leakage test. An operator who sets up a coding agent can hand it any subset
+of these oracles as build targets. We call that setup the \emph{harness} and distinguish
+two kinds of content in it:
+\begin{itemize}
+  \item \emph{guides}---natural-language text the agent reads: the task statement, the
+    interface header, a specification summary, the stop condition;
+  \item \emph{sensors}---programs the agent can \emph{run} and whose output it can act
+    on: the compiler, the test target, the benchmark target, the leakage target.
+\end{itemize}
+The question of this paper is how much of the final quality of agent-written cipher code
+is attributable to the sensors, holding the guides fixed. The answer matters for practice
+(what to put in a repository before letting an agent loose, and what it costs) and for
+evaluation (a benchmark that lets the agent run the test suite measures a different thing
+from one that does not). We ask three questions.
+\begin{description}
+  \item[RQ1 (correctness).] Does a compiler or a KAT in the loop change whether the
+    agent's cipher is bit-exact, and does it change which model is needed?
+  \item[RQ2 (performance).] Does a benchmark in the loop change the throughput of an
+    AVX2 implementation, and how does that compare with changing the model?
+  \item[RQ3 (side channels).] Does a first-order leakage test in the loop change whether
+    a masked implementation leaks---and if it does, \emph{how}: by the agent running it
+    and repairing what it reports, or by the agent reading it and writing differently?
+\end{description}
+
+We hold the guides identical across conditions and vary only which build targets exist
+and the single line that tells the agent to use them. We use one agent product (Claude
+Code~\cite{claudecode}) with three model tiers of the same family, three ciphers with
+very different exposure in training data (AES, and the two Korean national standards ARIA
+and SEED), and three implementation targets. Grading is done by an oracle outside the
+agent's container: the agent's own test files are never trusted and are checked for
+tampering.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+  \item A harness-engineering testbed for cryptographic code: eight harness levels, three
+    ciphers and three targets generated from one template, so that the guides are
+    identical apart from the one line that names the sensor, with per-session isolation
+    and an external oracle (Sect.~\ref{sec:harness}). We use \emph{harness engineering}
+    for the design of this operator-controlled environment, as distinct from prompt
+    engineering (what the agent is told) and scaffolding (how the agent loop is driven).
+  \item An instruction-level first-order leakage sensor that runs in a container in
+    seconds and needs no board or simulator: the candidate's own unoptimised assembly is
+    instrumented so that every register write is $t$-tested fixed-versus-random
+    (Sect.~\ref{sec:leaksensor}). We state its scope, the blind spots it has, the two
+    defects our own audit found in it and the dependence of its sub-threshold statistics
+    on the address layout (Sect.~\ref{sec:validity}).
+  \item The results of 419 sessions (Sect.~\ref{sec:results}): correctness is at the
+    ceiling with any tool access, the benchmark sensor could only act as a stopping
+    criterion in our design while model tier dominated, and the leakage sensor is the
+    one sensor that sees an outcome the correctness oracle cannot---the three genuine
+    first-order leaks of the study all pass 1600 random-share checks.
+  \item An account of how a sensor acts, obtained by running the same sensor with its
+    source readable and as a black box (Sects.~\ref{sec:e3}
+    and~\ref{sec:e5}): every agent read the readable sensor before coding and never saw it
+    fire; the black box caught the one genuine first-draft error put in front of it; and
+    uncorrected and corrected verdicts are reported side by side.
+\end{enumerate}

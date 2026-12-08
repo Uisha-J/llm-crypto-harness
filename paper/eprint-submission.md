@@ -12,13 +12,14 @@ Does the Harness Matter? Sensor Layers for LLM Coding Agents Implementing AES, A
 | # | Name | E-mail | Affiliation (폼에 칸이 있으면) |
 |---|---|---|---|
 | 1 | Uijae Kim | chrisvt424@gmail.com | Hansung University |
-| 2 | Hwajeong Seo | hwajeong84@gmail.com | Hansung University |
+| 2 | Siwoo Eom | shuraatum@gmail.com | Hansung University |
+| 3 | Hwajeong Seo | hwajeong84@gmail.com | Hansung University |
 
 ORCID는 선택 사항. 있으면 넣는다.
 
 ## 3. Abstract (64자 이상, LaTeX 명령 금지, 수식 없음 - 아래는 그대로 통과한다)
 
-Coding agents such as Claude Code do not work from a prompt alone: they work inside a harness of files, build targets and tools that the operator places in the working directory. We ask how much of the quality of agent-written cryptographic code comes from that harness rather than from the model. We define harness levels that differ only in the sensors the agent can run (compiler, known-answer test, cycle benchmark, first-order leakage test) and in the one rule line that names the sensor, while every other guide text stays byte-identical, and run three Claude 5.5 models (Haiku, Sonnet, Opus) on three 128-bit block ciphers (AES, ARIA, SEED) and three implementation targets (portable C99, AVX2, first-order Boolean masking): 419 isolated sessions graded by an oracle outside the agent's container, about USD 100 of API usage at list price. Correctness is at the ceiling for every model as soon as the agent has tool access (57/57 with a compiler, 55/55 with a KAT, 52/57 for a single tool-less response); the five failures are all on the two Korean ciphers, and tool access lets the cheapest model match the most expensive one at one twelfth of the cost. A benchmark sensor whose only threshold the agents already clear does not move AVX2 throughput measurably, while model tier moves it by a factor of two. A leakage sensor is the one case where the sensor finds what the correctness oracle cannot: in the KAT-only arm, 2 of 45 masked implementations pass every test vector, including 1600 random-mask checks, yet leak first-order at |t| up to 26 through classical masking errors, and the same error recurs in a later session of the same model, where a black-box sensor reports it on its first run and the agent repairs it in one edit. With the sensor available, 0 of the 89 assessable implementations leak (one more has a data-dependent trace length that the sensor should have rejected); the sensor-versus-no-sensor contrast, 2 of 45 against 0 of 45 at five repetitions per cell, is not significant (p = 0.25). Compiled at -O2 instead of the -O0 the sensor graded, 21-22 of 45 implementations leak in every arm alike, and 43 of the 45 SEED candidates across arms, which no arm's harness checked. Auditing the sensor's own verdicts mattered as much as the experiment: two of its four leak reports and two of its three black-box reports were artefacts - a per-instruction t-test applied to traces of varying length, and a timing flag that fires by chance on a rare data-independent branch - identified from the sensor's output and confirmed by a one-line, semantics-preserving patch in the first case and by the branch's probability in the second. We release the harness, the oracle, the sensor, the uncorrected and corrected verdicts and all transcripts.
+Coding agents do not work from a prompt alone: they work inside a harness of files, build targets and tools that the operator places in the working directory. We ask how much of the quality of agent-written cryptographic code comes from that harness rather than from the model. We define harness levels that differ only in the sensors the agent can run (a compiler, a known-answer test, a throughput benchmark and a first-order leakage test) while every guide text the agent reads stays identical except for the one line that names the sensor. Three model tiers of one agent product implement AES, ARIA and SEED as portable C, as AVX2 code and as first-order Boolean-masked code, in 419 isolated sessions graded by an oracle outside the agent's container. Correctness is at the ceiling for every model as soon as the agent has tool access, and tool access lets the cheapest model match the most expensive one at one twelfth of the cost. A benchmark whose only threshold the agents already clear does not move throughput, while model tier moves it by a factor of two. The leakage test is the one sensor that sees what the correctness oracle cannot: two of 45 masked implementations written with a known-answer test alone pass every vector, including 1600 random-mask checks, yet leak at first order through classical masking errors, and the same error recurs in a later session of the same model, where the test reports it on its first run and the agent repairs it in one edit. The sensor-versus-no-sensor contrast, 2 of 45 against 0 of 45, is not significant at five repetitions per cell. Auditing the sensor mattered as much as the experiment: half of its leak reports were artefacts of a per-instruction test applied to traces of varying length, its sub-threshold statistics depend on the randomised address layout, and compiled at -O2 instead of the -O0 it graded, about half of the implementations in every arm leak. We release the harness, the oracle, the sensor, the uncorrected and corrected verdicts and all transcripts.
 
 ## 4. Category (하나 선택)
 
@@ -34,7 +35,7 @@ LLM coding agents, harness engineering, AES, ARIA, SEED, Boolean masking, leakag
 
 ## 7. PDF
 
-`paper/draft.pdf` (A4, 18쪽, v0.7, 두 저자 이메일이 첫 페이지에 있음). 저장소의 같은 경로에도 있다.
+`paper/lncs/main.pdf` (LNCS 판형, 27쪽, v0.8, 세 저자 이메일이 첫 페이지에 있음). 저장소의 같은 경로에도 있다.
 
 ## 8. Additional notes (선택, 공개됨) - 넣고 싶으면
 
@@ -58,7 +59,7 @@ Code, harness, oracle, leakage sensor and all per-session results: https://githu
 
 - 편집자 검토(보통 며칠). 수락 메일에 **비밀번호**가 온다. 이것이 수정·출판정보 추가·철회의
   유일한 수단이므로 보관할 것(연구실 공용 기록에 남겨 두면 후속 연구자가 수정판을 올릴 수 있다).
-- 수락되면 `paper/draft.md`의 draft note 주석을 지우고 ePrint 번호(예: 2026/xxxx)를 README에 적는다.
+- 수락되면 ePrint 번호(예: 2026/xxxx)를 README에 적는다.
 
 ---
 

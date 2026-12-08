@@ -1,0 +1,81 @@
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../}{./}}
+
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,
+  frame=none,xleftmargin=1em,language=C,commentstyle=\itshape\color{black!60}}
+
+\newcommand{\Hz}{\textsf{H0}}
+\newcommand{\Ho}{\textsf{H1}}
+\newcommand{\Ht}{\textsf{H2}}
+\newcommand{\Hth}{\textsf{H3}}
+\newcommand{\Hf}{\textsf{H4}}
+\newcommand{\Hb}{\textsf{H4-blind}}
+\newcommand{\abst}{\lvert t\rvert}
+
+\begin{document}
+
+\title{Does the Harness Matter?\\ Sensor Layers for LLM Coding Agents Implementing AES, ARIA and SEED}
+\titlerunning{Sensor Layers for LLM Coding Agents Implementing Block Ciphers}
+
+\author{Uijae Kim\inst{1} \and Siwoo Eom\inst{1} \and Hwajeong Seo\inst{1}\thanks{Corresponding author.}}
+\authorrunning{U. Kim et al.}
+\institute{Hansung University, Seoul, Republic of Korea\\
+\email{chrisvt424@gmail.com}, \email{shuraatum@gmail.com}, \email{hwajeong84@gmail.com}}
+
+\maketitle
+
+\begin{abstract}
+Coding agents do not work from a prompt alone: they work inside a \emph{harness} of
+files, build targets and tools that the operator places in the working directory. We ask
+how much of the quality of agent-written cryptographic code comes from that harness
+rather than from the model. We define harness levels that differ only in the
+\emph{sensors} the agent can run---a compiler, a known-answer test, a throughput
+benchmark and a first-order leakage test---while every guide text the agent reads stays
+identical except for the one line that names the sensor. Three model tiers of one agent
+product implement AES, ARIA and SEED as portable C, as AVX2 code and as first-order
+Boolean-masked code, in 419 isolated sessions graded by an oracle outside the agent's
+container. Correctness is at the ceiling for every model as soon as the agent has tool
+access, and tool access lets the cheapest model match the most expensive one at one
+twelfth of the cost. A benchmark whose only threshold the agents already clear does not
+move throughput, while model tier moves it by a factor of two. The leakage test is the
+one sensor that sees what the correctness oracle cannot: two of 45 masked implementations
+written with a known-answer test alone pass every vector, including 1600 random-mask
+checks, yet leak at first order through classical masking errors, and the same error
+recurs in a later session of the same model, where the test reports it on its first run
+and the agent repairs it in one edit. The sensor-versus-no-sensor contrast, 2 of 45
+against 0 of 45, is not significant at five repetitions per cell. Auditing the sensor
+mattered as much as the experiment: half of its leak reports were artefacts of a
+per-instruction test applied to traces of varying length, its sub-threshold statistics
+depend on the randomised address layout, and compiled at \texttt{-O2} instead of the
+\texttt{-O0} it graded, about half of the implementations in every arm leak. We release
+the harness, the oracle, the sensor, the uncorrected and corrected verdicts and all
+transcripts.
+\keywords{LLM coding agents \and harness engineering \and block ciphers \and Boolean masking \and leakage assessment}
+\end{abstract}
+
+\input{sec1-intro}
+\input{sec2-background}
+\input{sec3-harness}
+\input{sec4-setup}
+\input{sec5-results}
+\input{sec6-discussion}
+
+\bibliographystyle{splncs04}
+\bibliography{refs}
+
+\appendix
+\input{appendix}
+
+\end{document}
