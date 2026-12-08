@@ -917,7 +917,7 @@ without a human in the loop are logged in `results/decisions.md`; gate verdicts 
 `results/results.csv` (one row per session, frozen header) and `runs/<block>/<id>/`
 (transcript, snapshots, `result.json`). The `runs/` tree is not tracked in git; it is
 distributed as the release asset `runs-v0.7a.tar.gz` (<https://github.com/Uisha-J/llm-crypto-harness/releases/tag/v0.7a>, SHA-256
-`FB9DB2CFC9E0393DC42E2C64930E71E6416D7FE29F312BC958C7122C72BFEDB`) with each run's `home/` directory (the agent's
+`FB9DB2CFC9E0393DC42E2C64930E71E6416D7FE29F312BC958C7122C72BBFEDB`) with each run's `home/` directory (the agent's
 Claude Code configuration) excluded. Besides the 419 graded sessions and 11 pilots it holds
 two unanalysed probe directories, both logged in `results/decisions.md`: an E1 H0 pilot run
 before the H0 protocol was fixed, and a single Fable 5.2 session on the masked target.

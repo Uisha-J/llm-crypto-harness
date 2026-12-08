@@ -12,10 +12,10 @@ output comes back as ordinary command output and the agent decides what to do wi
 The loop ends when the agent declares the stop condition met or the turn budget is spent.
 Grading happens afterwards, outside the container, with the operator's own copies of the
 test, benchmark and leakage programs: the agent's copies are compared against them and
-never executed for grading. At the blind level the leakage sensor is not even present in
-the directory; a request is passed to a tester outside the container and the report is
-written back, so the agent sees the same text as at the readable level but cannot read
-the method.
+never executed for grading. At the blind level the leakage target still exists but the
+sensor's implementation is not in the directory; the target passes a request to a tester
+outside the container and the report is written back, so the agent sees the same text as
+at the readable level but cannot read the method.
 
 \begin{figure}[t]
 \centering
@@ -105,8 +105,9 @@ loop: a model that can compile can also run its own experiments in the shell.
 program and a generated vector file. AES uses the standard algorithm-validation vectors
 and the FIPS-197 appendices~\cite{fips197} (285 blocks); ARIA uses the RFC~5794 vectors
 plus 288 vectors generated with OpenSSL as an independent oracle; SEED uses the RFC~4269
-vectors plus 288 vectors from a second, OpenSSL-backed implementation. Two independent
-sources per cipher guard against a shared mistake in our own reference. Round keys are
+vectors plus 288 vectors from a second, OpenSSL-backed implementation. For the two
+ciphers with few published vectors, a second source independent of our own reference
+guards against a shared mistake. Round keys are
 part of the interface, so key expansion is graded byte for byte. The output verbosity is
 a parameter: pass/fail only, a per-vector summary (the default), or the failing vectors
 with intermediate values. For the masked target the test adds \emph{random-mask checks}:
@@ -153,7 +154,8 @@ plaintext. The leakage target
 The choices follow Sect.~\ref{sec:tvla}: Hamming weight of the written value is the
 simplest leakage model; \texttt{-O0} keeps the correspondence between source and
 instruction stream, so that the report can name a source line; two sets with the same
-sign control false positives over $10^5$--$10^7$ instruction positions; and the timing
+sign control false positives over the tens of thousands to tens of millions of
+instruction positions of a trace; and the timing
 flag is the instruction-count analogue of a constant-time test. On its self-test the
 sensor reports maximum $\abst$ of 3.3--3.9 for a reference masked AES and 31--118 (with
 a timing leak) for the unmasked references wrapped in the masked signature. It runs in
@@ -163,7 +165,7 @@ a timing leak) for the unmasked references wrapped in the masked signature. It r
 sees the fourteen general-purpose registers only: not SIMD registers, not operations
 whose destination is memory, not calls into the C library, and not register-to-register
 transitions (Hamming distance), on which real software masking is known to
-fail~\cite{balasch2014,rosita}. Key-schedule leakage is out of scope by the interface, as
+fail~\cite{balasch2014,elmo,rosita}. Key-schedule leakage is out of scope by the interface, as
 is cache behaviour; a register write that forms a table address is recorded like any
 other write, which, as Sect.~\ref{sec:repeat} shows, makes the statistics depend on the
 address layout. The per-instruction-index test assumes that every trace executes the same

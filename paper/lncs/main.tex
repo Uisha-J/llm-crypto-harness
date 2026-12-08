@@ -56,8 +56,9 @@ checks, yet leak at first order through classical masking errors, and the same e
 recurs in a later session of the same model, where the test reports it on its first run
 and the agent repairs it in one edit. The sensor-versus-no-sensor contrast, 2 of 45
 against 0 of 45, is not significant at five repetitions per cell. Auditing the sensor
-mattered as much as the experiment: half of its leak reports were artefacts of a
-per-instruction test applied to traces of varying length, its sub-threshold statistics
+mattered as much as the experiment: half of its leak reports were artefacts of two
+defects, a per-instruction test applied to traces of varying length and a timing flag
+that fires by chance on a rare data-independent branch; its sub-threshold statistics
 depend on the randomised address layout, and compiled at \texttt{-O2} instead of the
 \texttt{-O0} it graded, about half of the implementations in every arm leak. We release
 the harness, the oracle, the sensor, the uncorrected and corrected verdicts and all

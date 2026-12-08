@@ -11,7 +11,8 @@ in shuffled order, sequentially, on one workstation.
 \begin{table}[t]
 \centering
 \caption{Experimental blocks. 419 graded sessions; eleven pilot sessions (one per block
-and condition) checked the pipeline and are excluded from every count. One Sonnet/ARIA
+and condition) checked the pipeline and are excluded from every count unless stated;
+counts of 430 include them. One Sonnet/ARIA
 cell at \Ht\ is shared between E1 (five seeds) and E4 (five further seeds).}
 \label{tab:blocks}
 \footnotesize
@@ -29,8 +30,8 @@ E5 & masked & \Hb\ & $1 \times 3 \times 3$ & 5 & 45 \\
 \end{table}
 
 \paragraph{Blocks and gates.} Table~\ref{tab:blocks} lists the five blocks. They were run
-in the order E1, E4, E2, E3, E5, with a gate between consecutive blocks written into the
-design document before the block it governs and evaluated by script. One gate was
+in the order E1, E4, E2, E3, E5, with gates written into the design document before the
+block they govern and evaluated by script. One gate was
 adaptive: it raised the number of seeds for ARIA and SEED from five to seven after AES
 turned out to be at the ceiling for all three models without tools. The others confirmed
 that a harness effect existed before the throughput block, kept the cheapest model in the

@@ -513,3 +513,29 @@ reporting rules are fixed here first so that the numbers cannot steer how they a
   author. Romanisation of the name to be confirmed by the author.
 - Build: Docker image `llncs-build` (pandoc/latex + tlmgr llncs, aliascnt), `latexmk -pdf main.tex`.
   draft.md / draft.pdf (v0.7a) are kept unchanged as the record of the report-style version.
+
+## 2026-12-08 - Double check of v0.8: release digest was quoted one character short
+
+- The SHA-256 of runs-v0.7a.tar.gz quoted in README, draft.md, draft-ko.md, the v0.7a release notes and
+  the LNCS appendix had 63 hex characters: "...58C7122C72BFEDB". The archive on disk and the asset
+  downloaded back from the GitHub release both hash to
+  FB9DB2CFC9E0393DC42E2C64930E71E6416D7FE29F312BC958C7122C72BBFEDB (64 characters; "72BBFEDB", one B
+  was dropped when the value was copied). The asset itself is unchanged; the five quotations and the
+  release notes were corrected. The untracked helper script that produced the release still carries the
+  short value and is not part of the repository.
+- Cross-check of the LNCS text against draft.md v0.7a: every number in the LaTeX body occurs in draft.md
+  (the only new figures are the cost sum, USD 103 and 13 h, and TikZ coordinates); cross-references
+  and citations all resolve; an independent reviewer pass over the eight LaTeX files is recorded below
+  if it found anything.
+- Independent reviewer pass (fresh agent, LaTeX vs draft.md): all numbers match; 15 wording and
+  reference items, all applied: abstract now names both sensor defects (trace length and the timing
+  flag); the blind level keeps the leakage target and hides only the implementation; "two independent
+  sources per cipher" narrowed to ARIA and SEED; false-positive control phrased over "tens of thousands
+  to tens of millions" of positions; transition-leakage claim cites ELMO as well as Balasch et al. and
+  ROSITA; gates no longer described as "between consecutive blocks"; pilots "excluded unless stated,
+  430 counts include them"; "disagree in sign" reverted to "disagree" (result.json stores no per-set
+  sign); ciphers "used here with 128-bit keys"; sensor runs "in under a minute"; reference verification
+  is against the test-vector sets, not OpenSSL; Agentless cited as FSE 2025 + arXiv (unverified DOI
+  removed); RFC 5794 and 4269 authors reverted to the RFC Editor's initials (the Datatracker's full
+  names differ from the earlier expansion). Compiler flag statement ("warnings enabled") verified
+  against the harness Makefiles (-Wall) and kept.

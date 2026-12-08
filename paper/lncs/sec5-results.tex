@@ -212,7 +212,7 @@ constant-length. We count them as sensor false positives. The \Hb\ candidate kee
 variable-length trace after the patch: its column mixing multiplies by a bit-serial
 $\mathrm{GF}(2^8)$ product whose loop runs over the bits of a share, so the instruction
 count depends on share values in every round. Its ``clean'' verdict (maxima 5.3/5.5 in
-decryption, below threshold only because the two sets disagree in sign) is therefore
+decryption, below threshold only because the two sets disagree) is therefore
 \emph{not assessable} rather than clean. The remaining maxima after patching (4.4--4.8 in
 one set) sit at the threshold, which is roughly where a two-set rule at 4.5 should put
 noise maxima over $10^6$ strongly correlated positions; we do not read them as leaks.

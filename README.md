@@ -19,7 +19,7 @@ sessions (E1-E5) in `results/results.csv`;
 per-session transcripts and snapshots (`runs/`, ~0.6 GB uncompressed) are not tracked in git;
 they are published as the release asset `runs-v0.7a.tar.gz` at
 <https://github.com/Uisha-J/llm-crypto-harness/releases/tag/v0.7a>
-(SHA-256 `FB9DB2CFC9E0393DC42E2C64930E71E6416D7FE29F312BC958C7122C72BFEDB`). The archive holds 432 run directories: the 419 graded
+(SHA-256 `FB9DB2CFC9E0393DC42E2C64930E71E6416D7FE29F312BC958C7122C72BBFEDB`). The archive holds 432 run directories: the 419 graded
 sessions, the 11 pilots, and two unanalysed probes kept for the record
 (`E1/S0-E1-H0-haiku-aes-plain-0`, run before the H0 protocol was fixed, and
 `E3/S0-E3-H2-fable-aes-masked-0`, a one-session Fable 5.2 probe; see `results/decisions.md`).
