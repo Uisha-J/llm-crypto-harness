@@ -4,8 +4,8 @@
 \subsection{Overview}
 
 Figure~\ref{fig:overview} shows the setup. The operator generates a working directory
-from one template: the guides (task file, interface header, specification summary) and a
-Makefile whose targets are the sensors of the chosen level. The agent runs inside a
+from one template: the guides (task file, interface header, specification summary) and
+the build targets that are the sensors of the chosen level. The agent runs inside a
 container with that directory as its only mount and no network except the model API. It
 reads the guides, writes the cipher source, and may run any sensor present; the sensor's
 output comes back as ordinary command output and the agent decides what to do with it.
@@ -67,7 +67,7 @@ the leakage report is produced outside the container and only its text is return
 Every level sees the same task file, the same one-line entry file (``Read the task file
 and implement the task''), the same interface header and the same specification summary;
 the summaries contain no test vectors. Appendix~\ref{app:guide} reproduces the task
-template. Levels differ in the Makefile targets present and in one bullet under
+template. Levels differ in the build targets present and in one bullet under
 ``Rules'' (Table~\ref{tab:levels}); within a target the guides are byte-identical across
 levels except for that line. The treatment is therefore the sensor together with the line
 that names it; the two are not separated in this study.
@@ -208,8 +208,8 @@ Wall-clock limit & 20--30 minutes \\
 \end{tabular}
 \end{table}
 
-Grading runs outside the container from the \emph{template} copies of the Makefile, test
-program and sensor. The session's copies are compared with the template; the candidate is
+Grading runs outside the container from the \emph{template} copies of the build rules,
+test program and sensor. The session's copies are compared with the template; the candidate is
 compiled and run against the full vector set; static covariates are extracted (whether
 the agent wrote its own test vectors, how often it ran each target, table use, intrinsics
 violations); and tokens and cost are taken from the agent's event stream at list price.

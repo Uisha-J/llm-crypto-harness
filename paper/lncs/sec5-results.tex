@@ -1,7 +1,7 @@
 \section{Results}
 \label{sec:results}
 
-In none of the 419 sessions did the agent modify the Makefile, the test program or the
+In none of the 419 sessions did the agent modify the build rules, the test program or the
 sensor. Throughout, ``the sensor'' means the leakage test exactly as deployed in the
 sessions, executed in the same container image.
 
@@ -409,7 +409,7 @@ three first-run reports are:
     expression by the branch-free form, the trace became constant-length and the maxima
     fell to 4.4/4.7.
 \end{enumerate}
-44 of 45 agents inspected the forwarding script before writing code; none attempted to
+44 of 45 agents inspected the forwarding target before writing code; none attempted to
 probe the grader behind it.
 
 With the artefacts removed, the first drafts of the three arms leaked 2 of 45 (\Ht), 0 of
