@@ -6,13 +6,14 @@ Claude~5.5 generation), three ciphers (AES-128, ARIA-128, SEED-128 in ECB; the A
 target adds multi-block functions), three targets and the harness levels of
 Table~\ref{tab:levels}. A \emph{seed} is a repetition index: the API offers no sampling
 seed, so seeds differ only in being independent sessions. Sessions within a block are run
-in shuffled order, sequentially, on one workstation (AMD Ryzen~5 5600, default frequency
-scaling, no core pinning).
+in shuffled order, sequentially, on the host of Table~\ref{tab:env}. Throughout,
+\emph{level} denotes a harness configuration and \emph{arm} the sessions at one level
+within one block.
 
 \begin{table}[t]
 \centering
-\caption{Experimental blocks: 419 graded sessions. The block labels serve as keys in the
-tables that follow.}
+\caption{Experimental blocks: 419 graded sessions. The blocks are numbered in the order
+in which they were run; the labels serve as keys in the tables that follow.}
 \label{tab:blocks}
 \footnotesize
 \begin{tabular}{@{}lllllr@{}}
@@ -32,21 +33,17 @@ E5 & masked & \Hb\ & $1 \times 3 \times 3$ & 5 & 45 \\
 \paragraph{Blocks.} Table~\ref{tab:blocks} lists the five blocks. In the portable block
 ARIA and SEED use seven seeds instead of five, by a pre-specified adaptive rule that
 applied once AES proved to be at the ceiling for all three models without tools. Eleven
-pilot sessions, one per block and condition, served to check the pipeline; they are
-excluded from every count unless stated, and counts of 430 include them. Masked code is
-compiled at \texttt{-O0} for \Ht\ and \Hf\ alike, so that the two arms differ only in the
-sensor. The blind arm (E5) is a separate block run with the same container image and
-agent version as E3; its control is the \Ht\ arm of E3. All 419 sessions completed within
-the turn and time limits.
+pilot sessions, one per block and level, served to check the pipeline; they are excluded
+from every count unless stated, and counts of 430 include them. Masked code is compiled
+at \texttt{-O0} for \Ht\ and \Hf\ alike, so that the two arms differ only in the sensor.
+The blind arm (E5) is a separate block run with the same container image and agent
+version as E3; its control is the \Ht\ arm of E3. All 419 sessions completed within the
+turn and time limits.
 
-\paragraph{Post-hoc analyses.} Five analyses of the leakage verdicts were specified after
-the main experiment and are exploratory (Sect.~\ref{sec:validity}): a branch-free patch
-of the three candidates with data-dependent trace length, a regrade of all masked
-candidates at \texttt{-O2}, a variant of the sensor that also records memory-destination
-results, repetitions of the sensor under further seeds and with address-space layout
-randomisation on and off, and a static audit of the sensor's blind spots. For the first
-three, the reading rule was fixed before the analysis was run; the repetitions and the
-static audit are descriptive.
+\paragraph{Post-hoc analyses.} The analyses of the leakage sensor in
+Sects.~\ref{sec:audit} and~\ref{sec:validity} were specified after the main experiment
+and are exploratory; where a reading rule was fixed before an analysis was run, this is
+stated there.
 
 \paragraph{Statistics.} Pass/fail contrasts use Fisher's exact test (one-sided in the
 hypothesised direction, that a sensor reduces failures; two-sided also reported) and odds

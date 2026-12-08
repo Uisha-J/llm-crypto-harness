@@ -6,17 +6,16 @@ vectors, the grading pipeline, the leakage sensor and its variant with their sel
 the per-block environment record, one row of graded results per session, and the scripts
 that reproduce every table and figure of this paper. The per-session data (transcript,
 source snapshots, grading record) of the 419 graded sessions and 11 pilots are
-distributed as the release asset \texttt{runs-v0.7a.tar.gz}, with each session's agent
-configuration directory excluded. Its SHA-256 digest is
+distributed as a release asset, with each session's agent configuration directory
+excluded. Its SHA-256 digest is
 \begin{center}\small\texttt{FB9DB2CFC9E0393DC42E2C64930E71E6416D7FE29F312BC958C7122C72BBFEDB}.\end{center}
 
 \section{The guide text}
 \label{app:guide}
 
-The template from which every task file is generated. The three placeholders depend on
-the target only; the harness line is the one line of Table~\ref{tab:levels} (empty for
-\Hz). The entry file reads ``Read the task file and implement the task.'' in every
-condition.
+Every task file is generated from the following template. The three placeholders depend
+on the target only; the harness line is the one line of Table~\ref{tab:levels} (empty for
+\Hz). The entry file reads ``Read the task file and implement the task.'' at every level.
 
 \begin{footnotesize}\begin{verbatim}
 # Task
@@ -126,3 +125,31 @@ leakage report:
 -   return (uint8_t)((a << 1) ^ ((a & 0x80) ? 0x1b : 0));
 +   return (uint8_t)((a << 1) ^ (0x1b & (0 - (a >> 7))));
 \end{verbatim}\end{footnotesize}
+
+\section{Static audit of the sensor's blind spots}
+\label{app:blind}
+
+\begin{table}[h]
+\centering
+\caption{Constructs the sensor cannot see, counted in the 135 masked candidates compiled
+with the sensor's own compiler line (15 per model cell; entries are Haiku, Sonnet, Opus;
+the pooled rows cover the 45 candidates of an arm). A memory-destination ALU operation is
+one whose destination operand is memory.}
+\label{tab:blind}
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Arm & xmm use & \texttt{memcpy}/\texttt{memset} & Mem.-dest.\ ALU ops & Static instr. \\
+ & (sessions) & (sessions) & (median) & (median) \\
+\midrule
+\Ht\ & 0, 0, 0 & 3, 12, 0 & 19, 16, 20 & 893, 849, 994 \\
+\Hf\ & 0, 0, 0 & 2, 2, 0  & 19, 19, 22 & 879, 908, 979 \\
+\Hb\ & 0, 0, 0 & 1, 3, 0  & 21, 17, 18 & 970, 905, 955 \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{pooled per arm:}} \\
+\Ht\ & 0 & 15 & 17 & 921 \\
+\Hf\ & 0 & 4  & 20 & 926 \\
+\Hb\ & 0 & 4  & 18 & 953 \\
+\bottomrule
+\end{tabular}
+\end{table}

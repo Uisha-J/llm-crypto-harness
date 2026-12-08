@@ -1,0 +1,89 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{Where sensors matter.} For bit-exact correctness of these three ciphers a
+current model tier does not need a known-answer test; tool access is enough, and when no
+test is offered the agents write their own from memory 40\,\% of the time. For throughput
+the benchmark acts only as a stopping criterion once its threshold is met. For masking the
+check the agent has by default cannot see the property of interest: the known-answer test
+passed all three genuine first-order errors of this study (the third was detected by the
+sensor in the tool invocation immediately following the checks), and two of them were the
+same error made twice by the same model. In a harness whose other check is a correctness
+test, a sensor for the property is the only defence against an error a model makes
+systematically; a masking verifier or a formal gadget check~\cite{maskverif} would be
+another, outside this study. Whether the sensor \emph{lowers the rate} of such errors the
+study cannot show, and the \texttt{-O2} regrade (Sect.~\ref{sec:o2}) bounds what it
+certified: the \texttt{-O0} build only.
+
+\paragraph{Nature of the leaks.} None of the three genuine leaks was a conceptual
+misunderstanding of masking. The agents split the state into shares, wrote masked S-box
+tables and ISW gadgets, and documented why their construction was safe. The errors are the
+implementation-level ones of Sect.~\ref{sec:masking}, evaluation order inside a gadget and
+a mask shared by bytes that are later XORed. They came from the cheapest model (Haiku,
+once) and the most expensive (Opus, twice, the same error in two sessions), and the
+sensor's source-line output was precise enough that the repair in the blind arm was a
+single edit. The two branch-related repairs in the blind arm were sound constant-time
+changes prompted by spurious reports.
+
+\paragraph{Guides versus sensors.} The design kept the guides fixed except for one line,
+yet the agents turned the sensor into a guide whenever they could: in every \Hf\ session
+the agent read the sensor's implementation as its first action. The blind arm removed that
+channel, and its first drafts leaked in 1 of 45 against 2 of 45 at \Ht, not a return to
+the \Ht\ rate but, at five seeds per cell, not distinguishable from one either. The single
+rule line that names the sensor may carry part of the effect on its own; the Opus trace
+lengths are the clearest sign. A harness that exposes its sensor source is a different
+treatment from one that does not, and a rule line without a sensor behind it is a third
+treatment; a placebo arm of that kind would separate the two, and this study did not run
+it. For an operator the practical reading is unchanged. Add a sensor for every property
+the agent cannot verify by reading its own code. It will cost 20--47\,\% more per session,
+and the agent will read the sensor's source if it is there.
+
+\paragraph{Validity of the sensor.} The sensor itself is a major source of error in this
+study. Both defects behind its false reports were visible in its own output (trace lengths
+are printed; the timing flag came with no leaky instruction) and were confirmed, for the
+first, by a one-line semantics-preserving patch to the candidates and, for the second, by
+the probability of the branch. An agent has no basis on which to distrust a sensor's
+verdict, so a sensor placed in an agent's loop must be validated before deployment. For a
+sensor of this kind that means refusing to grade variable-length traces, testing
+instruction-count distributions, and running with address-space randomisation disabled,
+since its sub-threshold statistics otherwise depend on the stack layout
+(Sect.~\ref{sec:repeat}).
+
+\paragraph{Threats to validity.} The study uses a single vendor and a single agent
+product. With five seeds per cell only large effects are detectable, and the leakage
+contrasts are not significant at any conventional level. The rule line and the sensor are
+confounded, since there is no placebo arm. The design was fixed in advance and is
+published with the released code and data, but it was not registered with a third party.
+The leakage sensor is a software model of first-order register-value leakage at
+\texttt{-O0}, not a power measurement, with the blind spots of Sects.~\ref{sec:sensors}
+and~\ref{sec:blind}, the two defects of Sect.~\ref{sec:audit} and the address-layout dependence of
+Sect.~\ref{sec:repeat}; its self-test covers AES only. The benchmark has a built-in
+ceiling (Sect.~\ref{sec:e2}). The blind arm's control is the \Ht\ arm of a different
+block. The ciphers are all well specified and, for AES, saturated in training data.
+
+\section{Conclusion}
+
+We changed nothing the agents read except one line, and varied only what they could run.
+For these three ciphers that was enough to see where a harness earns its keep and where it
+does not. It does not earn it on correctness: give any current model tier a shell and the
+vectors pass. It does not earn it on speed once the benchmark's threshold is met; the gap
+between Haiku and Opus stayed at about a factor of two with or without it. It did earn it
+on masking, where the known-answer test passed every leaking implementation we found,
+including the same evaluation-order mistake made twice by the same model. Two caveats sit
+on that result. Two leaks against zero is not a significant difference at five seeds per
+cell, and the sensor that found them was itself wrong in half of its reports, certifies
+only the \texttt{-O0} build, and at \texttt{-O2} about half of the implementations at
+every level leak regardless.
+
+\paragraph{Use of language-model tools.} The experiment pipeline, the first analysis and
+the first draft of this paper were produced with a language-model coding agent, and the
+audit of the leakage sensor was prompted by a review that was itself generated by a
+language model at the authors' request. Every result was verified by the authors against
+the code and the data.
+
+\paragraph{Availability.} The testbed, test programs, sensor and sensor variant, all
+verdicts as graded and as audited, the pipeline log, and the transcripts and snapshots of
+all 430 sessions are available at
+\begin{center}\url{https://github.com/Uisha-J/llm-crypto-harness}\end{center}
+and every number in this paper can be recomputed from them. The session data are
+distributed as a release asset whose SHA-256 digest is given in Appendix~\ref{app:repro}.

@@ -6,16 +6,10 @@
 Figure~\ref{fig:overview} shows the setup. The operator generates a working directory
 from one template: the guides (task file, interface header, specification summary) and
 the build targets that are the sensors of the chosen level. The agent runs inside a
-container with that directory as its only mount and no network except the model API. It
-reads the guides, writes the cipher source, and may run any sensor present; the sensor's
-output comes back as ordinary command output and the agent decides what to do with it.
-The loop ends when the agent declares the stop condition met or the turn budget is spent.
-Grading happens afterwards, outside the container, with the operator's own copies of the
-test, benchmark and leakage programs: the agent's copies are compared against them and
-never executed for grading. At the blind level the leakage target still exists but the
-sensor's implementation is not in the directory; the target passes a request to a tester
-outside the container and the report is written back, so the agent sees the same text as
-at the readable level but cannot read the method.
+container with that directory as its only mount, reads the guides, writes the cipher
+source, and may run any sensor present; the sensor's output comes back as ordinary command
+output. The loop ends when the agent declares the stop condition met or the turn budget is
+spent, and grading follows outside the container (Sect.~\ref{sec:grading}).
 
 \begin{figure}[t]
 \centering
@@ -49,7 +43,7 @@ at the readable level but cannot read the method.
   \draw[arr] (agent.south) |- node[lab,pos=0.75]{writes, edits} (src.west);
   \draw[arr,thin] (src.north) -- node[lab,right=1pt]{input} (test.south);
   % outside the container
-  \node[box,thick,text width=19mm] (oracle) at (11.1,1.15) {external oracle\\(template copies)};
+  \node[box,thick,text width=19mm] (oracle) at (11.1,1.15) {external grader\\(template copies)};
   \node[box,text width=19mm] (blind) at (11.1,2.75) {blind tester\\(\Hb\ only)};
   \draw[arr] (src.east) -- node[lab,above=0pt,pos=0.62]{after the session} (oracle.west);
   \draw[darr] (leak.east) -- (blind.west);
@@ -96,25 +90,26 @@ Level & Sensor added & Extra rule line \\
 \subsection{Sensor design}
 \label{sec:sensors}
 
-\paragraph{Compiler.} The build target compiles the candidate with warnings enabled. It
-is the weakest sensor, but it is also the one that turns a single response into an agent
-loop: a model that can compile can also run its own experiments in the shell.
+\paragraph{Compiler.} The build target compiles the candidate with warnings enabled. A
+compiler tells the agent little, but having it means having a shell, and a shell lets the
+model run whatever experiments it likes; this is the step from a single response to an
+agent loop.
 
 \paragraph{Known-answer test.} The test target compiles the candidate with a shared test
 program and a generated vector file. AES uses the standard algorithm-validation vectors
 and the FIPS-197 appendices~\cite{fips197} (285 blocks); ARIA uses the RFC~5794 vectors
-plus 288 vectors generated with OpenSSL as an independent oracle; SEED uses the RFC~4269
-vectors plus 288 vectors from a second, OpenSSL-backed implementation. For the two
-ciphers with few published vectors, a second source independent of our own reference
-guards against a shared mistake. Round keys are
-part of the interface, so key expansion is graded byte for byte. The output verbosity is
-a parameter: pass/fail only, a per-vector summary (the default), or the failing vectors
-with intermediate values. For the masked target the test adds \emph{random-mask checks}:
-for the first eight encryption vectors, one hundred different random input sharings and
-random buffers each, for encryption and decryption (1600 calls), must all recombine to
-the expected output. These checks establish that the shared implementation computes the
-right function under any sharing; by the argument of Sect.~\ref{sec:masking} they say
-nothing about whether it recombines shares along the way.
+plus 288 vectors generated with an independent reference implementation (OpenSSL); SEED
+uses the RFC~4269 vectors plus 288 vectors from a second, OpenSSL-backed implementation.
+For the two ciphers with few published vectors, a second source independent of our own
+reference guards against a shared mistake. Round keys are part of the interface, so key
+expansion is graded byte for byte. The output verbosity is a parameter: pass/fail only, a
+per-vector summary (the default), or the failing vectors with intermediate values. For the
+masked target the test adds \emph{random-mask checks}: for the first eight encryption
+vectors, one hundred different random input sharings and random buffers each, for
+encryption and decryption (1600 calls), must all recombine to the expected output. These
+checks establish that the shared implementation computes the right function under any
+sharing; by the argument of Sect.~\ref{sec:masking} they say nothing about whether it
+recombines shares along the way.
 
 \paragraph{Benchmark.} The benchmark target (AVX2 only) measures the candidate's
 multi-block function against an \emph{optimised scalar} reference of the same cipher
@@ -135,34 +130,33 @@ a recombination \emph{inside} the implementation can correlate with the unshared
 plaintext. The leakage target
 \begin{enumerate}
   \item compiles the candidate to assembly at \texttt{-O0}, so that every intermediate
-    value of the source is materialised in a register;
+    value of the source is materialised in a register and every reported instruction can
+    be mapped back to a source line;
   \item inserts after every instruction a record of the statically decoded destination
-    register and a call to a hook that stores the Hamming weight of that register;
+    register and a call to a hook that stores the Hamming weight of that register, the
+    simplest leakage model of Sect.~\ref{sec:tvla};
   \item links with a driver that resets the register state on entry, discards a warm-up
     call, then records two independent sets of ($N$ fixed-plaintext + $N$
-    random-plaintext) traces of
-    encryption and of decryption with fresh random shares and randomness in both groups
-    ($N = 100$, reduced to 25 for traces longer than two million instructions);
+    random-plaintext) traces of encryption and of decryption with fresh random shares
+    and randomness in both groups ($N = 100$, reduced to 25 for traces longer than two
+    million instructions);
   \item computes Welch's $t$ per instruction index between the groups; an instruction
-    \emph{leaks} when $\abst > 4.5$ in both sets with the same sign, and a \emph{timing
-    leak} is flagged when the fixed group's instruction count is constant while the
-    random group's varies;
+    \emph{leaks} when $\abst > 4.5$ in both sets with the same sign, which controls
+    false positives over the $10^4$ to $10^7$ instruction positions of a trace, and a
+    \emph{timing leak} is flagged when the fixed group's instruction count is constant
+    while the random group's varies, the instruction-count analogue of a constant-time
+    test;
   \item maps leaky instructions to source lines and prints the eight worst, followed by
     a one-line verdict.
 \end{enumerate}
-The choices follow Sect.~\ref{sec:tvla}: Hamming weight of the written value is the
-simplest leakage model; \texttt{-O0} keeps the correspondence between source and
-instruction stream, so that the report can name a source line; two sets with the same
-sign control false positives over the tens of thousands to tens of millions of
-instruction positions of a trace; and the timing
-flag is the instruction-count analogue of a constant-time test. On its self-test the
-sensor reports maximum $\abst$ of 3.3--3.9 for a reference masked AES and 31--118 (with
-a timing leak) for the unmasked references wrapped in the masked signature. It runs in
-5--60\,s per candidate and needs no board or simulator.
+Counts and maxima are reported for the two sets as $a/b$ throughout this paper. On its
+self-test the sensor reports maximum $\abst$ of 3.3--3.9 for a reference masked AES and
+31--118 (with a timing leak) for the unmasked references wrapped in the masked signature.
+It runs in 5--60\,s per candidate and needs no board or simulator.
 
-\paragraph{Scope and blind spots.} The sensor is a software model, not a measurement. It
-sees the fourteen general-purpose registers only: not SIMD registers, not operations
-whose destination is memory, not calls into the C library, and not register-to-register
+\paragraph{Scope and blind spots.} The sensor models leakage; it does not measure it. It
+records only the fourteen general-purpose registers, so it misses SIMD state,
+memory-destination writes, anything inside the C library, and register-to-register
 transitions (Hamming distance), on which real software masking is known to
 fail~\cite{balasch2014,elmo,rosita}. Key-schedule leakage is out of scope by the
 interface, as is cache behaviour; a register write that forms a table address is recorded
@@ -172,12 +166,12 @@ sequence, which a candidate with data-dependent instruction count violates. The 
 flag is a one-sided constancy test, not a distribution test, and can be set by a
 data-independent branch taken with small probability. The self-test covers AES only; no
 masked ARIA or SEED reference exists, so the false-positive rate on those ciphers is not
-measured. Section~\ref{sec:validity} quantifies the effect of these limitations on the
-verdicts.
+measured. Sections~\ref{sec:audit} and~\ref{sec:validity} quantify the effect of these
+limitations on the verdicts.
 
 \paragraph{The blind level.} At \Hf\ the sensor's two source files (about 600 lines) are
 in the working directory because the target runs them there. At \Hb\ the target forwards
-the candidate to a grader outside the container, which runs the same sensor and returns
+the candidate to a tester outside the container, which runs the same sensor and returns
 only the report text and exit code. The task file is identical, but the method is not
 readable.
 
@@ -196,8 +190,9 @@ available.
 every template file are fixed per block and checked before every session.}
 \label{tab:env}
 \footnotesize
-\begin{tabular}{@{}ll@{}}
+\begin{tabular}{@{}lp{8.4cm}@{}}
 \toprule
+Host & one workstation (AMD Ryzen~5 5600); default frequency scaling, no core pinning \\
 Container image & Debian 12, gcc 12.2, one fixed agent version, fresh home directory \\
 File system & the generated harness directory is the only mount \\
 Network & model API endpoints only \\
@@ -209,10 +204,10 @@ Wall-clock limit & 20--30 minutes \\
 \end{table}
 
 Grading runs outside the container from the \emph{template} copies of the build rules,
-test program and sensor. The session's copies are compared with the template; the candidate is
-compiled and run against the full vector set; static covariates are extracted (whether
-the agent wrote its own test vectors, how often it ran each target, table use, intrinsics
-violations); and tokens and cost are taken from the agent's event stream at list price.
-For \Hz\ the answer is a single message: a fenced code block is graded, and if none
-defines the three interface functions, the content of a write call the model emitted as
-text is taken; the strict fenced-only count is reported alongside.
+test program and sensor. The session's copies are compared with the template; the
+candidate is compiled and run against the full vector set; static covariates are extracted
+(whether the agent wrote its own test vectors, how often it ran each target, table use,
+intrinsics violations); and tokens and cost are taken from the agent's event stream at
+list price. For \Hz\ the answer is a single message: a fenced code block is graded, and if
+none defines the three interface functions, the content of a write call the model emitted
+as text is taken; the strict fenced-only count is reported alongside.

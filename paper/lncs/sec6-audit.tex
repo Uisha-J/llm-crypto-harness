@@ -1,0 +1,121 @@
+\section{Audit of the leakage sensor}
+\label{sec:validity}
+
+The leakage sensor is the instrument on which RQ3 rests, and Sect.~\ref{sec:audit} has
+already shown that half of its leak reports were artefacts. This section examines the
+sensor itself, exactly as deployed in the sessions and executed in the same container
+image, in three further analyses: the repeatability of its statistics, the constructs it
+cannot see, and the optimisation level at which it grades. The reading rules for the
+memory-destination variant and the \texttt{-O2} regrade were fixed before those analyses
+were run; the repetitions and the static audit are descriptive. One limitation applies
+throughout: 8 of the 45 Haiku candidates were graded with $N = 25$ because their traces
+exceed two million instructions, which lowers the power for weak leaks in exactly the arm
+with the longest code.
+
+\subsection{Repeatability and the address layout}
+\label{sec:repeat}
+
+Across 10 further seeds and 10 repetitions at the original seed on the two patched \Ht\
+candidates (40 runs), no leaky point appears and every trace is constant-length;
+single-set maxima range from 4.1 to 5.7 and never coincide across the two sets. (The
+patched \Hb\ copy is likewise ``clean'' in 10 of 10 runs at new seeds, but variable-length
+in every one, so it stays not assessable.)
+
+Sub-threshold maxima are, however, not reproducible across processes even at a fixed
+seed. 30 runs at one seed on a non-leaking Opus/AES candidate with constant trace length
+give no leaky point every time but two distinct maxima in the second encryption set (3.31
+in 23 runs, 3.37--4.24 in the other 7), while 15 runs with address-space layout
+randomisation disabled are identical. Listing every instruction with $\abst > 3$
+identifies the run-dependent instructions as two \texttt{add}s in the candidate's masked
+table lookup that form the address of a stack-resident table from its base and a masked
+index. The hook records the Hamming weight of that address, and the carries from the
+randomised base make it a different function of the index in every process. The seed
+fixes the inputs and the masks, not the addresses, so sub-threshold maxima are
+reproducible only to about one unit of~$t$. No verdict changed in any repetition, but a
+verdict within one unit of the threshold in both sets carries that noise, and a sensor of
+this kind should run with address-space randomisation disabled so that its statistics are
+a function of the inputs alone.
+
+\subsection{Blind spots}
+\label{sec:blind}
+
+Table~\ref{tab:blind} (Appendix~\ref{app:blind}) counts, in the assembly the sensor
+instruments, the constructs it cannot see, for all 135 candidates. No candidate in any arm uses SIMD registers. The \Hf\
+and \Hb\ candidates call \texttt{memcpy}/\texttt{memset}, the only calls into
+uninstrumented code, less often than the \Ht\ candidates (4, 4 and 15 sessions). The
+static instruction count shows no detectable difference between arms (Mann--Whitney
+$p > 0.7$ for every pair), so the shorter \Hf\ traces come from loop structure (masked
+tables built once per call instead of once per byte), not from fewer instrumented
+instructions.
+
+The one qualification is the memory-destination ALU operations, which the hook does not
+record. They are rare everywhere (about 2\,\% of the static instructions) but slightly
+\emph{more} frequent at \Hf\ than at \Ht\ (Mann--Whitney $p = 0.03$ for the count, 0.04
+for the share), while \Hb\ is not distinguishable from \Ht\ ($p = 0.10$ and 0.16). A
+recombination compiled as a read-modify-write to the stack would be invisible to the
+sensor. A variant of the sensor that reads every memory-destination result back into a
+register and feeds it to the same hook closes this blind spot; on a positive control that
+recombines the shares only in a stack variable the deployed sensor reports no leakage
+(maximum $\abst$ 2.8) and the variant $\abst$ up to 23.9 at the memory destinations.
+Regraded with the variant, all 132 constant-length candidates reproduce the deployed
+verdicts exactly, including the two confirmed \Ht\ leaks; for the 3 variable-length
+candidates the extra hooks change the trace offsets and the counts are not comparable. No
+\Hf\ or \Hb\ candidate leaks through the blind spot: in those 90 candidates no
+memory-destination point reaches $\abst > 4.5$ in both sets with the same sign, the
+largest two-set score (the smaller of the two $\abst$ when the signs agree, else 0) being
+3.62 at \Hf\ and 3.39 at \Hb, against 3.72 among the constant-length \Ht\ candidates.
+Dynamically about 6\,\% of recorded register writes in every arm are memory-destination
+results, mostly loop counters. The static over-representation at \Hf\ is thus not a hidden
+recombination. Conversely, the 15 \Ht\ candidates that call
+\texttt{memcpy}/\texttt{memset} have a few uninstrumented instructions each; the calls
+move shares and masks without recombining them, so a hidden first-order leak there is not
+expected, but cannot be excluded.
+
+\subsection{Regrading at \texttt{-O2}}
+\label{sec:o2}
+
+Compilers are known to fold shares back together. Table~\ref{tab:o2} regrades all 135
+candidates with the identical sensor at \texttt{-O2}; the \texttt{-O0} verdict remains the
+primary endpoint because it is what the agents' sensor measured.
+
+\begin{table}[t]
+\centering
+\caption{The 135 masked candidates regraded at \texttt{-O2} (15 per cell; none
+timing-flag only; median instruction count 2.3 times lower than at \texttt{-O0}). Exactly
+one candidate has a variable-length trace at \texttt{-O2}, the \Hb\ Sonnet/AES candidate
+of Sect.~\ref{sec:audit}; its verdict (no leak) is likewise not assessable.}
+\label{tab:o2}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Arm & Leaking at \texttt{-O2} & AES / ARIA / SEED & Haiku / Sonnet / Opus \\
+\midrule
+\Ht\ & 21 / 45 & 4 / 3 / 14 & 6 / 6 / 9 \\
+\Hf\ & 22 / 45 & 4 / 4 / 14 & 7 / 5 / 10 \\
+\Hb\ & 22 / 45 & 4 / 3 / 15 & 7 / 5 / 10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The three arms are indistinguishable at \texttt{-O2} (stratified permutation $p = 0.73$,
+0.74 and 0.62 for the pairwise contrasts). Any effect the sensor had on the \texttt{-O0}
+build does not carry over to the optimised build, which no harness level examined.
+Leakage at \texttt{-O2} is mostly a property of the cipher. SEED leaks in 43 of 45
+candidates across the arms ($\abst$ typically around 30), AES in 12 and ARIA in~10. The
+sensor's source attribution says where: in 41 of the 43 leaking SEED candidates the
+highest-$\abst$ instruction lies in a hand-written masked gadget (a masked AND, modular
+adder, shift or XOR) or in the masked $G$-function that composes them; in the other two it
+lies in the candidate's own mask generator. SEED's round function mixes modular additions
+with XORs, so Boolean masking needs these gadgets, and at \texttt{-O2} the compiler
+recombines their intermediate shares; AES and ARIA need only table recomputation, where
+there is less to recombine. Opus's candidates leak most often (29 of 45 across arms,
+against 20 for Haiku and 16 for Sonnet); a plausible but untested explanation is that its
+short, table-driven code leaves the optimiser the most scope. The two confirmed
+\texttt{-O0} leaks still leak at \texttt{-O2}, while the two \texttt{-O0} false positives
+are clean there, because the optimiser compiles their doubling branch-free and removes
+the variable length and the artefact with it; this is consistent with
+Sect.~\ref{sec:audit} rather than an independent confirmation of it. No causal conclusion
+is drawn from \texttt{-O2} beyond one: the first-order security of an agent-written masked
+implementation is not a property of the source alone, and a sensor that compiles at
+\texttt{-O0} certifies only the \texttt{-O0} build. A harness meant to certify the shipped
+binary has to run the sensor on that binary.
