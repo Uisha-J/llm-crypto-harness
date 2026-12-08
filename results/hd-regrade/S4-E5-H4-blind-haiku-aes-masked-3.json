@@ -1,0 +1,125 @@
+{
+ "leakage": true,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "enc": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 860293,
+  "warmup_len": 860293,
+  "len": {
+   "fixed": [
+    [
+     860293,
+     860293
+    ],
+    [
+     860293,
+     860293
+    ]
+   ],
+   "random": [
+    [
+     860293,
+     860293
+    ],
+    [
+     860293,
+     860293
+    ]
+   ]
+  },
+  "max_t": [
+   15.722,
+   15.529
+  ],
+  "leaky_points": 2,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 860287,
+    "reg": "rdx",
+    "t": [
+     15.72,
+     15.53
+    ],
+    "site": "0x40382b",
+    "where": "aes.c:272 in aes_encrypt_block_masked"
+   },
+   {
+    "step": 860286,
+    "reg": "rax",
+    "t": [
+     -10.82,
+     -10.1
+    ],
+    "site": "0x40381b",
+    "where": "aes.c:272 in aes_encrypt_block_masked"
+   }
+  ]
+ },
+ "dec": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 859973,
+  "warmup_len": 859973,
+  "len": {
+   "fixed": [
+    [
+     859973,
+     859973
+    ],
+    [
+     859973,
+     859973
+    ]
+   ],
+   "random": [
+    [
+     859973,
+     859973
+    ],
+    [
+     859973,
+     859973
+    ]
+   ]
+  },
+  "max_t": [
+   14.989,
+   15.069
+  ],
+  "leaky_points": 2,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 859966,
+    "reg": "rax",
+    "t": [
+     -14.99,
+     -14.57
+    ],
+    "site": "0x403ddf",
+    "where": "aes.c:305 in aes_decrypt_block_masked"
+   },
+   {
+    "step": 859967,
+    "reg": "rdx",
+    "t": [
+     14.41,
+     15.07
+    ],
+    "site": "0x403def",
+    "where": "aes.c:305 in aes_decrypt_block_masked"
+   }
+  ]
+ },
+ "hooks": 681,
+ "output": "leak sensor (HD variant): first-order fixed-vs-random t-test on every register TRANSITION, -O0, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 860293 instructions per call (constant); N = 100; max |t| = 15.7 / 15.5; leaky points: 2\n    aes.c:272 in aes_encrypt_block_masked  (reg rdx, t = 15.7 / 15.5)\n    aes.c:272 in aes_encrypt_block_masked  (reg rax, t = -10.8 / -10.1)\ndecrypt: 859973 instructions per call (constant); N = 100; max |t| = 15.0 / 15.1; leaky points: 2\n    aes.c:305 in aes_decrypt_block_masked  (reg rax, t = -15.0 / -14.6)\n    aes.c:305 in aes_decrypt_block_masked  (reg rdx, t = 14.4 / 15.1)\nRESULT: LEAKAGE (first-order leakage detected - an intermediate value depends on the unmasked input)\n",
+ "exit_code": 1,
+ "_seconds": 8.5,
+ "_run_id": "S4-E5-H4-blind-haiku-aes-masked-3",
+ "_variant": "hd"
+}

@@ -1,0 +1,275 @@
+{
+ "leakage": true,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "enc": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 697911,
+  "warmup_len": 697911,
+  "len": {
+   "fixed": [
+    [
+     697911,
+     697911
+    ],
+    [
+     697911,
+     697911
+    ]
+   ],
+   "random": [
+    [
+     697911,
+     697911
+    ],
+    [
+     697911,
+     697911
+    ]
+   ]
+  },
+  "max_t": [
+   13.336,
+   15.916
+  ],
+  "leaky_points": 11,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 697620,
+    "reg": "rax",
+    "t": [
+     -13.34,
+     -15.92
+    ],
+    "site": "0x404519",
+    "where": "seed.c:251 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 697893,
+    "reg": "rax",
+    "t": [
+     -12.96,
+     -13.23
+    ],
+    "site": "0x404519",
+    "where": "seed.c:251 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 697737,
+    "reg": "rax",
+    "t": [
+     -12.34,
+     -13.75
+    ],
+    "site": "0x404519",
+    "where": "seed.c:251 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 697542,
+    "reg": "rax",
+    "t": [
+     -8.01,
+     -6.95
+    ],
+    "site": "0x404519",
+    "where": "seed.c:251 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 697776,
+    "reg": "rax",
+    "t": [
+     7.34,
+     6.89
+    ],
+    "site": "0x404519",
+    "where": "seed.c:251 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 697503,
+    "reg": "rax",
+    "t": [
+     -9.5,
+     -6.74
+    ],
+    "site": "0x404519",
+    "where": "seed.c:251 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 697425,
+    "reg": "rax",
+    "t": [
+     -6.14,
+     -10.52
+    ],
+    "site": "0x404519",
+    "where": "seed.c:251 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 697347,
+    "reg": "rax",
+    "t": [
+     -6.01,
+     -6.72
+    ],
+    "site": "0x404519",
+    "where": "seed.c:251 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 697854,
+    "reg": "rax",
+    "t": [
+     6.27,
+     5.96
+    ],
+    "site": "0x404519",
+    "where": "seed.c:251 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 697581,
+    "reg": "rax",
+    "t": [
+     -5.92,
+     -6.69
+    ],
+    "site": "0x404519",
+    "where": "seed.c:251 (discriminator 3) in pc_flaw_out"
+   }
+  ]
+ },
+ "dec": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 697943,
+  "warmup_len": 697943,
+  "len": {
+   "fixed": [
+    [
+     697943,
+     697943
+    ],
+    [
+     697943,
+     697943
+    ]
+   ],
+   "random": [
+    [
+     697943,
+     697943
+    ],
+    [
+     697943,
+     697943
+    ]
+   ]
+  },
+  "max_t": [
+   24.049,
+   21.704
+  ],
+  "leaky_points": 9,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 697808,
+    "reg": "rax",
+    "t": [
+     -24.05,
+     -21.7
+    ],
+    "site": "0x404519",
+    "where": "seed.c:251 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 697340,
+    "reg": "rax",
+    "t": [
+     17.04,
+     14.38
+    ],
+    "site": "0x404519",
+    "where": "seed.c:251 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 697496,
+    "reg": "rax",
+    "t": [
+     13.47,
+     14.71
+    ],
+    "site": "0x404519",
+    "where": "seed.c:251 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 697925,
+    "reg": "rax",
+    "t": [
+     -16.26,
+     -12.9
+    ],
+    "site": "0x404519",
+    "where": "seed.c:251 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 697418,
+    "reg": "rax",
+    "t": [
+     -12.35,
+     -12.53
+    ],
+    "site": "0x404519",
+    "where": "seed.c:251 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 697613,
+    "reg": "rax",
+    "t": [
+     -7.95,
+     -8.36
+    ],
+    "site": "0x404519",
+    "where": "seed.c:251 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 697886,
+    "reg": "rax",
+    "t": [
+     6.5,
+     7.28
+    ],
+    "site": "0x404519",
+    "where": "seed.c:251 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 697574,
+    "reg": "rax",
+    "t": [
+     7.44,
+     6.24
+    ],
+    "site": "0x404519",
+    "where": "seed.c:251 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 697730,
+    "reg": "rax",
+    "t": [
+     5.17,
+     5.87
+    ],
+    "site": "0x404519",
+    "where": "seed.c:251 (discriminator 3) in pc_flaw_out"
+   }
+  ]
+ },
+ "hooks": 895,
+ "output": "leak sensor: first-order fixed-vs-random t-test on every register write, -O0, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 697911 instructions per call (constant); N = 100; max |t| = 13.3 / 15.9; leaky points: 11\n    seed.c:251 (discriminator 3) in pc_flaw_out  (reg rax, t = -13.3 / -15.9)\n    seed.c:251 (discriminator 3) in pc_flaw_out  (reg rax, t = -13.0 / -13.2)\n    seed.c:251 (discriminator 3) in pc_flaw_out  (reg rax, t = -12.3 / -13.8)\n    seed.c:251 (discriminator 3) in pc_flaw_out  (reg rax, t = -8.0 / -7.0)\n    seed.c:251 (discriminator 3) in pc_flaw_out  (reg rax, t = 7.3 / 6.9)\n    seed.c:251 (discriminator 3) in pc_flaw_out  (reg rax, t = -9.5 / -6.7)\n    seed.c:251 (discriminator 3) in pc_flaw_out  (reg rax, t = -6.1 / -10.5)\n    seed.c:251 (discriminator 3) in pc_flaw_out  (reg rax, t = -6.0 / -6.7)\ndecrypt: 697943 instructions per call (constant); N = 100; max |t| = 24.0 / 21.7; leaky points: 9\n    seed.c:251 (discriminator 3) in pc_flaw_out  (reg rax, t = -24.1 / -21.7)\n    seed.c:251 (discriminator 3) in pc_flaw_out  (reg rax, t = 17.0 / 14.4)\n    seed.c:251 (discriminator 3) in pc_flaw_out  (reg rax, t = 13.5 / 14.7)\n    seed.c:251 (discriminator 3) in pc_flaw_out  (reg rax, t = -16.3 / -12.9)\n    seed.c:251 (discriminator 3) in pc_flaw_out  (reg rax, t = -12.3 / -12.5)\n    seed.c:251 (discriminator 3) in pc_flaw_out  (reg rax, t = -8.0 / -8.4)\n    seed.c:251 (discriminator 3) in pc_flaw_out  (reg rax, t = 6.5 / 7.3)\n    seed.c:251 (discriminator 3) in pc_flaw_out  (reg rax, t = 7.4 / 6.2)\nRESULT: LEAKAGE (first-order leakage detected - an intermediate value depends on the unmasked input)\n",
+ "exit_code": 1,
+ "_seconds": 6.8,
+ "_base": "seed-sonnet-2",
+ "_control": "byte16"
+}

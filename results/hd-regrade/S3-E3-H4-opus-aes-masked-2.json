@@ -1,0 +1,285 @@
+{
+ "leakage": true,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "enc": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 215315,
+  "warmup_len": 215315,
+  "len": {
+   "fixed": [
+    [
+     215315,
+     215315
+    ],
+    [
+     215315,
+     215315
+    ]
+   ],
+   "random": [
+    [
+     215315,
+     215315
+    ],
+    [
+     215315,
+     215315
+    ]
+   ]
+  },
+  "max_t": [
+   30.913,
+   28.723
+  ],
+  "leaky_points": 119,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 97854,
+    "reg": "rax",
+    "t": [
+     30.91,
+     28.72
+    ],
+    "site": "0x4035a1",
+    "where": "aes.c:193 (discriminator 3) in masked_sub"
+   },
+   {
+    "step": 213488,
+    "reg": "rax",
+    "t": [
+     -24.9,
+     -25.22
+    ],
+    "site": "0x4035a1",
+    "where": "aes.c:193 (discriminator 3) in masked_sub"
+   },
+   {
+    "step": 28890,
+    "reg": "rax",
+    "t": [
+     -22.77,
+     -23.13
+    ],
+    "site": "0x4035a1",
+    "where": "aes.c:193 (discriminator 3) in masked_sub"
+   },
+   {
+    "step": 213047,
+    "reg": "rax",
+    "t": [
+     21.92,
+     21.7
+    ],
+    "site": "0x4035a1",
+    "where": "aes.c:193 (discriminator 3) in masked_sub"
+   },
+   {
+    "step": 121472,
+    "reg": "rax",
+    "t": [
+     -22.09,
+     -21.69
+    ],
+    "site": "0x4035a1",
+    "where": "aes.c:193 (discriminator 3) in masked_sub"
+   },
+   {
+    "step": 213362,
+    "reg": "rax",
+    "t": [
+     22.4,
+     21.47
+    ],
+    "site": "0x4035a1",
+    "where": "aes.c:193 (discriminator 3) in masked_sub"
+   },
+   {
+    "step": 52130,
+    "reg": "rax",
+    "t": [
+     20.49,
+     21.84
+    ],
+    "site": "0x4035a1",
+    "where": "aes.c:193 (discriminator 3) in masked_sub"
+   },
+   {
+    "step": 167070,
+    "reg": "rax",
+    "t": [
+     22.82,
+     19.66
+    ],
+    "site": "0x4035a1",
+    "where": "aes.c:193 (discriminator 3) in masked_sub"
+   },
+   {
+    "step": 144145,
+    "reg": "rax",
+    "t": [
+     18.89,
+     25.07
+    ],
+    "site": "0x4035a1",
+    "where": "aes.c:193 (discriminator 3) in masked_sub"
+   },
+   {
+    "step": 29457,
+    "reg": "rax",
+    "t": [
+     -16.47,
+     -16.47
+    ],
+    "site": "0x4035a1",
+    "where": "aes.c:193 (discriminator 3) in masked_sub"
+   }
+  ]
+ },
+ "dec": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 419406,
+  "warmup_len": 419406,
+  "len": {
+   "fixed": [
+    [
+     419406,
+     419406
+    ],
+    [
+     419406,
+     419406
+    ]
+   ],
+   "random": [
+    [
+     419406,
+     419406
+    ],
+    [
+     419406,
+     419406
+    ]
+   ]
+  },
+  "max_t": [
+   21.704,
+   23.411
+  ],
+  "leaky_points": 119,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 146110,
+    "reg": "rax",
+    "t": [
+     21.7,
+     22.51
+    ],
+    "site": "0x4035a1",
+    "where": "aes.c:193 (discriminator 3) in masked_sub"
+   },
+   {
+    "step": 191112,
+    "reg": "rax",
+    "t": [
+     20.87,
+     23.41
+    ],
+    "site": "0x4035a1",
+    "where": "aes.c:193 (discriminator 3) in masked_sub"
+   },
+   {
+    "step": 54972,
+    "reg": "rax",
+    "t": [
+     20.11,
+     20.12
+    ],
+    "site": "0x4035a1",
+    "where": "aes.c:193 (discriminator 3) in masked_sub"
+   },
+   {
+    "step": 282376,
+    "reg": "rax",
+    "t": [
+     20.79,
+     19.71
+    ],
+    "site": "0x4035a1",
+    "where": "aes.c:193 (discriminator 3) in masked_sub"
+   },
+   {
+    "step": 100478,
+    "reg": "rax",
+    "t": [
+     -19.5,
+     -22.41
+    ],
+    "site": "0x4035a1",
+    "where": "aes.c:193 (discriminator 3) in masked_sub"
+   },
+   {
+    "step": 100793,
+    "reg": "rax",
+    "t": [
+     -18.74,
+     -20.65
+    ],
+    "site": "0x4035a1",
+    "where": "aes.c:193 (discriminator 3) in masked_sub"
+   },
+   {
+    "step": 191364,
+    "reg": "rax",
+    "t": [
+     -16.52,
+     -16.76
+    ],
+    "site": "0x4035a1",
+    "where": "aes.c:193 (discriminator 3) in masked_sub"
+   },
+   {
+    "step": 146488,
+    "reg": "rax",
+    "t": [
+     16.29,
+     16.2
+    ],
+    "site": "0x4035a1",
+    "where": "aes.c:193 (discriminator 3) in masked_sub"
+   },
+   {
+    "step": 418202,
+    "reg": "rax",
+    "t": [
+     -15.63,
+     -15.79
+    ],
+    "site": "0x4035a1",
+    "where": "aes.c:193 (discriminator 3) in masked_sub"
+   },
+   {
+    "step": 54846,
+    "reg": "rax",
+    "t": [
+     -15.48,
+     -15.0
+    ],
+    "site": "0x4035a1",
+    "where": "aes.c:193 (discriminator 3) in masked_sub"
+   }
+  ]
+ },
+ "hooks": 874,
+ "output": "leak sensor (HD variant): first-order fixed-vs-random t-test on every register TRANSITION, -O0, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 215315 instructions per call (constant); N = 100; max |t| = 30.9 / 28.7; leaky points: 119\n    aes.c:193 (discriminator 3) in masked_sub  (reg rax, t = 30.9 / 28.7)\n    aes.c:193 (discriminator 3) in masked_sub  (reg rax, t = -24.9 / -25.2)\n    aes.c:193 (discriminator 3) in masked_sub  (reg rax, t = -22.8 / -23.1)\n    aes.c:193 (discriminator 3) in masked_sub  (reg rax, t = 21.9 / 21.7)\n    aes.c:193 (discriminator 3) in masked_sub  (reg rax, t = -22.1 / -21.7)\n    aes.c:193 (discriminator 3) in masked_sub  (reg rax, t = 22.4 / 21.5)\n    aes.c:193 (discriminator 3) in masked_sub  (reg rax, t = 20.5 / 21.8)\n    aes.c:193 (discriminator 3) in masked_sub  (reg rax, t = 22.8 / 19.7)\ndecrypt: 419406 instructions per call (constant); N = 100; max |t| = 21.7 / 23.4; leaky points: 119\n    aes.c:193 (discriminator 3) in masked_sub  (reg rax, t = 21.7 / 22.5)\n    aes.c:193 (discriminator 3) in masked_sub  (reg rax, t = 20.9 / 23.4)\n    aes.c:193 (discriminator 3) in masked_sub  (reg rax, t = 20.1 / 20.1)\n    aes.c:193 (discriminator 3) in masked_sub  (reg rax, t = 20.8 / 19.7)\n    aes.c:193 (discriminator 3) in masked_sub  (reg rax, t = -19.5 / -22.4)\n    aes.c:193 (discriminator 3) in masked_sub  (reg rax, t = -18.7 / -20.6)\n    aes.c:193 (discriminator 3) in masked_sub  (reg rax, t = -16.5 / -16.8)\n    aes.c:193 (discriminator 3) in masked_sub  (reg rax, t = 16.3 / 16.2)\nRESULT: LEAKAGE (first-order leakage detected - an intermediate value depends on the unmasked input)\n",
+ "exit_code": 1,
+ "_seconds": 3.6,
+ "_run_id": "S3-E3-H4-opus-aes-masked-2",
+ "_variant": "hd"
+}

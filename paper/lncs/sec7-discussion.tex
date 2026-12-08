@@ -56,9 +56,14 @@ stated (Sect.~\ref{sec:sensors}). For a sensor of this kind that means rejecting
 variable-length traces as control-flow defects, testing the instruction-count distribution
 rather than its constancy, aligning traces by instruction address rather than by index,
 and running with address-space randomisation disabled, since its sub-threshold statistics
-otherwise depend on the stack layout (Sect.~\ref{sec:repeat}). A regrade under a
-register-transition model, and graded positive controls for each cipher, are the next
-checks the released data allow.
+otherwise depend on the stack layout (Sect.~\ref{sec:repeat}). Three post-hoc checks
+bound what the sensor's verdict means. Planted errors (Sect.~\ref{sec:controls}) put its
+resolution at one bit at $N = 100$ and show that a one-byte shared-mask error escapes it
+at $N = 25$; aligned by address (Sect.~\ref{sec:aligned}) its three variable-length
+verdicts dissolve into a leak of the instruction count's parity and nothing else; and
+under a register-transition model (Sect.~\ref{sec:hd}) 107 of the 135 candidates leak, in
+every arm alike. The \Hf\ verdict ``no leakage'' therefore certifies the value model of
+the \texttt{-O0} build and nothing stronger.
 
 \paragraph{Threats to validity.} The study uses a single vendor, a single agent product
 and a single agent version; the model identifiers were pinned, but a vendor-side change
@@ -73,8 +78,9 @@ a third party. The leakage sensor is a software model of first-order register-va
 leakage at \texttt{-O0}, not a power measurement, with the detection power and blind spots
 of Sects.~\ref{sec:sensors} and~\ref{sec:blind}, the misattribution and the silent timing
 flag of Sect.~\ref{sec:audit}, the address-layout dependence of Sect.~\ref{sec:repeat}
-and no view of SIMD registers at \texttt{-O2} (Sect.~\ref{sec:o2}); its self-test covers
-AES only. The masked interface supplies sixteen bytes of randomness per call, so every
+and no view of SIMD registers at \texttt{-O2} (Sect.~\ref{sec:o2}); its negative control
+covers AES only, and at the reduced trace count of 13 candidates it misses a one-byte
+shared-mask error (Sect.~\ref{sec:controls}). The masked interface supplies sixteen bytes of randomness per call, so every
 agent expands them with its own generator, which may itself invite mask reuse. The
 benchmark has a built-in ceiling (Sect.~\ref{sec:e2}). The ciphers are all well specified
 and, for AES, saturated in training data.
@@ -92,8 +98,9 @@ mistake made twice by the same model, and only the leakage test saw them. Whethe
 leakage test lowers their rate the study cannot say: four against zero is not a significant
 difference at five seeds per cell. And the sensor that found them named the wrong
 instructions in half of its reports, has a timing flag that cannot see a branch on a share,
-certifies only the \texttt{-O0} build, and at \texttt{-O2}, where it is also blind to the
-vector registers, about half of the implementations at every level leak regardless.
+and certifies only the value model of the \texttt{-O0} build: at \texttt{-O2}, where it
+is also blind to the vector registers, about half of the implementations at every level
+leak regardless, and under a register-transition model three quarters do.
 
 \paragraph{Use of language-model tools.} The experiment pipeline, the first analysis and
 the first draft of this paper were produced with a language-model coding agent, and the

@@ -1,0 +1,105 @@
+{
+ "leakage": true,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "enc": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 22594,
+  "warmup_len": 22594,
+  "len": {
+   "fixed": [
+    [
+     22594,
+     22594
+    ],
+    [
+     22594,
+     22594
+    ]
+   ],
+   "random": [
+    [
+     22594,
+     22594
+    ],
+    [
+     22594,
+     22594
+    ]
+   ]
+  },
+  "max_t": [
+   13.586,
+   12.243
+  ],
+  "leaky_points": 1,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 22587,
+    "reg": "rax",
+    "t": [
+     -13.59,
+     -12.24
+    ],
+    "site": "0x405009",
+    "where": "aes.c:225 in pc_flaw_out"
+   }
+  ]
+ },
+ "dec": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 169352,
+  "warmup_len": 169352,
+  "len": {
+   "fixed": [
+    [
+     169352,
+     169352
+    ],
+    [
+     169352,
+     169352
+    ]
+   ],
+   "random": [
+    [
+     169352,
+     169352
+    ],
+    [
+     169352,
+     169352
+    ]
+   ]
+  },
+  "max_t": [
+   7.038,
+   7.485
+  ],
+  "leaky_points": 1,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 169345,
+    "reg": "rax",
+    "t": [
+     -7.04,
+     -7.49
+    ],
+    "site": "0x405009",
+    "where": "aes.c:225 in pc_flaw_out"
+   }
+  ]
+ },
+ "hooks": 1045,
+ "output": "leak sensor: first-order fixed-vs-random t-test on every register write, -O0, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 22594 instructions per call (constant); N = 100; max |t| = 13.6 / 12.2; leaky points: 1\n    aes.c:225 in pc_flaw_out  (reg rax, t = -13.6 / -12.2)\ndecrypt: 169352 instructions per call (constant); N = 100; max |t| = 7.0 / 7.5; leaky points: 1\n    aes.c:225 in pc_flaw_out  (reg rax, t = -7.0 / -7.5)\nRESULT: LEAKAGE (first-order leakage detected - an intermediate value depends on the unmasked input)\n",
+ "exit_code": 1,
+ "_seconds": 1.7,
+ "_base": "aes-ref",
+ "_control": "word32"
+}

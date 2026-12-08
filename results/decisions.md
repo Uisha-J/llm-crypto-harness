@@ -606,3 +606,38 @@ reporting rules are fixed here first so that the numbers cannot steer how they a
   - Not done (stated as limitations or future work, no new sessions run): placebo arm, HD-model
     regrade, graded positive controls for ARIA/SEED, address-based trace alignment, chi-square timing
     test, re-running E4 on a failing target. 29 pages. README and submission kit updated.
+- v0.8e (2026-12-08): four post-hoc analyses requested by the mock reviews, all without new agent
+  sessions, all inside the pinned image through the sensor's own code path; the frozen sensor and
+  every graded verdict are unchanged. Scripts: positive_controls.py, hd_regrade.py,
+  aligned_regrade.py; sensor variants targets/common/leak-hd and leak-aligned; results under
+  results/positive-controls, results/hd-regrade, results/aligned-regrade.
+  - Planted errors (54 runs; bases: masked AES reference, clean H4 ARIA/SEED candidates of each
+    tier, plus two Haiku bases at N = 25): wrapper alone clean 9/9; 16 recombined output bytes caught
+    9/9 (11-13 of 16 bytes at N = 100, 3-5 at N = 25); one byte caught 9/9 verdicts but only where the
+    fixed byte's HW differs from 4 (7 of 14 directions); shared-mask byte p0^p1 (HW 5, delta 1) caught
+    7/7 at N = 100 (|t| 7.3-8.2, predicted 7.1) and MISSED 0/2 at N = 25 (predicted 3.5); 32-bit
+    word 7/7 and 1/2; one bit 7/7 (|t| 8.8-11.5, predicted 10) and 2/2 at N = 25. Reading: the
+    analytic detection-power paragraph is confirmed; a one-instruction Opus-type error in one of the
+    13 reduced-N candidates would have been missed. Reported as Sect. 6.4 and Table 7.
+  - Address-aligned variant (statistics keyed by instruction address + occurrence; per-trace lengths
+    dumped): reproduces the frozen sensor exactly on constant-length controls (Opus/ARIA 37/31,
+    Opus/AES H4 0/0); on the three variable-length candidates 0 leaky points (full and partial
+    coverage); fixed-group lengths occupy exactly half the residue classes of the random group (mod 4
+    enc / mod 8 dec for the two H2 Sonnet/AES candidates, mod 2 for the blind one), chi-square p from
+    1e-24 to 1e-33; KS p >= 0.07; per-point presence |z| <= 3.3. Reading: the leak is in the parity
+    of the branch count alone, as Sect. 5.4 argued; "ranges all multiples of 4" replaced by the
+    residue-class statement. Reported in Sect. 5.4 and 6.5.
+  - Hamming-distance (register-transition) variant on all 135: 107/135 leak (H2 36, H4 34, blind 37
+    of 45; SEED 45/45, AES 31/45, ARIA 31/45; median max |t| 31, median ~700 points, 10 candidates with
+    zero-variance points). Mechanism verified on two sites: the two shares of a word loaded in turn
+    through one register in an ISW AND (transition = HW(b)), and consecutive state bytes sharing one
+    mask loaded through one register in an add-round-key loop (transition = x[i-1]^x[i]). Reading:
+    the arms are indistinguishable; the H4 verdict certifies the value model at -O0 and nothing
+    stronger. Reported as Sect. 6.6; abstract and conclusion mention it. Not a change to RQ3.
+  - -O2 compiler recombination shown instruction by instruction (Opus/SEED H4 seed 2, u = x.s0 ^ rin;
+    u ^= x.s1 reassociated to (x.s0 ^ x.s1) ^ rin at -O2, |t| 28, rdx) in Appendix D; the Haiku/AES
+    blind seed 1 case (3 points, masked_mul) was examined first and dropped because its mechanism is
+    not legible from the assembly.
+  - Self-test sentence corrected: unmasked ARIA/SEED references give |t| 31-34 (32-bit words, within
+    the value-model bound); only the unmasked AES reference (59-127, timing flag) exceeds it.
+  - Not done: placebo arm (45 new sessions) and E4 re-run; both remain stated as limitations.

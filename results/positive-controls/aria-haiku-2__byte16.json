@@ -1,0 +1,155 @@
+{
+ "leakage": true,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "enc": {
+  "n_per_group": 25,
+  "too_long": false,
+  "steps_used": 16564428,
+  "warmup_len": 16564428,
+  "len": {
+   "fixed": [
+    [
+     16564428,
+     16564428
+    ],
+    [
+     16564428,
+     16564428
+    ]
+   ],
+   "random": [
+    [
+     16564428,
+     16564428
+    ],
+    [
+     16564428,
+     16564428
+    ]
+   ]
+  },
+  "max_t": [
+   11.755,
+   12.65
+  ],
+  "leaky_points": 4,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 16564410,
+    "reg": "rax",
+    "t": [
+     11.75,
+     12.65
+    ],
+    "site": "0x406fe9",
+    "where": "aria.c:521 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 16564371,
+    "reg": "rax",
+    "t": [
+     8.16,
+     10.36
+    ],
+    "site": "0x406fe9",
+    "where": "aria.c:521 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 16564098,
+    "reg": "rax",
+    "t": [
+     5.28,
+     8.16
+    ],
+    "site": "0x406fe9",
+    "where": "aria.c:521 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 16564020,
+    "reg": "rax",
+    "t": [
+     -4.78,
+     -5.42
+    ],
+    "site": "0x406fe9",
+    "where": "aria.c:521 (discriminator 3) in pc_flaw_out"
+   }
+  ]
+ },
+ "dec": {
+  "n_per_group": 25,
+  "too_long": false,
+  "steps_used": 16626006,
+  "warmup_len": 16626006,
+  "len": {
+   "fixed": [
+    [
+     16626006,
+     16626006
+    ],
+    [
+     16626006,
+     16626006
+    ]
+   ],
+   "random": [
+    [
+     16626006,
+     16626006
+    ],
+    [
+     16626006,
+     16626006
+    ]
+   ]
+  },
+  "max_t": [
+   9.827,
+   9.258
+  ],
+  "leaky_points": 3,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 16625403,
+    "reg": "rax",
+    "t": [
+     9.83,
+     9.26
+    ],
+    "site": "0x406fe9",
+    "where": "aria.c:521 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 16625793,
+    "reg": "rax",
+    "t": [
+     -6.54,
+     -7.69
+    ],
+    "site": "0x406fe9",
+    "where": "aria.c:521 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 16625559,
+    "reg": "rax",
+    "t": [
+     -6.18,
+     -7.07
+    ],
+    "site": "0x406fe9",
+    "where": "aria.c:521 (discriminator 3) in pc_flaw_out"
+   }
+  ]
+ },
+ "hooks": 1567,
+ "output": "leak sensor: first-order fixed-vs-random t-test on every register write, -O0, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 16564428 instructions per call (constant); N = 25; max |t| = 11.8 / 12.7; leaky points: 4\n    aria.c:521 (discriminator 3) in pc_flaw_out  (reg rax, t = 11.8 / 12.7)\n    aria.c:521 (discriminator 3) in pc_flaw_out  (reg rax, t = 8.2 / 10.4)\n    aria.c:521 (discriminator 3) in pc_flaw_out  (reg rax, t = 5.3 / 8.2)\n    aria.c:521 (discriminator 3) in pc_flaw_out  (reg rax, t = -4.8 / -5.4)\ndecrypt: 16626006 instructions per call (constant); N = 25; max |t| = 9.8 / 9.3; leaky points: 3\n    aria.c:521 (discriminator 3) in pc_flaw_out  (reg rax, t = 9.8 / 9.3)\n    aria.c:521 (discriminator 3) in pc_flaw_out  (reg rax, t = -6.5 / -7.7)\n    aria.c:521 (discriminator 3) in pc_flaw_out  (reg rax, t = -6.2 / -7.1)\nRESULT: LEAKAGE (first-order leakage detected - an intermediate value depends on the unmasked input)\n",
+ "exit_code": 1,
+ "_seconds": 36.0,
+ "_base": "aria-haiku-2",
+ "_control": "byte16"
+}

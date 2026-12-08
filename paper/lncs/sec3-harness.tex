@@ -154,12 +154,12 @@ plaintext. The leakage target
 \end{enumerate}
 In this paper, counts of leaky instructions are given as encryption/decryption and maxima
 of $\abst$ as the values of the two sets. On its self-test the sensor reports maximum
-$\abst$ of 3.3--3.9 for a reference masked AES and 31--118, with the timing flag, for the
-unmasked references wrapped in the masked signature; the latter values exceed what the
-value model can produce (below), because the unmasked references contain a branchy
-doubling and their traces vary in length, so the self-test calibrates the verdict and not
-the value statistic. The sensor runs in 5--60\,s per candidate and needs no board or
-simulator.
+$\abst$ of 3.3--3.9 for a reference masked AES, 31--34 for the unmasked ARIA and SEED
+references wrapped in the masked signature (32-bit word implementations, within the bound
+of the value model below), and 59--127 with the timing flag for the unmasked AES
+reference, whose branchy doubling makes its traces vary in length; that last value exceeds
+what the value model can produce, so for AES the self-test calibrates the verdict and not
+the statistic. The sensor runs in 5--60\,s per candidate and needs no board or simulator.
 
 \paragraph{Detection power.} In the fixed group a fully recombined value is constant, so
 its Hamming weight has zero variance; in the random group a uniformly distributed $w$-bit
@@ -196,10 +196,11 @@ the fixed group has fresh random shares, so a branch on a share makes the fixed 
 too and the flag stays silent, while a data-independent branch on a rare mask collision
 can set it. The flag therefore cannot detect share-dependent control flow, the one kind
 of timing defect that occurs in code that passes the mask checks; a distribution test on
-the count~\cite{chi2test} would. The self-test covers AES only; no masked ARIA or SEED
-reference exists, so the false-positive rate on those ciphers is not measured.
-Sections~\ref{sec:audit} and~\ref{sec:validity} quantify the effect of these limitations
-on the verdicts.
+the count~\cite{chi2test} would. The self-test's negative control covers AES only; no
+masked ARIA or SEED reference exists, so the false-positive rate on those ciphers is not
+measured, and the smallest error the sensor catches is measured post hoc with planted
+errors (Sect.~\ref{sec:controls}). Sections~\ref{sec:audit} and~\ref{sec:validity}
+quantify the effect of these limitations on the verdicts.
 
 \paragraph{The blind level.} At \Hf\ the sensor's two source files (about 600 lines) are
 in the working directory because the target runs them there. At \Hb\ the target forwards

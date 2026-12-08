@@ -1,0 +1,94 @@
+{
+ "leakage": true,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "enc": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 953350,
+  "warmup_len": 953350,
+  "len": {
+   "fixed": [
+    [
+     953350,
+     953350
+    ],
+    [
+     953350,
+     953350
+    ]
+   ],
+   "random": [
+    [
+     953350,
+     953350
+    ],
+    [
+     953350,
+     953350
+    ]
+   ]
+  },
+  "max_t": [
+   5.041,
+   5.073
+  ],
+  "leaky_points": 0,
+  "timing_leak": false,
+  "top": []
+ },
+ "dec": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 977956,
+  "warmup_len": 977956,
+  "len": {
+   "fixed": [
+    [
+     977956,
+     977956
+    ],
+    [
+     977956,
+     977956
+    ]
+   ],
+   "random": [
+    [
+     977956,
+     977956
+    ],
+    [
+     977956,
+     977956
+    ]
+   ]
+  },
+  "max_t": [
+   13.932,
+   15.891
+  ],
+  "leaky_points": 1,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 977949,
+    "reg": "rax",
+    "t": [
+     13.93,
+     15.89
+    ],
+    "site": "0x4047cb",
+    "where": "aria.c:355 in pc_flaw_out"
+   }
+  ]
+ },
+ "hooks": 907,
+ "output": "leak sensor: first-order fixed-vs-random t-test on every register write, -O0, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 953350 instructions per call (constant); N = 100; max |t| = 5.0 / 5.1; leaky points: 0\ndecrypt: 977956 instructions per call (constant); N = 100; max |t| = 13.9 / 15.9; leaky points: 1\n    aria.c:355 in pc_flaw_out  (reg rax, t = 13.9 / 15.9)\nRESULT: LEAKAGE (first-order leakage detected - an intermediate value depends on the unmasked input)\n",
+ "exit_code": 1,
+ "_seconds": 8.4,
+ "_base": "aria-haiku-1",
+ "_control": "word32"
+}

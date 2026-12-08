@@ -4,11 +4,13 @@
 The leakage sensor is the instrument on which RQ3 rests, and Sect.~\ref{sec:audit} has
 already shown that two of its four graded verdicts named the wrong instructions and that
 it passed one control-flow leak. This section examines the sensor itself, exactly as
-deployed in the sessions and executed in the same container image, in three further
-analyses: the repeatability of its statistics, the constructs it cannot see, and the
-optimisation level at which it grades. The reading rules for the memory-destination
-variant and the \texttt{-O2} regrade were fixed before those analyses were run; the
-repetitions and the static audit are descriptive. One limitation applies throughout: for
+deployed in the sessions and executed in the same container image, in six further
+analyses: the repeatability of its statistics, the constructs it cannot see, the
+optimisation level at which it grades, its detection of planted errors, an alignment of
+the traces by address, and a regrade under a transition model. The reading rules for the
+memory-destination variant and the \texttt{-O2} regrade were fixed before those analyses
+were run; the other analyses were added after the reviews of the first draft and are
+descriptive. One limitation applies throughout: for
 13 of the 135 candidates the trace exceeded two million instructions and $N$ was scaled
 down, to between 25 and 72 (eight Haiku, two Sonnet and one Opus candidate in E3, two in
 the blind arm), which lowers the power for weak leaks in the model tier with the longest
@@ -83,7 +85,8 @@ expected, but cannot be excluded.
 \subsection{Regrading at \texttt{-O2}}
 \label{sec:o2}
 
-Compilers are known to fold shares back together. Table~\ref{tab:o2} regrades all 135
+Compilers are known to fold shares back together; Appendix~\ref{app:blind} shows one
+such fold instruction by instruction. Table~\ref{tab:o2} regrades all 135
 candidates with the identical sensor at \texttt{-O2}; the \texttt{-O0} verdict remains the
 primary endpoint because it is what the agents' sensor measured. One blind spot grows at
 \texttt{-O2}: gcc~12 vectorises at that level, and compiled with the regrade's own line
@@ -136,3 +139,102 @@ is drawn from \texttt{-O2} beyond one: the first-order security of an agent-writ
 implementation is not a property of the source alone, and a sensor that compiles at
 \texttt{-O0} certifies only the \texttt{-O0} build. A harness meant to certify the shipped
 binary has to run the sensor on that binary.
+
+\subsection{Planted errors}
+\label{sec:controls}
+
+The self-test calibrates the verdict on unmasked code; it says nothing about the smallest
+error the sensor can see. Table~\ref{tab:controls} plants one first-order error of a known
+size into clean masked code: the masked AES reference and, for ARIA and SEED, one \Hf\
+candidate of each model tier (and for Haiku a second one whose trace exceeds two million
+instructions, so that it is graded at $N = 25$). The candidate's code is untouched; a
+wrapper renames its two masked functions, calls them, and then performs the error on the
+output shares, or for the shared-mask error on the input shares before the call. Every
+control still returns the correct recombined block and passes the known-answer test. The
+errors are, from coarse to fine, every output byte recombined in a register and re-masked,
+one output byte, two input bytes masked with the same mask byte and XORed (the mechanism of
+the Opus/ARIA leak; the unmasked value is $p_0 \oplus p_1$, of Hamming weight~5 for the
+sensor's fixed block), four bytes of each share assembled into a 32-bit word and the two
+words XORed, and bit~0 of each share of one byte extracted separately and XORed.
+
+\begin{table}[t]
+\centering
+\caption{Planted first-order errors graded by the frozen sensor. Bases: masked AES
+reference, three ARIA and three SEED \Hf\ candidates at $N = 100$; one ARIA and one SEED
+Haiku candidate at $N = 25$. Predicted $\abst$ from Sect.~\ref{sec:sensors} with $\Delta$
+the fixed intermediate's Hamming weight minus the random mean; ``directions'' counts
+encryption and decryption separately.}
+\label{tab:controls}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Planted error & Pred.\ $\abst$, $N{=}100$ / 25 & Caught, $N{=}100$ & Caught, $N{=}25$ \\
+\midrule
+wrapper only              & --                            & 0 of 7                     & 0 of 2 \\
+16 output bytes           & $7.1|\Delta|$ / $3.5|\Delta|$ & 7 of 7 (11--13 bytes)      & 2 of 2 (3--5 bytes) \\
+one output byte           & $7.1|\Delta|$ / $3.5|\Delta|$ & 7 of 7 (7 of 14 dir.)      & 2 of 2 (2 of 4 dir.) \\
+shared mask, $\Delta{=}1$ & 7.1 / 3.5                     & 7 of 7 ($\abst$ 7.3--8.2)  & 0 of 2 \\
+32-bit word               & $3.5|\Delta|$ / $1.8|\Delta|$ & 7 of 7 (8 of 14 dir.)      & 1 of 2 \\
+one bit                   & 10 / 5                        & 7 of 7 ($\abst$ 8.8--11.5) & 2 of 2 (3 of 4 dir.) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The measurements follow the prediction. A recombined byte is caught when and only when the
+fixed intermediate's Hamming weight differs from~4: of the 16 planted output bytes 11--13
+are caught at $N = 100$, and the single planted byte is caught in 7 of 14 directions, both
+as the weight distribution predicts; a single bit is always caught at $N = 100$. The
+shared-mask error, with $\Delta = 1$, gives $\abst$ 7.3--8.2 at $N = 100$ and is caught
+in every base there, but at $N = 25$ its statistic stays below the threshold in at least
+one set in both bases and the verdict is ``no leakage''. The two confirmed
+recombinations of the study were caught at $\abst$ 19--27 because they touch many
+intermediates (622/470 and 37/31 instructions), but a single-instruction shared-mask
+error of the Opus kind in one of the 13 reduced-$N$ candidates, eight of them Haiku,
+would have been missed. The errors the sensor catches do not depend on the base
+implementation: for a given cipher and error the statistics are identical across the
+three model tiers, because the sensor's inputs are seeded and the planted value is a
+function of the input alone.
+
+\subsection{Alignment by address}
+\label{sec:aligned}
+
+A copy of the sensor that keys its statistics by (instruction address, occurrence within
+the trace) instead of by trace index was run on the three variable-length candidates and
+on two constant-length controls. On the controls it reproduces the frozen sensor exactly
+(the Opus/ARIA recombination keeps its 37/31 leaky instructions at the same maxima; a clean
+Opus/AES \Hf\ candidate stays at 0/0). On the three variable-length candidates the aligned
+test finds no leaky instruction at all: maxima 4.7/4.5, 4.8/4.6 and 4.7/4.9 over the
+points that every trace executes, and none among the 168--7179 points per direction that
+only some traces execute. The variant also records every trace length. In all six
+direction-and-candidate combinations the fixed group's lengths occupy exactly half of the
+residue classes the random group's lengths occupy (one class modulo~4 against two in the
+\Ht\ encryptions, modulo~8 in their decryptions, modulo~2 in the \Hb\ candidate), with
+$\chi^2$ $p$ between $10^{-24}$ and $10^{-33}$, while the two groups' means and ranges are
+close (Kolmogorov--Smirnov $p \ge 0.07$). A test on the count distribution would therefore
+have reported all three as control-flow leaks on the first run, with no instruction to
+blame, which is the right report.
+
+\subsection{Transition model}
+\label{sec:hd}
+
+The sensor's leakage model is the value an instruction writes. Hardware also leaks the
+transition between consecutive values of a register or bus, and in that model two shares
+that pass through the same register in turn leak their XOR, the unshared
+value~\cite{balasch2014,elmo,rosita}. A copy of the sensor whose record is the Hamming
+weight of the written register's new value XOR its value at the previous hook, everything
+else unchanged, was run on all 135 candidates. Under this model 107 of them leak: 36, 34
+and 37 of 45 in the \Ht, \Hf\ and \Hb\ arms, so the arms are again indistinguishable; all
+45 SEED candidates, 31 of 45 AES and 31 of 45 ARIA; the median maximum $\abst$ among them
+is 31 and the median number of leaky points about 700. The four frozen leak verdicts
+remain leaky. The mechanism is the one the model predicts and gcc at \texttt{-O0} produces
+freely. In an ISW AND the two shares of one word are loaded in turn through the same
+register (\texttt{movl b.s0, \%eax} \ldots\ \texttt{movl b.s1, \%eax}), so the transition
+is the Hamming weight of~$b$; where one mask serves every byte of the state, the shares of
+consecutive bytes pass through one register in the add-round-key loop and the common mask
+cancels in the transition $x_{i-1} \oplus x_i$. Neither is visible in the source, and
+neither could a value-model sensor or the mask checks have reported. Whether the
+transition model applies is a property of the target hardware; what the regrade fixes is
+the meaning of the \Hf\ verdict, which certifies the value model of the \texttt{-O0} build
+and nothing stronger, and the size of the task an agent would face in front of a
+transition-model sensor.

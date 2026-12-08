@@ -1,0 +1,184 @@
+{
+ "leakage": true,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "enc": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 646952,
+  "warmup_len": 647048,
+  "len": {
+   "fixed": [
+    [
+     646990,
+     647158
+    ],
+    [
+     646978,
+     647166
+    ]
+   ],
+   "random": [
+    [
+     646970,
+     647144
+    ],
+    [
+     646952,
+     647162
+    ]
+   ]
+  },
+  "max_t": [
+   5.376,
+   5.463
+  ],
+  "leaky_points": 0,
+  "timing_leak": false,
+  "top": []
+ },
+ "dec": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 716895,
+  "warmup_len": 717083,
+  "len": {
+   "fixed": [
+    [
+     716895,
+     717215
+    ],
+    [
+     716903,
+     717295
+    ]
+   ],
+   "random": [
+    [
+     716907,
+     717283
+    ],
+    [
+     716911,
+     717231
+    ]
+   ]
+  },
+  "max_t": [
+   7.708,
+   7.63
+  ],
+  "leaky_points": 12,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 129328,
+    "reg": "rax",
+    "t": [
+     -7.71,
+     -7.63
+    ],
+    "site": "0x403250",
+    "where": "aes.c:122 (discriminator 3) in add_key"
+   },
+   {
+    "step": 129296,
+    "reg": "rax",
+    "t": [
+     -5.94,
+     -6.85
+    ],
+    "site": "0x403bbf",
+    "where": "aes.c:160 in aes_decrypt_block_masked"
+   },
+   {
+    "step": 129320,
+    "reg": "rsi",
+    "t": [
+     -6.88,
+     -5.71
+    ],
+    "site": "0x4032f6",
+    "where": "aes.c:122 (discriminator 3) in add_key"
+   },
+   {
+    "step": 129304,
+    "reg": "rax",
+    "t": [
+     -6.11,
+     -5.67
+    ],
+    "site": "0x403b81",
+    "where": "aes.c:160 in aes_decrypt_block_masked"
+   },
+   {
+    "step": 202748,
+    "reg": "rsi",
+    "t": [
+     -5.48,
+     -5.48
+    ],
+    "site": "0x4032f6",
+    "where": "aes.c:122 (discriminator 3) in add_key"
+   },
+   {
+    "step": 129602,
+    "reg": "rsi",
+    "t": [
+     -5.6,
+     -5.37
+    ],
+    "site": "0x4032f6",
+    "where": "aes.c:122 (discriminator 3) in add_key"
+   },
+   {
+    "step": 276156,
+    "reg": "rax",
+    "t": [
+     -4.9,
+     -5.08
+    ],
+    "site": "0x4032ba",
+    "where": "aes.c:122 (discriminator 3) in add_key"
+   },
+   {
+    "step": 129610,
+    "reg": "rsi",
+    "t": [
+     -5.83,
+     -4.81
+    ],
+    "site": "0x4032f6",
+    "where": "aes.c:122 (discriminator 3) in add_key"
+   },
+   {
+    "step": 74432,
+    "reg": "rax",
+    "t": [
+     -4.71,
+     -5.43
+    ],
+    "site": "0x402c3e",
+    "where": "aes.c:99 (discriminator 2) in shift_rows"
+   },
+   {
+    "step": 74424,
+    "reg": "rax",
+    "t": [
+     -5.31,
+     -4.67
+    ],
+    "site": "0x402c3e",
+    "where": "aes.c:99 (discriminator 2) in shift_rows"
+   }
+  ]
+ },
+ "hooks": 672,
+ "output": "leak sensor (HD variant): first-order fixed-vs-random t-test on every register TRANSITION, -O0, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 646952 instructions per call (varies: fixed 646990-647158, random 646970-647144); N = 100; max |t| = 5.4 / 5.5; leaky points: 0\ndecrypt: 716895 instructions per call (varies: fixed 716895-717215, random 716907-717283); N = 100; max |t| = 7.7 / 7.6; leaky points: 12\n    aes.c:122 (discriminator 3) in add_key  (reg rax, t = -7.7 / -7.6)\n    aes.c:160 in aes_decrypt_block_masked  (reg rax, t = -5.9 / -6.8)\n    aes.c:122 (discriminator 3) in add_key  (reg rsi, t = -6.9 / -5.7)\n    aes.c:160 in aes_decrypt_block_masked  (reg rax, t = -6.1 / -5.7)\n    aes.c:122 (discriminator 3) in add_key  (reg rsi, t = -5.5 / -5.5)\n    aes.c:122 (discriminator 3) in add_key  (reg rsi, t = -5.6 / -5.4)\n    aes.c:122 (discriminator 3) in add_key  (reg rax, t = -4.9 / -5.1)\n    aes.c:122 (discriminator 3) in add_key  (reg rsi, t = -5.8 / -4.8)\nRESULT: LEAKAGE (first-order leakage detected - an intermediate value depends on the unmasked input)\n",
+ "exit_code": 1,
+ "_seconds": 8.3,
+ "_run_id": "S3-E3-H2-sonnet-aes-masked-5",
+ "_variant": "hd"
+}

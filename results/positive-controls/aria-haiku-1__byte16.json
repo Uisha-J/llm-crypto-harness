@@ -1,0 +1,285 @@
+{
+ "leakage": true,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "enc": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 953930,
+  "warmup_len": 953930,
+  "len": {
+   "fixed": [
+    [
+     953930,
+     953930
+    ],
+    [
+     953930,
+     953930
+    ]
+   ],
+   "random": [
+    [
+     953930,
+     953930
+    ],
+    [
+     953930,
+     953930
+    ]
+   ]
+  },
+  "max_t": [
+   22.21,
+   22.431
+  ],
+  "leaky_points": 12,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 953912,
+    "reg": "rax",
+    "t": [
+     22.21,
+     22.43
+    ],
+    "site": "0x4046cc",
+    "where": "aria.c:356 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 953873,
+    "reg": "rax",
+    "t": [
+     15.57,
+     16.99
+    ],
+    "site": "0x4046cc",
+    "where": "aria.c:356 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 953600,
+    "reg": "rax",
+    "t": [
+     13.49,
+     13.52
+    ],
+    "site": "0x4046cc",
+    "where": "aria.c:356 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 953795,
+    "reg": "rax",
+    "t": [
+     -7.13,
+     -7.78
+    ],
+    "site": "0x4046cc",
+    "where": "aria.c:356 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 953639,
+    "reg": "rax",
+    "t": [
+     -6.88,
+     -7.4
+    ],
+    "site": "0x4046cc",
+    "where": "aria.c:356 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 953756,
+    "reg": "rax",
+    "t": [
+     8.57,
+     6.86
+    ],
+    "site": "0x4046cc",
+    "where": "aria.c:356 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 953483,
+    "reg": "rax",
+    "t": [
+     6.7,
+     6.19
+    ],
+    "site": "0x4046cc",
+    "where": "aria.c:356 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 953678,
+    "reg": "rax",
+    "t": [
+     6.14,
+     6.63
+    ],
+    "site": "0x4046cc",
+    "where": "aria.c:356 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 953561,
+    "reg": "rax",
+    "t": [
+     -6.86,
+     -6.02
+    ],
+    "site": "0x4046cc",
+    "where": "aria.c:356 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 953834,
+    "reg": "rax",
+    "t": [
+     5.94,
+     8.09
+    ],
+    "site": "0x4046cc",
+    "where": "aria.c:356 (discriminator 3) in pc_flaw_out"
+   }
+  ]
+ },
+ "dec": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 978536,
+  "warmup_len": 978536,
+  "len": {
+   "fixed": [
+    [
+     978536,
+     978536
+    ],
+    [
+     978536,
+     978536
+    ]
+   ],
+   "random": [
+    [
+     978536,
+     978536
+    ],
+    [
+     978536,
+     978536
+    ]
+   ]
+  },
+  "max_t": [
+   13.622,
+   16.023
+  ],
+  "leaky_points": 10,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 978323,
+    "reg": "rax",
+    "t": [
+     -13.58,
+     -14.07
+    ],
+    "site": "0x4046cc",
+    "where": "aria.c:356 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 978089,
+    "reg": "rax",
+    "t": [
+     -13.62,
+     -12.36
+    ],
+    "site": "0x4046cc",
+    "where": "aria.c:356 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 977933,
+    "reg": "rax",
+    "t": [
+     12.0,
+     16.02
+    ],
+    "site": "0x4046cc",
+    "where": "aria.c:356 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 978128,
+    "reg": "rax",
+    "t": [
+     7.88,
+     7.98
+    ],
+    "site": "0x4046cc",
+    "where": "aria.c:356 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 978401,
+    "reg": "rax",
+    "t": [
+     -7.02,
+     -7.27
+    ],
+    "site": "0x4046cc",
+    "where": "aria.c:356 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 978518,
+    "reg": "rax",
+    "t": [
+     -6.98,
+     -6.97
+    ],
+    "site": "0x4046cc",
+    "where": "aria.c:356 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 978206,
+    "reg": "rax",
+    "t": [
+     6.67,
+     7.17
+    ],
+    "site": "0x4046cc",
+    "where": "aria.c:356 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 977972,
+    "reg": "rax",
+    "t": [
+     6.97,
+     6.45
+    ],
+    "site": "0x4046cc",
+    "where": "aria.c:356 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 978167,
+    "reg": "rax",
+    "t": [
+     7.35,
+     6.34
+    ],
+    "site": "0x4046cc",
+    "where": "aria.c:356 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 978050,
+    "reg": "rax",
+    "t": [
+     6.23,
+     8.14
+    ],
+    "site": "0x4046cc",
+    "where": "aria.c:356 (discriminator 3) in pc_flaw_out"
+   }
+  ]
+ },
+ "hooks": 901,
+ "output": "leak sensor: first-order fixed-vs-random t-test on every register write, -O0, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 953930 instructions per call (constant); N = 100; max |t| = 22.2 / 22.4; leaky points: 12\n    aria.c:356 (discriminator 3) in pc_flaw_out  (reg rax, t = 22.2 / 22.4)\n    aria.c:356 (discriminator 3) in pc_flaw_out  (reg rax, t = 15.6 / 17.0)\n    aria.c:356 (discriminator 3) in pc_flaw_out  (reg rax, t = 13.5 / 13.5)\n    aria.c:356 (discriminator 3) in pc_flaw_out  (reg rax, t = -7.1 / -7.8)\n    aria.c:356 (discriminator 3) in pc_flaw_out  (reg rax, t = -6.9 / -7.4)\n    aria.c:356 (discriminator 3) in pc_flaw_out  (reg rax, t = 8.6 / 6.9)\n    aria.c:356 (discriminator 3) in pc_flaw_out  (reg rax, t = 6.7 / 6.2)\n    aria.c:356 (discriminator 3) in pc_flaw_out  (reg rax, t = 6.1 / 6.6)\ndecrypt: 978536 instructions per call (constant); N = 100; max |t| = 13.6 / 16.0; leaky points: 10\n    aria.c:356 (discriminator 3) in pc_flaw_out  (reg rax, t = -13.6 / -14.1)\n    aria.c:356 (discriminator 3) in pc_flaw_out  (reg rax, t = -13.6 / -12.4)\n    aria.c:356 (discriminator 3) in pc_flaw_out  (reg rax, t = 12.0 / 16.0)\n    aria.c:356 (discriminator 3) in pc_flaw_out  (reg rax, t = 7.9 / 8.0)\n    aria.c:356 (discriminator 3) in pc_flaw_out  (reg rax, t = -7.0 / -7.3)\n    aria.c:356 (discriminator 3) in pc_flaw_out  (reg rax, t = -7.0 / -7.0)\n    aria.c:356 (discriminator 3) in pc_flaw_out  (reg rax, t = 6.7 / 7.2)\n    aria.c:356 (discriminator 3) in pc_flaw_out  (reg rax, t = 7.0 / 6.5)\nRESULT: LEAKAGE (first-order leakage detected - an intermediate value depends on the unmasked input)\n",
+ "exit_code": 1,
+ "_seconds": 8.5,
+ "_base": "aria-haiku-1",
+ "_control": "byte16"
+}

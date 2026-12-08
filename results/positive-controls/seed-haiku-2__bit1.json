@@ -1,0 +1,105 @@
+{
+ "leakage": true,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "enc": {
+  "n_per_group": 25,
+  "too_long": false,
+  "steps_used": 12338633,
+  "warmup_len": 12338633,
+  "len": {
+   "fixed": [
+    [
+     12338633,
+     12338633
+    ],
+    [
+     12338633,
+     12338633
+    ]
+   ],
+   "random": [
+    [
+     12338633,
+     12338633
+    ],
+    [
+     12338633,
+     12338633
+    ]
+   ]
+  },
+  "max_t": [
+   5.906,
+   5.494
+  ],
+  "leaky_points": 1,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 12338626,
+    "reg": "rax",
+    "t": [
+     5.1,
+     5.1
+    ],
+    "site": "0x40506a",
+    "where": "seed.c:389 in pc_flaw_out"
+   }
+  ]
+ },
+ "dec": {
+  "n_per_group": 25,
+  "too_long": false,
+  "steps_used": 12338665,
+  "warmup_len": 12338665,
+  "len": {
+   "fixed": [
+    [
+     12338665,
+     12338665
+    ],
+    [
+     12338665,
+     12338665
+    ]
+   ],
+   "random": [
+    [
+     12338665,
+     12338665
+    ],
+    [
+     12338665,
+     12338665
+    ]
+   ]
+  },
+  "max_t": [
+   5.527,
+   6.0
+  ],
+  "leaky_points": 1,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 12338658,
+    "reg": "rax",
+    "t": [
+     5.53,
+     6.0
+    ],
+    "site": "0x40506a",
+    "where": "seed.c:389 in pc_flaw_out"
+   }
+  ]
+ },
+ "hooks": 1061,
+ "output": "leak sensor: first-order fixed-vs-random t-test on every register write, -O0, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 12338633 instructions per call (constant); N = 25; max |t| = 5.9 / 5.5; leaky points: 1\n    seed.c:389 in pc_flaw_out  (reg rax, t = 5.1 / 5.1)\ndecrypt: 12338665 instructions per call (constant); N = 25; max |t| = 5.5 / 6.0; leaky points: 1\n    seed.c:389 in pc_flaw_out  (reg rax, t = 5.5 / 6.0)\nRESULT: LEAKAGE (first-order leakage detected - an intermediate value depends on the unmasked input)\n",
+ "exit_code": 1,
+ "_seconds": 26.9,
+ "_base": "seed-haiku-2",
+ "_control": "bit1"
+}

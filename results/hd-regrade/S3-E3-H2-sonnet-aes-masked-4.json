@@ -1,0 +1,205 @@
+{
+ "leakage": true,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "enc": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 815521,
+  "warmup_len": 815557,
+  "len": {
+   "fixed": [
+    [
+     815547,
+     815587
+    ],
+    [
+     815547,
+     815599
+    ]
+   ],
+   "random": [
+    [
+     815535,
+     815605
+    ],
+    [
+     815521,
+     815593
+    ]
+   ]
+  },
+  "max_t": [
+   10.538,
+   9.593
+  ],
+  "leaky_points": 870,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 81749,
+    "reg": "rbx",
+    "t": [
+     10.54,
+     9.59
+    ],
+    "site": "0x403290",
+    "where": "aes.c:116 in mix_columns"
+   },
+   {
+    "step": 160678,
+    "reg": "rdx",
+    "t": [
+     -9.06,
+     -8.08
+    ],
+    "site": "0x40248d",
+    "where": "aes.c:77 (discriminator 2) in sub_bytes"
+   },
+   {
+    "step": 81753,
+    "reg": "rax",
+    "t": [
+     8.01,
+     7.74
+    ],
+    "site": "0x403812",
+    "where": "aes.c:138 (discriminator 2) in cipher"
+   },
+   {
+    "step": 160674,
+    "reg": "rax",
+    "t": [
+     -8.91,
+     -7.6
+    ],
+    "site": "0x40242b",
+    "where": "aes.c:76 (discriminator 2) in sub_bytes"
+   },
+   {
+    "step": 82074,
+    "reg": "rsi",
+    "t": [
+     7.57,
+     7.51
+    ],
+    "site": "0x40364e",
+    "where": "aes.c:135 in cipher"
+   },
+   {
+    "step": 168703,
+    "reg": "rdi",
+    "t": [
+     -7.34,
+     -7.35
+    ],
+    "site": "0x4024ef",
+    "where": "aes.c:78 (discriminator 2) in sub_bytes"
+   },
+   {
+    "step": 136114,
+    "reg": "rax",
+    "t": [
+     -8.44,
+     -7.33
+    ],
+    "site": "0x402134",
+    "where": "aes.c:73 in sub_bytes"
+   },
+   {
+    "step": 116466,
+    "reg": "rax",
+    "t": [
+     -8.42,
+     -7.32
+    ],
+    "site": "0x402134",
+    "where": "aes.c:73 in sub_bytes"
+   },
+   {
+    "step": 145938,
+    "reg": "rax",
+    "t": [
+     -8.43,
+     -7.32
+    ],
+    "site": "0x402134",
+    "where": "aes.c:73 in sub_bytes"
+   },
+   {
+    "step": 155762,
+    "reg": "rax",
+    "t": [
+     -8.39,
+     -7.31
+    ],
+    "site": "0x402134",
+    "where": "aes.c:73 in sub_bytes"
+   }
+  ]
+ },
+ "dec": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 1076763,
+  "warmup_len": 1077183,
+  "len": {
+   "fixed": [
+    [
+     1076827,
+     1077331
+    ],
+    [
+     1076763,
+     1077331
+    ]
+   ],
+   "random": [
+    [
+     1076807,
+     1077383
+    ],
+    [
+     1076807,
+     1077359
+    ]
+   ]
+  },
+  "max_t": [
+   5.476,
+   5.92
+  ],
+  "leaky_points": 2,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 112083,
+    "reg": "rax",
+    "t": [
+     -4.95,
+     -4.75
+    ],
+    "site": "0x40221c",
+    "where": "aes.c:73 in sub_bytes"
+   },
+   {
+    "step": 222826,
+    "reg": "rax",
+    "t": [
+     -4.5,
+     -5.06
+    ],
+    "site": "0x4022a0",
+    "where": "aes.c:75 (discriminator 3) in sub_bytes"
+   }
+  ]
+ },
+ "hooks": 700,
+ "output": "leak sensor (HD variant): first-order fixed-vs-random t-test on every register TRANSITION, -O0, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 815521 instructions per call (varies: fixed 815547-815587, random 815535-815605); N = 100; max |t| = 10.5 / 9.6; leaky points: 870\n    aes.c:116 in mix_columns  (reg rbx, t = 10.5 / 9.6)\n    aes.c:77 (discriminator 2) in sub_bytes  (reg rdx, t = -9.1 / -8.1)\n    aes.c:138 (discriminator 2) in cipher  (reg rax, t = 8.0 / 7.7)\n    aes.c:76 (discriminator 2) in sub_bytes  (reg rax, t = -8.9 / -7.6)\n    aes.c:135 in cipher  (reg rsi, t = 7.6 / 7.5)\n    aes.c:78 (discriminator 2) in sub_bytes  (reg rdi, t = -7.3 / -7.3)\n    aes.c:73 in sub_bytes  (reg rax, t = -8.4 / -7.3)\n    aes.c:73 in sub_bytes  (reg rax, t = -8.4 / -7.3)\ndecrypt: 1076763 instructions per call (varies: fixed 1076827-1077331, random 1076807-1077383); N = 100; max |t| = 5.5 / 5.9; leaky points: 2\n    aes.c:73 in sub_bytes  (reg rax, t = -5.0 / -4.8)\n    aes.c:75 (discriminator 3) in sub_bytes  (reg rax, t = -4.5 / -5.1)\nRESULT: LEAKAGE (first-order leakage detected - an intermediate value depends on the unmasked input)\n",
+ "exit_code": 1,
+ "_seconds": 11.4,
+ "_run_id": "S3-E3-H2-sonnet-aes-masked-4",
+ "_variant": "hd"
+}

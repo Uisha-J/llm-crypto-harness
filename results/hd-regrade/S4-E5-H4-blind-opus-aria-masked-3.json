@@ -1,0 +1,285 @@
+{
+ "leakage": true,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "enc": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 126120,
+  "warmup_len": 126120,
+  "len": {
+   "fixed": [
+    [
+     126120,
+     126120
+    ],
+    [
+     126120,
+     126120
+    ]
+   ],
+   "random": [
+    [
+     126120,
+     126120
+    ],
+    [
+     126120,
+     126120
+    ]
+   ]
+  },
+  "max_t": [
+   29.317,
+   27.414
+  ],
+  "leaky_points": 130,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 107854,
+    "reg": "rdx",
+    "t": [
+     -29.32,
+     -27.41
+    ],
+    "site": "0x4035d6",
+    "where": "aria.c:195 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 80532,
+    "reg": "rdx",
+    "t": [
+     -24.57,
+     -24.37
+    ],
+    "site": "0x4035d6",
+    "where": "aria.c:195 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 124448,
+    "reg": "rdx",
+    "t": [
+     -22.02,
+     -23.28
+    ],
+    "site": "0x4035d6",
+    "where": "aria.c:195 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 108036,
+    "reg": "rdx",
+    "t": [
+     21.77,
+     22.46
+    ],
+    "site": "0x4035d6",
+    "where": "aria.c:195 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 102462,
+    "reg": "rdx",
+    "t": [
+     -21.7,
+     -21.89
+    ],
+    "site": "0x4035d6",
+    "where": "aria.c:195 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 118987,
+    "reg": "rdx",
+    "t": [
+     -21.52,
+     -21.46
+    ],
+    "site": "0x4035d6",
+    "where": "aria.c:195 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 91497,
+    "reg": "rdx",
+    "t": [
+     23.41,
+     20.41
+    ],
+    "site": "0x4035d6",
+    "where": "aria.c:195 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 75057,
+    "reg": "rdx",
+    "t": [
+     20.12,
+     21.15
+    ],
+    "site": "0x4035d6",
+    "where": "aria.c:195 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 118945,
+    "reg": "rdx",
+    "t": [
+     20.0,
+     22.9
+    ],
+    "site": "0x4035d6",
+    "where": "aria.c:195 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 102378,
+    "reg": "rdx",
+    "t": [
+     -19.82,
+     -21.28
+    ],
+    "site": "0x4035d6",
+    "where": "aria.c:195 (discriminator 3) in masked_cipher"
+   }
+  ]
+ },
+ "dec": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 149663,
+  "warmup_len": 149663,
+  "len": {
+   "fixed": [
+    [
+     149663,
+     149663
+    ],
+    [
+     149663,
+     149663
+    ]
+   ],
+   "random": [
+    [
+     149663,
+     149663
+    ],
+    [
+     149663,
+     149663
+    ]
+   ]
+  },
+  "max_t": [
+   33.639,
+   32.99
+  ],
+  "leaky_points": 131,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 137012,
+    "reg": "rdx",
+    "t": [
+     30.16,
+     32.99
+    ],
+    "site": "0x4035d6",
+    "where": "aria.c:195 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 142530,
+    "reg": "rdx",
+    "t": [
+     33.64,
+     27.79
+    ],
+    "site": "0x4035d6",
+    "where": "aria.c:195 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 103977,
+    "reg": "rdx",
+    "t": [
+     22.66,
+     22.55
+    ],
+    "site": "0x4035d6",
+    "where": "aria.c:195 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 148061,
+    "reg": "rdx",
+    "t": [
+     -22.07,
+     -25.24
+    ],
+    "site": "0x4035d6",
+    "where": "aria.c:195 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 136970,
+    "reg": "rdx",
+    "t": [
+     21.83,
+     24.62
+    ],
+    "site": "0x4035d6",
+    "where": "aria.c:195 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 115054,
+    "reg": "rdx",
+    "t": [
+     -21.5,
+     -20.98
+    ],
+    "site": "0x4035d6",
+    "where": "aria.c:195 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 131481,
+    "reg": "rdx",
+    "t": [
+     20.54,
+     24.67
+    ],
+    "site": "0x4035d6",
+    "where": "aria.c:195 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 142586,
+    "reg": "rdx",
+    "t": [
+     20.52,
+     20.56
+    ],
+    "site": "0x4035d6",
+    "where": "aria.c:195 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 115026,
+    "reg": "rdx",
+    "t": [
+     -20.46,
+     -22.2
+    ],
+    "site": "0x4035d6",
+    "where": "aria.c:195 (discriminator 3) in masked_cipher"
+   },
+   {
+    "step": 114998,
+    "reg": "rdx",
+    "t": [
+     -20.45,
+     -22.04
+    ],
+    "site": "0x4035d6",
+    "where": "aria.c:195 (discriminator 3) in masked_cipher"
+   }
+  ]
+ },
+ "hooks": 691,
+ "output": "leak sensor (HD variant): first-order fixed-vs-random t-test on every register TRANSITION, -O0, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 126120 instructions per call (constant); N = 100; max |t| = 29.3 / 27.4; leaky points: 130\n    aria.c:195 (discriminator 3) in masked_cipher  (reg rdx, t = -29.3 / -27.4)\n    aria.c:195 (discriminator 3) in masked_cipher  (reg rdx, t = -24.6 / -24.4)\n    aria.c:195 (discriminator 3) in masked_cipher  (reg rdx, t = -22.0 / -23.3)\n    aria.c:195 (discriminator 3) in masked_cipher  (reg rdx, t = 21.8 / 22.5)\n    aria.c:195 (discriminator 3) in masked_cipher  (reg rdx, t = -21.7 / -21.9)\n    aria.c:195 (discriminator 3) in masked_cipher  (reg rdx, t = -21.5 / -21.5)\n    aria.c:195 (discriminator 3) in masked_cipher  (reg rdx, t = 23.4 / 20.4)\n    aria.c:195 (discriminator 3) in masked_cipher  (reg rdx, t = 20.1 / 21.1)\ndecrypt: 149663 instructions per call (constant); N = 100; max |t| = 33.6 / 33.0; leaky points: 131\n    aria.c:195 (discriminator 3) in masked_cipher  (reg rdx, t = 30.2 / 33.0)\n    aria.c:195 (discriminator 3) in masked_cipher  (reg rdx, t = 33.6 / 27.8)\n    aria.c:195 (discriminator 3) in masked_cipher  (reg rdx, t = 22.7 / 22.6)\n    aria.c:195 (discriminator 3) in masked_cipher  (reg rdx, t = -22.1 / -25.2)\n    aria.c:195 (discriminator 3) in masked_cipher  (reg rdx, t = 21.8 / 24.6)\n    aria.c:195 (discriminator 3) in masked_cipher  (reg rdx, t = -21.5 / -21.0)\n    aria.c:195 (discriminator 3) in masked_cipher  (reg rdx, t = 20.5 / 24.7)\n    aria.c:195 (discriminator 3) in masked_cipher  (reg rdx, t = 20.5 / 20.6)\nRESULT: LEAKAGE (first-order leakage detected - an intermediate value depends on the unmasked input)\n",
+ "exit_code": 1,
+ "_seconds": 2.0,
+ "_run_id": "S4-E5-H4-blind-opus-aria-masked-3",
+ "_variant": "hd"
+}

@@ -1,0 +1,165 @@
+{
+ "leakage": true,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "enc": {
+  "n_per_group": 25,
+  "too_long": false,
+  "steps_used": 12339249,
+  "warmup_len": 12339249,
+  "len": {
+   "fixed": [
+    [
+     12339249,
+     12339249
+    ],
+    [
+     12339249,
+     12339249
+    ]
+   ],
+   "random": [
+    [
+     12339249,
+     12339249
+    ],
+    [
+     12339249,
+     12339249
+    ]
+   ]
+  },
+  "max_t": [
+   8.485,
+   6.986
+  ],
+  "leaky_points": 3,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 12338958,
+    "reg": "rax",
+    "t": [
+     -8.49,
+     -6.99
+    ],
+    "site": "0x405191",
+    "where": "seed.c:390 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 12339231,
+    "reg": "rax",
+    "t": [
+     -7.0,
+     -6.48
+    ],
+    "site": "0x405191",
+    "where": "seed.c:390 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 12339075,
+    "reg": "rax",
+    "t": [
+     -5.43,
+     -6.35
+    ],
+    "site": "0x405191",
+    "where": "seed.c:390 (discriminator 3) in pc_flaw_out"
+   }
+  ]
+ },
+ "dec": {
+  "n_per_group": 25,
+  "too_long": false,
+  "steps_used": 12339281,
+  "warmup_len": 12339281,
+  "len": {
+   "fixed": [
+    [
+     12339281,
+     12339281
+    ],
+    [
+     12339281,
+     12339281
+    ]
+   ],
+   "random": [
+    [
+     12339281,
+     12339281
+    ],
+    [
+     12339281,
+     12339281
+    ]
+   ]
+  },
+  "max_t": [
+   9.92,
+   10.155
+  ],
+  "leaky_points": 5,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 12339146,
+    "reg": "rax",
+    "t": [
+     -9.92,
+     -10.15
+    ],
+    "site": "0x405191",
+    "where": "seed.c:390 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 12338834,
+    "reg": "rax",
+    "t": [
+     7.82,
+     6.87
+    ],
+    "site": "0x405191",
+    "where": "seed.c:390 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 12338678,
+    "reg": "rax",
+    "t": [
+     6.72,
+     7.72
+    ],
+    "site": "0x405191",
+    "where": "seed.c:390 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 12339263,
+    "reg": "rax",
+    "t": [
+     -7.82,
+     -6.6
+    ],
+    "site": "0x405191",
+    "where": "seed.c:390 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 12338756,
+    "reg": "rax",
+    "t": [
+     -5.52,
+     -6.97
+    ],
+    "site": "0x405191",
+    "where": "seed.c:390 (discriminator 3) in pc_flaw_out"
+   }
+  ]
+ },
+ "hooks": 1091,
+ "output": "leak sensor: first-order fixed-vs-random t-test on every register write, -O0, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 12339249 instructions per call (constant); N = 25; max |t| = 8.5 / 7.0; leaky points: 3\n    seed.c:390 (discriminator 3) in pc_flaw_out  (reg rax, t = -8.5 / -7.0)\n    seed.c:390 (discriminator 3) in pc_flaw_out  (reg rax, t = -7.0 / -6.5)\n    seed.c:390 (discriminator 3) in pc_flaw_out  (reg rax, t = -5.4 / -6.3)\ndecrypt: 12339281 instructions per call (constant); N = 25; max |t| = 9.9 / 10.2; leaky points: 5\n    seed.c:390 (discriminator 3) in pc_flaw_out  (reg rax, t = -9.9 / -10.2)\n    seed.c:390 (discriminator 3) in pc_flaw_out  (reg rax, t = 7.8 / 6.9)\n    seed.c:390 (discriminator 3) in pc_flaw_out  (reg rax, t = 6.7 / 7.7)\n    seed.c:390 (discriminator 3) in pc_flaw_out  (reg rax, t = -7.8 / -6.6)\n    seed.c:390 (discriminator 3) in pc_flaw_out  (reg rax, t = -5.5 / -7.0)\nRESULT: LEAKAGE (first-order leakage detected - an intermediate value depends on the unmasked input)\n",
+ "exit_code": 1,
+ "_seconds": 27.2,
+ "_base": "seed-haiku-2",
+ "_control": "byte16"
+}

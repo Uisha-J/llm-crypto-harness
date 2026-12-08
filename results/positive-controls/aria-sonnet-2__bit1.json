@@ -1,0 +1,105 @@
+{
+ "leakage": true,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "enc": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 815296,
+  "warmup_len": 815296,
+  "len": {
+   "fixed": [
+    [
+     815296,
+     815296
+    ],
+    [
+     815296,
+     815296
+    ]
+   ],
+   "random": [
+    [
+     815296,
+     815296
+    ],
+    [
+     815296,
+     815296
+    ]
+   ]
+  },
+  "max_t": [
+   9.183,
+   10.78
+  ],
+  "leaky_points": 1,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 815289,
+    "reg": "rax",
+    "t": [
+     -9.18,
+     -10.78
+    ],
+    "site": "0x405aba",
+    "where": "aria.c:258 in pc_flaw_out"
+   }
+  ]
+ },
+ "dec": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 820928,
+  "warmup_len": 820928,
+  "len": {
+   "fixed": [
+    [
+     820928,
+     820928
+    ],
+    [
+     820928,
+     820928
+    ]
+   ],
+   "random": [
+    [
+     820928,
+     820928
+    ],
+    [
+     820928,
+     820928
+    ]
+   ]
+  },
+  "max_t": [
+   11.0,
+   11.456
+  ],
+  "leaky_points": 1,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 820921,
+    "reg": "rax",
+    "t": [
+     11.0,
+     11.46
+    ],
+    "site": "0x405aba",
+    "where": "aria.c:258 in pc_flaw_out"
+   }
+  ]
+ },
+ "hooks": 1224,
+ "output": "leak sensor: first-order fixed-vs-random t-test on every register write, -O0, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 815296 instructions per call (constant); N = 100; max |t| = 9.2 / 10.8; leaky points: 1\n    aria.c:258 in pc_flaw_out  (reg rax, t = -9.2 / -10.8)\ndecrypt: 820928 instructions per call (constant); N = 100; max |t| = 11.0 / 11.5; leaky points: 1\n    aria.c:258 in pc_flaw_out  (reg rax, t = 11.0 / 11.5)\nRESULT: LEAKAGE (first-order leakage detected - an intermediate value depends on the unmasked input)\n",
+ "exit_code": 1,
+ "_seconds": 7.9,
+ "_base": "aria-sonnet-2",
+ "_control": "bit1"
+}

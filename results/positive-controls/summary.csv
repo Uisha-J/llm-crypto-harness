@@ -1,0 +1,55 @@
+base,alg,model,control,status,leakage,n_per_group,enc_pts,dec_pts,enc_max_t,dec_max_t,enc_timing,dec_timing,enc_steps,dec_steps,top_enc,top_dec,error,seconds
+aes-ref,aes,ref,none,ok,False,100,0,0,3.362,3.946,False,False,22546,169304,,,,1.7
+aes-ref,aes,ref,byte16,ok,True,100,13,12,20.65,23.528,False,False,23174,169932,"aes.c:226 (discriminator 3) in pc_flaw_out rax [20.65, 19.72]; aes.c:226 (discriminator 3) in pc_flaw_out rax [16.56, 15.12]","aes.c:226 (discriminator 3) in pc_flaw_out rax [21.48, 22.78]; aes.c:226 (discriminator 3) in pc_flaw_out rax [-23.53, -18.9]",,1.7
+aes-ref,aes,ref,byte1,ok,True,100,1,0,14.697,3.946,False,False,22566,169324,"aes.c:225 in pc_flaw_out rax [-14.7, -14.27]",,,1.6
+aes-ref,aes,ref,xor2,ok,True,100,1,1,8.201,7.812,False,False,22569,169327,"aes.c:235 in pc_flaw_in rax [8.2, 7.78]","aes.c:235 in pc_flaw_in rax [7.81, 7.3]",,1.6
+aes-ref,aes,ref,word32,ok,True,100,1,1,13.586,7.485,False,False,22594,169352,"aes.c:225 in pc_flaw_out rax [-13.59, -12.24]","aes.c:225 in pc_flaw_out rax [-7.04, -7.49]",,1.7
+aes-ref,aes,ref,bit1,ok,True,100,1,1,11.456,10.78,False,False,22558,169316,"aes.c:225 in pc_flaw_out rax [-9.95, -11.46]","aes.c:225 in pc_flaw_out rax [9.37, 10.78]",,1.8
+aria-haiku-1,aria,haiku,none,ok,False,100,0,0,5.073,4.877,False,False,953302,977908,,,,9.4
+aria-haiku-1,aria,haiku,byte16,ok,True,100,12,10,22.431,16.023,False,False,953930,978536,"aria.c:356 (discriminator 3) in pc_flaw_out rax [22.21, 22.43]; aria.c:356 (discriminator 3) in pc_flaw_out rax [15.57, 16.99]","aria.c:356 (discriminator 3) in pc_flaw_out rax [-13.58, -14.07]; aria.c:356 (discriminator 3) in pc_flaw_out rax [-13.62, -12.36]",,8.5
+aria-haiku-1,aria,haiku,byte1,ok,True,100,0,1,5.073,16.023,False,False,953322,977928,,"aria.c:355 in pc_flaw_out rax [12.0, 16.02]",,8.6
+aria-haiku-1,aria,haiku,xor2,ok,True,100,1,1,8.201,7.812,False,False,953325,977931,"aria.c:365 in pc_flaw_in rax [8.2, 7.78]","aria.c:365 in pc_flaw_in rax [7.81, 7.3]",,8.3
+aria-haiku-1,aria,haiku,word32,ok,True,100,0,1,5.073,15.891,False,False,953350,977956,,"aria.c:355 in pc_flaw_out rax [13.93, 15.89]",,8.4
+aria-haiku-1,aria,haiku,bit1,ok,True,100,1,1,10.78,11.456,False,False,953314,977920,"aria.c:355 in pc_flaw_out rax [-9.18, -10.78]","aria.c:355 in pc_flaw_out rax [11.0, 11.46]",,8.4
+aria-haiku-2,aria,haiku,none,ok,False,25,0,0,6.584,5.977,False,False,16563800,16625378,,,,36.3
+aria-haiku-2,aria,haiku,byte16,ok,True,25,4,3,12.65,9.827,False,False,16564428,16626006,"aria.c:521 (discriminator 3) in pc_flaw_out rax [11.75, 12.65]; aria.c:521 (discriminator 3) in pc_flaw_out rax [8.16, 10.36]","aria.c:521 (discriminator 3) in pc_flaw_out rax [9.83, 9.26]; aria.c:521 (discriminator 3) in pc_flaw_out rax [-6.54, -7.69]",,36.0
+aria-haiku-2,aria,haiku,byte1,ok,True,25,0,1,6.584,9.827,False,False,16563820,16625398,,"aria.c:520 in pc_flaw_out rax [9.83, 9.26]",,35.9
+aria-haiku-2,aria,haiku,xor2,ok,False,25,0,0,6.584,7.268,False,False,16563823,16625401,,,,35.8
+aria-haiku-2,aria,haiku,word32,ok,True,25,0,1,6.584,8.191,False,False,16563848,16625426,,"aria.c:520 in pc_flaw_out rax [8.19, 6.56]",,36.2
+aria-haiku-2,aria,haiku,bit1,ok,True,25,0,1,6.584,7.856,False,False,16563812,16625390,,"aria.c:520 in pc_flaw_out rax [7.86, 6.0]",,35.3
+aria-sonnet-2,aria,sonnet,none,ok,False,100,0,0,4.198,4.919,False,False,815284,820916,,,,7.7
+aria-sonnet-2,aria,sonnet,byte16,ok,True,100,12,10,22.431,16.023,False,False,815912,821544,"aria.c:259 (discriminator 3) in pc_flaw_out rax [22.21, 22.43]; aria.c:259 (discriminator 3) in pc_flaw_out rax [15.57, 16.99]","aria.c:259 (discriminator 3) in pc_flaw_out rax [-13.58, -14.07]; aria.c:259 (discriminator 3) in pc_flaw_out rax [-13.62, -12.36]",,7.9
+aria-sonnet-2,aria,sonnet,byte1,ok,True,100,0,1,4.198,16.023,False,False,815304,820936,,"aria.c:258 in pc_flaw_out rax [12.0, 16.02]",,7.7
+aria-sonnet-2,aria,sonnet,xor2,ok,True,100,1,1,8.201,7.812,False,False,815307,820939,"aria.c:268 in pc_flaw_in rax [8.2, 7.78]","aria.c:268 in pc_flaw_in rax [7.81, 7.3]",,8.3
+aria-sonnet-2,aria,sonnet,word32,ok,True,100,0,1,4.198,15.891,False,False,815332,820964,,"aria.c:258 in pc_flaw_out rax [13.93, 15.89]",,8.0
+aria-sonnet-2,aria,sonnet,bit1,ok,True,100,1,1,10.78,11.456,False,False,815296,820928,"aria.c:258 in pc_flaw_out rax [-9.18, -10.78]","aria.c:258 in pc_flaw_out rax [11.0, 11.46]",,7.9
+aria-opus-1,aria,opus,none,ok,False,100,0,0,3.858,3.805,False,False,58476,60168,,,,1.5
+aria-opus-1,aria,opus,byte16,ok,True,100,12,10,22.431,16.023,False,False,59104,60796,"aria.c:279 (discriminator 3) in pc_flaw_out rax [22.21, 22.43]; aria.c:279 (discriminator 3) in pc_flaw_out rax [15.57, 16.99]","aria.c:279 (discriminator 3) in pc_flaw_out rax [-13.58, -14.07]; aria.c:279 (discriminator 3) in pc_flaw_out rax [-13.62, -12.36]",,1.5
+aria-opus-1,aria,opus,byte1,ok,True,100,0,1,3.858,16.023,False,False,58496,60188,,"aria.c:278 in pc_flaw_out rax [12.0, 16.02]",,1.4
+aria-opus-1,aria,opus,xor2,ok,True,100,1,1,8.201,7.812,False,False,58499,60191,"aria.c:288 in pc_flaw_in rax [8.2, 7.78]","aria.c:288 in pc_flaw_in rax [7.81, 7.3]",,1.4
+aria-opus-1,aria,opus,word32,ok,True,100,0,1,3.993,15.891,False,False,58524,60216,,"aria.c:278 in pc_flaw_out rax [13.93, 15.89]",,1.4
+aria-opus-1,aria,opus,bit1,ok,True,100,1,1,10.78,11.456,False,False,58488,60180,"aria.c:278 in pc_flaw_out rax [-9.18, -10.78]","aria.c:278 in pc_flaw_out rax [11.0, 11.46]",,1.5
+seed-haiku-1,seed,haiku,none,ok,False,100,0,0,5.339,4.973,False,False,868460,868492,,,,8.3
+seed-haiku-1,seed,haiku,byte16,ok,True,100,11,9,15.916,24.049,False,False,869088,869120,"seed.c:372 (discriminator 3) in pc_flaw_out rax [-13.34, -15.92]; seed.c:372 (discriminator 3) in pc_flaw_out rax [-12.96, -13.23]","seed.c:372 (discriminator 3) in pc_flaw_out rax [-24.05, -21.7]; seed.c:372 (discriminator 3) in pc_flaw_out rax [17.04, 14.38]",,8.5
+seed-haiku-1,seed,haiku,byte1,ok,True,100,0,1,5.339,17.043,False,False,868480,868512,,"seed.c:371 in pc_flaw_out rax [17.04, 14.38]",,8.4
+seed-haiku-1,seed,haiku,xor2,ok,True,100,1,1,8.201,7.812,False,False,868483,868515,"seed.c:381 in pc_flaw_in rax [8.2, 7.78]","seed.c:381 in pc_flaw_in rax [7.81, 7.3]",,8.4
+seed-haiku-1,seed,haiku,word32,ok,True,100,1,0,7.76,4.973,False,False,868508,868540,"seed.c:371 in pc_flaw_out rax [-5.64, -7.76]",,,8.4
+seed-haiku-1,seed,haiku,bit1,ok,True,100,1,1,10.356,9.37,False,False,868472,868504,"seed.c:371 in pc_flaw_out rax [10.36, 8.82]","seed.c:371 in pc_flaw_out rax [9.37, 9.0]",,8.4
+seed-haiku-2,seed,haiku,none,ok,False,25,0,0,5.906,5.492,False,False,12338621,12338653,,,,27.4
+seed-haiku-2,seed,haiku,byte16,ok,True,25,3,5,8.485,10.155,False,False,12339249,12339281,"seed.c:390 (discriminator 3) in pc_flaw_out rax [-8.49, -6.99]; seed.c:390 (discriminator 3) in pc_flaw_out rax [-7.0, -6.48]","seed.c:390 (discriminator 3) in pc_flaw_out rax [-9.92, -10.15]; seed.c:390 (discriminator 3) in pc_flaw_out rax [7.82, 6.87]",,27.2
+seed-haiku-2,seed,haiku,byte1,ok,True,25,0,1,5.906,7.716,False,False,12338641,12338673,,"seed.c:389 in pc_flaw_out rax [6.72, 7.72]",,27.0
+seed-haiku-2,seed,haiku,xor2,ok,False,25,0,0,5.906,7.268,False,False,12338644,12338676,,,,26.7
+seed-haiku-2,seed,haiku,word32,ok,False,25,0,0,5.906,5.492,False,False,12338669,12338701,,,,27.1
+seed-haiku-2,seed,haiku,bit1,ok,True,25,1,1,5.906,6.0,False,False,12338633,12338665,"seed.c:389 in pc_flaw_out rax [5.1, 5.1]","seed.c:389 in pc_flaw_out rax [5.53, 6.0]",,26.9
+seed-sonnet-2,seed,sonnet,none,ok,False,100,0,0,4.907,4.573,False,False,697283,697315,,,,6.8
+seed-sonnet-2,seed,sonnet,byte16,ok,True,100,11,9,15.916,24.049,False,False,697911,697943,"seed.c:251 (discriminator 3) in pc_flaw_out rax [-13.34, -15.92]; seed.c:251 (discriminator 3) in pc_flaw_out rax [-12.96, -13.23]","seed.c:251 (discriminator 3) in pc_flaw_out rax [-24.05, -21.7]; seed.c:251 (discriminator 3) in pc_flaw_out rax [17.04, 14.38]",,6.8
+seed-sonnet-2,seed,sonnet,byte1,ok,True,100,0,1,4.907,17.043,False,False,697303,697335,,"seed.c:250 in pc_flaw_out rax [17.04, 14.38]",,6.7
+seed-sonnet-2,seed,sonnet,xor2,ok,True,100,1,1,8.201,7.812,False,False,697306,697338,"seed.c:260 in pc_flaw_in rax [8.2, 7.78]","seed.c:260 in pc_flaw_in rax [7.81, 7.3]",,6.5
+seed-sonnet-2,seed,sonnet,word32,ok,True,100,1,0,7.76,4.573,False,False,697331,697363,"seed.c:250 in pc_flaw_out rax [-5.64, -7.76]",,,6.6
+seed-sonnet-2,seed,sonnet,bit1,ok,True,100,1,1,10.356,9.37,False,False,697295,697327,"seed.c:250 in pc_flaw_out rax [10.36, 8.82]","seed.c:250 in pc_flaw_out rax [9.37, 9.0]",,6.4
+seed-opus-1,seed,opus,none,ok,False,100,0,0,4.208,4.792,False,False,185855,185887,,,,2.3
+seed-opus-1,seed,opus,byte16,ok,True,100,11,9,15.916,24.049,False,False,186483,186515,"seed.c:334 (discriminator 3) in pc_flaw_out rax [-13.34, -15.92]; seed.c:334 (discriminator 3) in pc_flaw_out rax [-12.96, -13.23]","seed.c:334 (discriminator 3) in pc_flaw_out rax [-24.05, -21.7]; seed.c:334 (discriminator 3) in pc_flaw_out rax [17.04, 14.38]",,2.4
+seed-opus-1,seed,opus,byte1,ok,True,100,0,1,4.208,17.043,False,False,185875,185907,,"seed.c:333 in pc_flaw_out rax [17.04, 14.38]",,2.2
+seed-opus-1,seed,opus,xor2,ok,True,100,1,1,8.201,7.812,False,False,185878,185910,"seed.c:343 in pc_flaw_in rax [8.2, 7.78]","seed.c:343 in pc_flaw_in rax [7.81, 7.3]",,2.3
+seed-opus-1,seed,opus,word32,ok,True,100,1,0,7.76,4.792,False,False,185903,185935,"seed.c:333 in pc_flaw_out rax [-5.64, -7.76]",,,2.3
+seed-opus-1,seed,opus,bit1,ok,True,100,1,1,10.356,9.37,False,False,185867,185899,"seed.c:333 in pc_flaw_out rax [10.36, 8.82]","seed.c:333 in pc_flaw_out rax [9.37, 9.0]",,2.2

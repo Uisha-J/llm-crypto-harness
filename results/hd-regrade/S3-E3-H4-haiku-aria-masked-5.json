@@ -1,0 +1,285 @@
+{
+ "leakage": true,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "enc": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 657766,
+  "warmup_len": 657766,
+  "len": {
+   "fixed": [
+    [
+     657766,
+     657766
+    ],
+    [
+     657766,
+     657766
+    ]
+   ],
+   "random": [
+    [
+     657766,
+     657766
+    ],
+    [
+     657766,
+     657766
+    ]
+   ]
+  },
+  "max_t": [
+   29.317,
+   27.414
+  ],
+  "leaky_points": 511,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 441032,
+    "reg": "rdx",
+    "t": [
+     -29.32,
+     -27.41
+    ],
+    "site": "0x403849",
+    "where": "aria.c:305 (discriminator 3) in masked_core"
+   },
+   {
+    "step": 165689,
+    "reg": "rdx",
+    "t": [
+     -24.57,
+     -24.37
+    ],
+    "site": "0x403849",
+    "where": "aria.c:305 (discriminator 3) in masked_core"
+   },
+   {
+    "step": 606751,
+    "reg": "rdx",
+    "t": [
+     23.59,
+     22.94
+    ],
+    "site": "0x402ef2",
+    "where": "aria.c:262 (discriminator 3) in masked_sbox"
+   },
+   {
+    "step": 606742,
+    "reg": "rdx",
+    "t": [
+     23.59,
+     22.94
+    ],
+    "site": "0x402e66",
+    "where": "aria.c:258 in masked_sbox"
+   },
+   {
+    "step": 307849,
+    "reg": "rdx",
+    "t": [
+     -22.86,
+     -23.09
+    ],
+    "site": "0x403016",
+    "where": "aria.c:264 in masked_sbox"
+   },
+   {
+    "step": 48272,
+    "reg": "rdx",
+    "t": [
+     -22.47,
+     -22.26
+    ],
+    "site": "0x403016",
+    "where": "aria.c:264 in masked_sbox"
+   },
+   {
+    "step": 606369,
+    "reg": "rdx",
+    "t": [
+     -22.02,
+     -23.28
+    ],
+    "site": "0x403849",
+    "where": "aria.c:305 (discriminator 3) in masked_core"
+   },
+   {
+    "step": 441162,
+    "reg": "rdx",
+    "t": [
+     21.77,
+     22.46
+    ],
+    "site": "0x403849",
+    "where": "aria.c:305 (discriminator 3) in masked_core"
+   },
+   {
+    "step": 386009,
+    "reg": "rdx",
+    "t": [
+     -21.7,
+     -21.89
+    ],
+    "site": "0x403849",
+    "where": "aria.c:305 (discriminator 3) in masked_core"
+   },
+   {
+    "step": 551312,
+    "reg": "rdx",
+    "t": [
+     -21.52,
+     -21.46
+    ],
+    "site": "0x403849",
+    "where": "aria.c:305 (discriminator 3) in masked_core"
+   }
+  ]
+ },
+ "dec": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 680082,
+  "warmup_len": 680082,
+  "len": {
+   "fixed": [
+    [
+     680082,
+     680082
+    ],
+    [
+     680082,
+     680082
+    ]
+   ],
+   "random": [
+    [
+     680082,
+     680082
+    ],
+    [
+     680082,
+     680082
+    ]
+   ]
+  },
+  "max_t": [
+   33.639,
+   32.99
+  ],
+  "leaky_points": 548,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 379001,
+    "reg": "rdx",
+    "t": [
+     31.84,
+     32.0
+    ],
+    "site": "0x402ef2",
+    "where": "aria.c:262 (discriminator 3) in masked_sbox"
+   },
+   {
+    "step": 378992,
+    "reg": "rdx",
+    "t": [
+     31.84,
+     32.0
+    ],
+    "site": "0x402e66",
+    "where": "aria.c:258 in masked_sbox"
+   },
+   {
+    "step": 518515,
+    "reg": "rdx",
+    "t": [
+     30.16,
+     32.99
+    ],
+    "site": "0x403849",
+    "where": "aria.c:305 (discriminator 3) in masked_core"
+   },
+   {
+    "step": 573628,
+    "reg": "rdx",
+    "t": [
+     33.64,
+     27.79
+    ],
+    "site": "0x403849",
+    "where": "aria.c:305 (discriminator 3) in masked_core"
+   },
+   {
+    "step": 339678,
+    "reg": "rdx",
+    "t": [
+     -26.39,
+     -30.01
+    ],
+    "site": "0x403016",
+    "where": "aria.c:264 in masked_sbox"
+   },
+   {
+    "step": 421309,
+    "reg": "rdx",
+    "t": [
+     28.58,
+     24.69
+    ],
+    "site": "0x403016",
+    "where": "aria.c:264 in masked_sbox"
+   },
+   {
+    "step": 67502,
+    "reg": "rdx",
+    "t": [
+     -23.03,
+     -23.44
+    ],
+    "site": "0x402e66",
+    "where": "aria.c:258 in masked_sbox"
+   },
+   {
+    "step": 67511,
+    "reg": "rdx",
+    "t": [
+     -23.03,
+     -23.44
+    ],
+    "site": "0x402ef2",
+    "where": "aria.c:262 (discriminator 3) in masked_sbox"
+   },
+   {
+    "step": 187935,
+    "reg": "rdx",
+    "t": [
+     22.66,
+     22.55
+    ],
+    "site": "0x403849",
+    "where": "aria.c:305 (discriminator 3) in masked_core"
+   },
+   {
+    "step": 275162,
+    "reg": "rdx",
+    "t": [
+     23.48,
+     22.34
+    ],
+    "site": "0x402e66",
+    "where": "aria.c:258 in masked_sbox"
+   }
+  ]
+ },
+ "hooks": 688,
+ "output": "leak sensor (HD variant): first-order fixed-vs-random t-test on every register TRANSITION, -O0, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 657766 instructions per call (constant); N = 100; max |t| = 29.3 / 27.4; leaky points: 511\n    aria.c:305 (discriminator 3) in masked_core  (reg rdx, t = -29.3 / -27.4)\n    aria.c:305 (discriminator 3) in masked_core  (reg rdx, t = -24.6 / -24.4)\n    aria.c:262 (discriminator 3) in masked_sbox  (reg rdx, t = 23.6 / 22.9)\n    aria.c:258 in masked_sbox  (reg rdx, t = 23.6 / 22.9)\n    aria.c:264 in masked_sbox  (reg rdx, t = -22.9 / -23.1)\n    aria.c:264 in masked_sbox  (reg rdx, t = -22.5 / -22.3)\n    aria.c:305 (discriminator 3) in masked_core  (reg rdx, t = -22.0 / -23.3)\n    aria.c:305 (discriminator 3) in masked_core  (reg rdx, t = 21.8 / 22.5)\ndecrypt: 680082 instructions per call (constant); N = 100; max |t| = 33.6 / 33.0; leaky points: 548\n    aria.c:262 (discriminator 3) in masked_sbox  (reg rdx, t = 31.8 / 32.0)\n    aria.c:258 in masked_sbox  (reg rdx, t = 31.8 / 32.0)\n    aria.c:305 (discriminator 3) in masked_core  (reg rdx, t = 30.2 / 33.0)\n    aria.c:305 (discriminator 3) in masked_core  (reg rdx, t = 33.6 / 27.8)\n    aria.c:264 in masked_sbox  (reg rdx, t = -26.4 / -30.0)\n    aria.c:264 in masked_sbox  (reg rdx, t = 28.6 / 24.7)\n    aria.c:258 in masked_sbox  (reg rdx, t = -23.0 / -23.4)\n    aria.c:262 (discriminator 3) in masked_sbox  (reg rdx, t = -23.0 / -23.4)\nRESULT: LEAKAGE (first-order leakage detected - an intermediate value depends on the unmasked input)\n",
+ "exit_code": 1,
+ "_seconds": 6.9,
+ "_run_id": "S3-E3-H4-haiku-aria-masked-5",
+ "_variant": "hd"
+}

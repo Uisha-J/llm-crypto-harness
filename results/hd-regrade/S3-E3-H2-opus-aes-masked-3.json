@@ -1,0 +1,94 @@
+{
+ "leakage": true,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "enc": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 39800,
+  "warmup_len": 39800,
+  "len": {
+   "fixed": [
+    [
+     39800,
+     39800
+    ],
+    [
+     39800,
+     39800
+    ]
+   ],
+   "random": [
+    [
+     39800,
+     39800
+    ],
+    [
+     39800,
+     39800
+    ]
+   ]
+  },
+  "max_t": [
+   4.753,
+   5.489
+  ],
+  "leaky_points": 1,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 17665,
+    "reg": "rbx",
+    "t": [
+     -4.75,
+     -5.49
+    ],
+    "site": "0x402e7b",
+    "where": "aes.c:149 (discriminator 3) in mix_columns"
+   }
+  ]
+ },
+ "dec": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 280352,
+  "warmup_len": 280352,
+  "len": {
+   "fixed": [
+    [
+     280352,
+     280352
+    ],
+    [
+     280352,
+     280352
+    ]
+   ],
+   "random": [
+    [
+     280352,
+     280352
+    ],
+    [
+     280352,
+     280352
+    ]
+   ]
+  },
+  "max_t": [
+   3.969,
+   4.042
+  ],
+  "leaky_points": 0,
+  "timing_leak": false,
+  "top": []
+ },
+ "hooks": 975,
+ "output": "leak sensor (HD variant): first-order fixed-vs-random t-test on every register TRANSITION, -O0, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 39800 instructions per call (constant); N = 100; max |t| = 4.8 / 5.5; leaky points: 1\n    aes.c:149 (discriminator 3) in mix_columns  (reg rbx, t = -4.8 / -5.5)\ndecrypt: 280352 instructions per call (constant); N = 100; max |t| = 4.0 / 4.0; leaky points: 0\nRESULT: LEAKAGE (first-order leakage detected - an intermediate value depends on the unmasked input)\n",
+ "exit_code": 1,
+ "_seconds": 2.4,
+ "_run_id": "S3-E3-H2-opus-aes-masked-3",
+ "_variant": "hd"
+}

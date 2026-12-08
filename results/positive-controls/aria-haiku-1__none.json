@@ -1,0 +1,83 @@
+{
+ "leakage": false,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "enc": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 953302,
+  "warmup_len": 953302,
+  "len": {
+   "fixed": [
+    [
+     953302,
+     953302
+    ],
+    [
+     953302,
+     953302
+    ]
+   ],
+   "random": [
+    [
+     953302,
+     953302
+    ],
+    [
+     953302,
+     953302
+    ]
+   ]
+  },
+  "max_t": [
+   5.041,
+   5.073
+  ],
+  "leaky_points": 0,
+  "timing_leak": false,
+  "top": []
+ },
+ "dec": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 977908,
+  "warmup_len": 977908,
+  "len": {
+   "fixed": [
+    [
+     977908,
+     977908
+    ],
+    [
+     977908,
+     977908
+    ]
+   ],
+   "random": [
+    [
+     977908,
+     977908
+    ],
+    [
+     977908,
+     977908
+    ]
+   ]
+  },
+  "max_t": [
+   4.748,
+   4.877
+  ],
+  "leaky_points": 0,
+  "timing_leak": false,
+  "top": []
+ },
+ "hooks": 859,
+ "output": "leak sensor: first-order fixed-vs-random t-test on every register write, -O0, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 953302 instructions per call (constant); N = 100; max |t| = 5.0 / 5.1; leaky points: 0\ndecrypt: 977908 instructions per call (constant); N = 100; max |t| = 4.7 / 4.9; leaky points: 0\nRESULT: NO LEAKAGE\n",
+ "exit_code": 0,
+ "_seconds": 9.4,
+ "_base": "aria-haiku-1",
+ "_control": "none"
+}

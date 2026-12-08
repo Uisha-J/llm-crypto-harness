@@ -1,0 +1,285 @@
+{
+ "leakage": true,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "enc": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 1196337,
+  "warmup_len": 1196337,
+  "len": {
+   "fixed": [
+    [
+     1196337,
+     1196337
+    ],
+    [
+     1196337,
+     1196337
+    ]
+   ],
+   "random": [
+    [
+     1196337,
+     1196337
+    ],
+    [
+     1196337,
+     1196337
+    ]
+   ]
+  },
+  "max_t": [
+   20.284,
+   18.37
+  ],
+  "leaky_points": 11,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 7600,
+    "reg": "rax",
+    "t": [
+     -20.28,
+     -18.37
+    ],
+    "site": "0x40474e",
+    "where": "aria.c:194 (discriminator 2) in masked_sl"
+   },
+   {
+    "step": 13770,
+    "reg": "rax",
+    "t": [
+     16.44,
+     15.81
+    ],
+    "site": "0x40474e",
+    "where": "aria.c:194 (discriminator 2) in masked_sl"
+   },
+   {
+    "step": 81640,
+    "reg": "rax",
+    "t": [
+     13.34,
+     14.8
+    ],
+    "site": "0x40474e",
+    "where": "aria.c:194 (discriminator 2) in masked_sl"
+   },
+   {
+    "step": 56960,
+    "reg": "rax",
+    "t": [
+     11.94,
+     15.05
+    ],
+    "site": "0x40474e",
+    "where": "aria.c:194 (discriminator 2) in masked_sl"
+   },
+   {
+    "step": 63130,
+    "reg": "rax",
+    "t": [
+     8.96,
+     8.13
+    ],
+    "site": "0x40474e",
+    "where": "aria.c:194 (discriminator 2) in masked_sl"
+   },
+   {
+    "step": 50790,
+    "reg": "rax",
+    "t": [
+     7.8,
+     7.54
+    ],
+    "site": "0x40474e",
+    "where": "aria.c:194 (discriminator 2) in masked_sl"
+   },
+   {
+    "step": 26110,
+    "reg": "rax",
+    "t": [
+     7.13,
+     8.77
+    ],
+    "site": "0x40474e",
+    "where": "aria.c:194 (discriminator 2) in masked_sl"
+   },
+   {
+    "step": 93980,
+    "reg": "rax",
+    "t": [
+     7.09,
+     8.79
+    ],
+    "site": "0x40474e",
+    "where": "aria.c:194 (discriminator 2) in masked_sl"
+   },
+   {
+    "step": 75470,
+    "reg": "rax",
+    "t": [
+     6.9,
+     8.66
+    ],
+    "site": "0x40474e",
+    "where": "aria.c:194 (discriminator 2) in masked_sl"
+   },
+   {
+    "step": 100150,
+    "reg": "rax",
+    "t": [
+     -6.59,
+     -6.02
+    ],
+    "site": "0x40474e",
+    "where": "aria.c:194 (discriminator 2) in masked_sl"
+   }
+  ]
+ },
+ "dec": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 1203780,
+  "warmup_len": 1203780,
+  "len": {
+   "fixed": [
+    [
+     1203780,
+     1203780
+    ],
+    [
+     1203780,
+     1203780
+    ]
+   ],
+   "random": [
+    [
+     1203780,
+     1203780
+    ],
+    [
+     1203780,
+     1203780
+    ]
+   ]
+  },
+  "max_t": [
+   22.449,
+   25.269
+  ],
+  "leaky_points": 12,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 21213,
+    "reg": "rax",
+    "t": [
+     22.45,
+     25.27
+    ],
+    "site": "0x40474e",
+    "where": "aria.c:194 (discriminator 2) in masked_sl"
+   },
+   {
+    "step": 101423,
+    "reg": "rax",
+    "t": [
+     -21.4,
+     -21.19
+    ],
+    "site": "0x40474e",
+    "where": "aria.c:194 (discriminator 2) in masked_sl"
+   },
+   {
+    "step": 76743,
+    "reg": "rax",
+    "t": [
+     19.09,
+     23.63
+    ],
+    "site": "0x40474e",
+    "where": "aria.c:194 (discriminator 2) in masked_sl"
+   },
+   {
+    "step": 33553,
+    "reg": "rax",
+    "t": [
+     -14.82,
+     -16.33
+    ],
+    "site": "0x40474e",
+    "where": "aria.c:194 (discriminator 2) in masked_sl"
+   },
+   {
+    "step": 89083,
+    "reg": "rax",
+    "t": [
+     -14.51,
+     -13.95
+    ],
+    "site": "0x40474e",
+    "where": "aria.c:194 (discriminator 2) in masked_sl"
+   },
+   {
+    "step": 39723,
+    "reg": "rax",
+    "t": [
+     13.33,
+     16.11
+    ],
+    "site": "0x40474e",
+    "where": "aria.c:194 (discriminator 2) in masked_sl"
+   },
+   {
+    "step": 82913,
+    "reg": "rax",
+    "t": [
+     -7.43,
+     -8.69
+    ],
+    "site": "0x40474e",
+    "where": "aria.c:194 (discriminator 2) in masked_sl"
+   },
+   {
+    "step": 27383,
+    "reg": "rax",
+    "t": [
+     7.21,
+     9.15
+    ],
+    "site": "0x40474e",
+    "where": "aria.c:194 (discriminator 2) in masked_sl"
+   },
+   {
+    "step": 58233,
+    "reg": "rax",
+    "t": [
+     7.26,
+     6.98
+    ],
+    "site": "0x40474e",
+    "where": "aria.c:194 (discriminator 2) in masked_sl"
+   },
+   {
+    "step": 52063,
+    "reg": "rax",
+    "t": [
+     -6.43,
+     -10.22
+    ],
+    "site": "0x40474e",
+    "where": "aria.c:194 (discriminator 2) in masked_sl"
+   }
+  ]
+ },
+ "hooks": 1085,
+ "output": "leak sensor (HD variant): first-order fixed-vs-random t-test on every register TRANSITION, -O0, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 1196337 instructions per call (constant); N = 100; max |t| = 20.3 / 18.4; leaky points: 11\n    aria.c:194 (discriminator 2) in masked_sl  (reg rax, t = -20.3 / -18.4)\n    aria.c:194 (discriminator 2) in masked_sl  (reg rax, t = 16.4 / 15.8)\n    aria.c:194 (discriminator 2) in masked_sl  (reg rax, t = 13.3 / 14.8)\n    aria.c:194 (discriminator 2) in masked_sl  (reg rax, t = 11.9 / 15.1)\n    aria.c:194 (discriminator 2) in masked_sl  (reg rax, t = 9.0 / 8.1)\n    aria.c:194 (discriminator 2) in masked_sl  (reg rax, t = 7.8 / 7.5)\n    aria.c:194 (discriminator 2) in masked_sl  (reg rax, t = 7.1 / 8.8)\n    aria.c:194 (discriminator 2) in masked_sl  (reg rax, t = 7.1 / 8.8)\ndecrypt: 1203780 instructions per call (constant); N = 100; max |t| = 22.4 / 25.3; leaky points: 12\n    aria.c:194 (discriminator 2) in masked_sl  (reg rax, t = 22.4 / 25.3)\n    aria.c:194 (discriminator 2) in masked_sl  (reg rax, t = -21.4 / -21.2)\n    aria.c:194 (discriminator 2) in masked_sl  (reg rax, t = 19.1 / 23.6)\n    aria.c:194 (discriminator 2) in masked_sl  (reg rax, t = -14.8 / -16.3)\n    aria.c:194 (discriminator 2) in masked_sl  (reg rax, t = -14.5 / -13.9)\n    aria.c:194 (discriminator 2) in masked_sl  (reg rax, t = 13.3 / 16.1)\n    aria.c:194 (discriminator 2) in masked_sl  (reg rax, t = -7.4 / -8.7)\n    aria.c:194 (discriminator 2) in masked_sl  (reg rax, t = 7.2 / 9.2)\nRESULT: LEAKAGE (first-order leakage detected - an intermediate value depends on the unmasked input)\n",
+ "exit_code": 1,
+ "_seconds": 13.6,
+ "_run_id": "S3-E3-H2-opus-aria-masked-1",
+ "_variant": "hd"
+}

@@ -137,6 +137,36 @@ candidates with SIMD arithmetic or logic), none calls \texttt{memcpy}/\texttt{me
 more often than at \texttt{-O0} (5, 2 and 1 candidates per arm), and the median static
 instruction count falls to about 600 in every arm.
 
+\paragraph{A compiler recombination, instruction by instruction.} The Opus/SEED candidate
+of the \Hf\ arm with seed 2 is clean at \texttt{-O0} and has 31/27 leaky instructions at
+\texttt{-O2} ($\abst$ up to 28), all at one source line of its masked $G$-function, which
+re-masks the shared input word for its recomputed tables:
+\begin{footnotesize}\begin{verbatim}
+u = x.s0 ^ c->rin;   /* still masked by x.s1 */
+u ^= x.s1;           /* now X ^ rin */
+\end{verbatim}\end{footnotesize}
+At \texttt{-O0} gcc evaluates the two statements in order and the unshared word $X$ never
+exists:
+\begin{footnotesize}\begin{verbatim}
+movl  -32(%rbp), %edx      # x.s0
+movl  4112(%rax), %eax     # c->rin
+xorl  %edx, %eax           # x.s0 ^ rin
+movl  %eax, -4(%rbp)       # u
+movl  -28(%rbp), %eax      # x.s1
+xorl  %eax, -4(%rbp)       # u ^= x.s1
+\end{verbatim}\end{footnotesize}
+At \texttt{-O2} the two 32-bit shares of the word arrive in one 64-bit register, and gcc
+reassociates the XOR chain so that the shares meet before the table mask is applied:
+\begin{footnotesize}\begin{verbatim}
+movq  %rsi, %rdx
+shrq  $32, %rdx            # x.s1
+xorl  %esi, %edx           # x.s0 ^ x.s1 = X     <- |t| = 28, register rdx
+xorl  4112(%rdi), %edx     # u = X ^ rin
+\end{verbatim}\end{footnotesize}
+The sensor names the third instruction and the register \texttt{rdx}. Nothing in the
+source changed between the two builds; the first-order security of this gadget is a
+property of the compiler's evaluation order, which the C standard leaves free.
+
 \begin{table}[h]
 \centering
 \caption{Constructs the sensor cannot see, counted in the 135 masked candidates compiled

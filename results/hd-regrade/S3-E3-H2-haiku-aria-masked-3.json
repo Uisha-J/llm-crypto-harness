@@ -1,0 +1,115 @@
+{
+ "leakage": true,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "enc": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 682203,
+  "warmup_len": 682203,
+  "len": {
+   "fixed": [
+    [
+     682203,
+     682203
+    ],
+    [
+     682203,
+     682203
+    ]
+   ],
+   "random": [
+    [
+     682203,
+     682203
+    ],
+    [
+     682203,
+     682203
+    ]
+   ]
+  },
+  "max_t": [
+   15.203,
+   14.327
+  ],
+  "leaky_points": 1,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 682193,
+    "reg": "rdx",
+    "t": [
+     15.2,
+     14.33
+    ],
+    "site": "0x403ba8",
+    "where": "aria.c:294 in masked_core"
+   }
+  ]
+ },
+ "dec": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 714803,
+  "warmup_len": 714803,
+  "len": {
+   "fixed": [
+    [
+     714803,
+     714803
+    ],
+    [
+     714803,
+     714803
+    ]
+   ],
+   "random": [
+    [
+     714803,
+     714803
+    ],
+    [
+     714803,
+     714803
+    ]
+   ]
+  },
+  "max_t": [
+   12.967,
+   14.118
+  ],
+  "leaky_points": 2,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 714793,
+    "reg": "rax",
+    "t": [
+     12.97,
+     14.12
+    ],
+    "site": "0x403b98",
+    "where": "aria.c:294 in masked_core"
+   },
+   {
+    "step": 714794,
+    "reg": "rdx",
+    "t": [
+     -9.89,
+     -9.38
+    ],
+    "site": "0x403ba8",
+    "where": "aria.c:294 in masked_core"
+   }
+  ]
+ },
+ "hooks": 800,
+ "output": "leak sensor (HD variant): first-order fixed-vs-random t-test on every register TRANSITION, -O0, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 682203 instructions per call (constant); N = 100; max |t| = 15.2 / 14.3; leaky points: 1\n    aria.c:294 in masked_core  (reg rdx, t = 15.2 / 14.3)\ndecrypt: 714803 instructions per call (constant); N = 100; max |t| = 13.0 / 14.1; leaky points: 2\n    aria.c:294 in masked_core  (reg rax, t = 13.0 / 14.1)\n    aria.c:294 in masked_core  (reg rdx, t = -9.9 / -9.4)\nRESULT: LEAKAGE (first-order leakage detected - an intermediate value depends on the unmasked input)\n",
+ "exit_code": 1,
+ "_seconds": 7.8,
+ "_run_id": "S3-E3-H2-haiku-aria-masked-3",
+ "_variant": "hd"
+}

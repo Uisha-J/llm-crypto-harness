@@ -1,0 +1,115 @@
+{
+ "leakage": true,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "enc": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 78124,
+  "warmup_len": 78124,
+  "len": {
+   "fixed": [
+    [
+     78124,
+     78124
+    ],
+    [
+     78124,
+     78124
+    ]
+   ],
+   "random": [
+    [
+     78124,
+     78124
+    ],
+    [
+     78124,
+     78124
+    ]
+   ]
+  },
+  "max_t": [
+   15.203,
+   14.327
+  ],
+  "leaky_points": 1,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 78114,
+    "reg": "rdx",
+    "t": [
+     15.2,
+     14.33
+    ],
+    "site": "0x40572a",
+    "where": "aria.c:251 in crypt_masked"
+   }
+  ]
+ },
+ "dec": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 83242,
+  "warmup_len": 83242,
+  "len": {
+   "fixed": [
+    [
+     83242,
+     83242
+    ],
+    [
+     83242,
+     83242
+    ]
+   ],
+   "random": [
+    [
+     83242,
+     83242
+    ],
+    [
+     83242,
+     83242
+    ]
+   ]
+  },
+  "max_t": [
+   12.967,
+   14.118
+  ],
+  "leaky_points": 2,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 83232,
+    "reg": "rax",
+    "t": [
+     12.97,
+     14.12
+    ],
+    "site": "0x405717",
+    "where": "aria.c:251 in crypt_masked"
+   },
+   {
+    "step": 83233,
+    "reg": "rdx",
+    "t": [
+     -9.89,
+     -9.38
+    ],
+    "site": "0x40572a",
+    "where": "aria.c:251 in crypt_masked"
+   }
+  ]
+ },
+ "hooks": 1230,
+ "output": "leak sensor (HD variant): first-order fixed-vs-random t-test on every register TRANSITION, -O0, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 78124 instructions per call (constant); N = 100; max |t| = 15.2 / 14.3; leaky points: 1\n    aria.c:251 in crypt_masked  (reg rdx, t = 15.2 / 14.3)\ndecrypt: 83242 instructions per call (constant); N = 100; max |t| = 13.0 / 14.1; leaky points: 2\n    aria.c:251 in crypt_masked  (reg rax, t = 13.0 / 14.1)\n    aria.c:251 in crypt_masked  (reg rdx, t = -9.9 / -9.4)\nRESULT: LEAKAGE (first-order leakage detected - an intermediate value depends on the unmasked input)\n",
+ "exit_code": 1,
+ "_seconds": 1.5,
+ "_run_id": "S4-E5-H4-blind-opus-aria-masked-1",
+ "_variant": "hd"
+}

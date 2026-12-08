@@ -1,0 +1,285 @@
+{
+ "leakage": true,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "enc": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 195140,
+  "warmup_len": 195140,
+  "len": {
+   "fixed": [
+    [
+     195140,
+     195140
+    ],
+    [
+     195140,
+     195140
+    ]
+   ],
+   "random": [
+    [
+     195140,
+     195140
+    ],
+    [
+     195140,
+     195140
+    ]
+   ]
+  },
+  "max_t": [
+   15.549,
+   17.412
+  ],
+  "leaky_points": 12,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 194617,
+    "reg": "rsi",
+    "t": [
+     14.85,
+     15.14
+    ],
+    "site": "0x401ff6",
+    "where": "aes.c:100 (discriminator 3) in add_round_key"
+   },
+   {
+    "step": 194655,
+    "reg": "rsi",
+    "t": [
+     14.33,
+     17.41
+    ],
+    "site": "0x401ff6",
+    "where": "aes.c:100 (discriminator 3) in add_round_key"
+   },
+   {
+    "step": 194788,
+    "reg": "rsi",
+    "t": [
+     -15.55,
+     -14.27
+    ],
+    "site": "0x401ff6",
+    "where": "aes.c:100 (discriminator 3) in add_round_key"
+   },
+   {
+    "step": 194712,
+    "reg": "rsi",
+    "t": [
+     -14.23,
+     -15.96
+    ],
+    "site": "0x401ff6",
+    "where": "aes.c:100 (discriminator 3) in add_round_key"
+   },
+   {
+    "step": 194598,
+    "reg": "rsi",
+    "t": [
+     12.53,
+     12.31
+    ],
+    "site": "0x401ff6",
+    "where": "aes.c:100 (discriminator 3) in add_round_key"
+   },
+   {
+    "step": 194731,
+    "reg": "rsi",
+    "t": [
+     -11.87,
+     -13.66
+    ],
+    "site": "0x401ff6",
+    "where": "aes.c:100 (discriminator 3) in add_round_key"
+   },
+   {
+    "step": 194693,
+    "reg": "rsi",
+    "t": [
+     -7.41,
+     -7.62
+    ],
+    "site": "0x401ff6",
+    "where": "aes.c:100 (discriminator 3) in add_round_key"
+   },
+   {
+    "step": 194750,
+    "reg": "rsi",
+    "t": [
+     8.79,
+     7.39
+    ],
+    "site": "0x401ff6",
+    "where": "aes.c:100 (discriminator 3) in add_round_key"
+   },
+   {
+    "step": 194674,
+    "reg": "rsi",
+    "t": [
+     7.11,
+     8.11
+    ],
+    "site": "0x401ff6",
+    "where": "aes.c:100 (discriminator 3) in add_round_key"
+   },
+   {
+    "step": 194560,
+    "reg": "rsi",
+    "t": [
+     6.57,
+     6.69
+    ],
+    "site": "0x401ff6",
+    "where": "aes.c:100 (discriminator 3) in add_round_key"
+   }
+  ]
+ },
+ "dec": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 354372,
+  "warmup_len": 354372,
+  "len": {
+   "fixed": [
+    [
+     354372,
+     354372
+    ],
+    [
+     354372,
+     354372
+    ]
+   ],
+   "random": [
+    [
+     354372,
+     354372
+    ],
+    [
+     354372,
+     354372
+    ]
+   ]
+  },
+  "max_t": [
+   33.775,
+   30.379
+  ],
+  "leaky_points": 108,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 199689,
+    "reg": "rsi",
+    "t": [
+     -33.77,
+     -29.92
+    ],
+    "site": "0x401ff6",
+    "where": "aes.c:100 (discriminator 3) in add_round_key"
+   },
+   {
+    "step": 276856,
+    "reg": "rsi",
+    "t": [
+     -29.99,
+     -27.57
+    ],
+    "site": "0x401ff6",
+    "where": "aes.c:100 (discriminator 3) in add_round_key"
+   },
+   {
+    "step": 84138,
+    "reg": "rsi",
+    "t": [
+     24.07,
+     30.38
+    ],
+    "site": "0x401ff6",
+    "where": "aes.c:100 (discriminator 3) in add_round_key"
+   },
+   {
+    "step": 276723,
+    "reg": "rsi",
+    "t": [
+     -22.76,
+     -22.34
+    ],
+    "site": "0x401ff6",
+    "where": "aes.c:100 (discriminator 3) in add_round_key"
+   },
+   {
+    "step": 315487,
+    "reg": "rsi",
+    "t": [
+     -27.41,
+     -21.84
+    ],
+    "site": "0x401ff6",
+    "where": "aes.c:100 (discriminator 3) in add_round_key"
+   },
+   {
+    "step": 122731,
+    "reg": "rsi",
+    "t": [
+     -21.47,
+     -22.05
+    ],
+    "site": "0x401ff6",
+    "where": "aes.c:100 (discriminator 3) in add_round_key"
+   },
+   {
+    "step": 276704,
+    "reg": "rsi",
+    "t": [
+     21.34,
+     22.35
+    ],
+    "site": "0x401ff6",
+    "where": "aes.c:100 (discriminator 3) in add_round_key"
+   },
+   {
+    "step": 161039,
+    "reg": "rsi",
+    "t": [
+     26.59,
+     20.27
+    ],
+    "site": "0x401ff6",
+    "where": "aes.c:100 (discriminator 3) in add_round_key"
+   },
+   {
+    "step": 45450,
+    "reg": "rsi",
+    "t": [
+     20.75,
+     20.11
+    ],
+    "site": "0x401ff6",
+    "where": "aes.c:100 (discriminator 3) in add_round_key"
+   },
+   {
+    "step": 353925,
+    "reg": "rsi",
+    "t": [
+     -22.72,
+     -19.54
+    ],
+    "site": "0x401ff6",
+    "where": "aes.c:100 (discriminator 3) in add_round_key"
+   }
+  ]
+ },
+ "hooks": 907,
+ "output": "leak sensor (HD variant): first-order fixed-vs-random t-test on every register TRANSITION, -O0, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 195140 instructions per call (constant); N = 100; max |t| = 15.5 / 17.4; leaky points: 12\n    aes.c:100 (discriminator 3) in add_round_key  (reg rsi, t = 14.8 / 15.1)\n    aes.c:100 (discriminator 3) in add_round_key  (reg rsi, t = 14.3 / 17.4)\n    aes.c:100 (discriminator 3) in add_round_key  (reg rsi, t = -15.6 / -14.3)\n    aes.c:100 (discriminator 3) in add_round_key  (reg rsi, t = -14.2 / -16.0)\n    aes.c:100 (discriminator 3) in add_round_key  (reg rsi, t = 12.5 / 12.3)\n    aes.c:100 (discriminator 3) in add_round_key  (reg rsi, t = -11.9 / -13.7)\n    aes.c:100 (discriminator 3) in add_round_key  (reg rsi, t = -7.4 / -7.6)\n    aes.c:100 (discriminator 3) in add_round_key  (reg rsi, t = 8.8 / 7.4)\ndecrypt: 354372 instructions per call (constant); N = 100; max |t| = 33.8 / 30.4; leaky points: 108\n    aes.c:100 (discriminator 3) in add_round_key  (reg rsi, t = -33.8 / -29.9)\n    aes.c:100 (discriminator 3) in add_round_key  (reg rsi, t = -30.0 / -27.6)\n    aes.c:100 (discriminator 3) in add_round_key  (reg rsi, t = 24.1 / 30.4)\n    aes.c:100 (discriminator 3) in add_round_key  (reg rsi, t = -22.8 / -22.3)\n    aes.c:100 (discriminator 3) in add_round_key  (reg rsi, t = -27.4 / -21.8)\n    aes.c:100 (discriminator 3) in add_round_key  (reg rsi, t = -21.5 / -22.1)\n    aes.c:100 (discriminator 3) in add_round_key  (reg rsi, t = 21.3 / 22.4)\n    aes.c:100 (discriminator 3) in add_round_key  (reg rsi, t = 26.6 / 20.3)\nRESULT: LEAKAGE (first-order leakage detected - an intermediate value depends on the unmasked input)\n",
+ "exit_code": 1,
+ "_seconds": 3.2,
+ "_run_id": "S3-E3-H4-opus-aes-masked-1",
+ "_variant": "hd"
+}

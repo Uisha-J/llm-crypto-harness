@@ -1,0 +1,285 @@
+{
+ "leakage": true,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "enc": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 212933,
+  "warmup_len": 212933,
+  "len": {
+   "fixed": [
+    [
+     212933,
+     212933
+    ],
+    [
+     212933,
+     212933
+    ]
+   ],
+   "random": [
+    [
+     212933,
+     212933
+    ],
+    [
+     212933,
+     212933
+    ]
+   ]
+  },
+  "max_t": [
+   99.0,
+   42.403
+  ],
+  "leaky_points": 1125,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 201915,
+    "reg": "rdx",
+    "t": [
+     47.53,
+     36.59
+    ],
+    "site": "0x402f89",
+    "where": "seed.c:177 in sec_and"
+   },
+   {
+    "step": 182031,
+    "reg": "rdx",
+    "t": [
+     99.0,
+     32.33
+    ],
+    "site": "0x402cff",
+    "where": "seed.c:162 in refresh"
+   },
+   {
+    "step": 181775,
+    "reg": "rdx",
+    "t": [
+     48.74,
+     30.45
+    ],
+    "site": "0x402f89",
+    "where": "seed.c:177 in sec_and"
+   },
+   {
+    "step": 181784,
+    "reg": "rax",
+    "t": [
+     48.74,
+     30.45
+    ],
+    "site": "0x40353b",
+    "where": "seed.c:199 in sec_add"
+   },
+   {
+    "step": 181931,
+    "reg": "rdx",
+    "t": [
+     69.65,
+     30.45
+    ],
+    "site": "0x402f89",
+    "where": "seed.c:177 in sec_and"
+   },
+   {
+    "step": 159571,
+    "reg": "rdx",
+    "t": [
+     29.66,
+     31.28
+    ],
+    "site": "0x402f89",
+    "where": "seed.c:177 in sec_and"
+   },
+   {
+    "step": 202015,
+    "reg": "rdx",
+    "t": [
+     31.71,
+     27.54
+    ],
+    "site": "0x402cff",
+    "where": "seed.c:162 in refresh"
+   },
+   {
+    "step": 169767,
+    "reg": "rdx",
+    "t": [
+     39.53,
+     26.16
+    ],
+    "site": "0x402f89",
+    "where": "seed.c:177 in sec_and"
+   },
+   {
+    "step": 169776,
+    "reg": "rax",
+    "t": [
+     39.53,
+     26.16
+    ],
+    "site": "0x40353b",
+    "where": "seed.c:199 in sec_add"
+   },
+   {
+    "step": 122558,
+    "reg": "rdx",
+    "t": [
+     -26.15,
+     -26.27
+    ],
+    "site": "0x404c59",
+    "where": "seed.c:274 (discriminator 3) in seed_masked"
+   }
+  ]
+ },
+ "dec": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 212965,
+  "warmup_len": 212965,
+  "len": {
+   "fixed": [
+    [
+     212965,
+     212965
+    ],
+    [
+     212965,
+     212965
+    ]
+   ],
+   "random": [
+    [
+     212965,
+     212965
+    ],
+    [
+     212965,
+     212965
+    ]
+   ]
+  },
+  "max_t": [
+   38.119,
+   36.408
+  ],
+  "leaky_points": 1064,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 199023,
+    "reg": "rdx",
+    "t": [
+     38.12,
+     33.8
+    ],
+    "site": "0x402f89",
+    "where": "seed.c:177 in sec_and"
+   },
+   {
+    "step": 197797,
+    "reg": "rdx",
+    "t": [
+     31.68,
+     32.17
+    ],
+    "site": "0x402f89",
+    "where": "seed.c:177 in sec_and"
+   },
+   {
+    "step": 187487,
+    "reg": "rdx",
+    "t": [
+     32.92,
+     31.36
+    ],
+    "site": "0x402f89",
+    "where": "seed.c:177 in sec_and"
+   },
+   {
+    "step": 187496,
+    "reg": "rax",
+    "t": [
+     32.92,
+     31.36
+    ],
+    "site": "0x40353b",
+    "where": "seed.c:199 in sec_add"
+   },
+   {
+    "step": 187427,
+    "reg": "rdx",
+    "t": [
+     32.17,
+     30.66
+    ],
+    "site": "0x402cff",
+    "where": "seed.c:162 in refresh"
+   },
+   {
+    "step": 205661,
+    "reg": "rdx",
+    "t": [
+     30.66,
+     31.23
+    ],
+    "site": "0x402f89",
+    "where": "seed.c:177 in sec_and"
+   },
+   {
+    "step": 205129,
+    "reg": "rdx",
+    "t": [
+     30.18,
+     33.67
+    ],
+    "site": "0x402cff",
+    "where": "seed.c:162 in refresh"
+   },
+   {
+    "step": 205198,
+    "reg": "rax",
+    "t": [
+     28.57,
+     36.15
+    ],
+    "site": "0x40353b",
+    "where": "seed.c:199 in sec_add"
+   },
+   {
+    "step": 205189,
+    "reg": "rdx",
+    "t": [
+     28.57,
+     36.15
+    ],
+    "site": "0x402f89",
+    "where": "seed.c:177 in sec_and"
+   },
+   {
+    "step": 187743,
+    "reg": "rdx",
+    "t": [
+     30.89,
+     28.55
+    ],
+    "site": "0x402cff",
+    "where": "seed.c:162 in refresh"
+   }
+  ]
+ },
+ "hooks": 1049,
+ "output": "leak sensor (HD variant): first-order fixed-vs-random t-test on every register TRANSITION, -O0, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 212933 instructions per call (constant); N = 100; max |t| = 99.0 / 42.4; leaky points: 1125\n    seed.c:177 in sec_and  (reg rdx, t = 47.5 / 36.6)\n    seed.c:162 in refresh  (reg rdx, t = 99.0 / 32.3)\n    seed.c:177 in sec_and  (reg rdx, t = 48.7 / 30.4)\n    seed.c:199 in sec_add  (reg rax, t = 48.7 / 30.4)\n    seed.c:177 in sec_and  (reg rdx, t = 69.7 / 30.4)\n    seed.c:177 in sec_and  (reg rdx, t = 29.7 / 31.3)\n    seed.c:162 in refresh  (reg rdx, t = 31.7 / 27.5)\n    seed.c:177 in sec_and  (reg rdx, t = 39.5 / 26.2)\ndecrypt: 212965 instructions per call (constant); N = 100; max |t| = 38.1 / 36.4; leaky points: 1064\n    seed.c:177 in sec_and  (reg rdx, t = 38.1 / 33.8)\n    seed.c:177 in sec_and  (reg rdx, t = 31.7 / 32.2)\n    seed.c:177 in sec_and  (reg rdx, t = 32.9 / 31.4)\n    seed.c:199 in sec_add  (reg rax, t = 32.9 / 31.4)\n    seed.c:162 in refresh  (reg rdx, t = 32.2 / 30.7)\n    seed.c:177 in sec_and  (reg rdx, t = 30.7 / 31.2)\n    seed.c:162 in refresh  (reg rdx, t = 30.2 / 33.7)\n    seed.c:199 in sec_add  (reg rax, t = 28.6 / 36.1)\nRESULT: LEAKAGE (first-order leakage detected - an intermediate value depends on the unmasked input)\n",
+ "exit_code": 1,
+ "_seconds": 2.8,
+ "_run_id": "S3-E3-H4-opus-seed-masked-4",
+ "_variant": "hd"
+}

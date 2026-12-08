@@ -1,0 +1,83 @@
+{
+ "leakage": false,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "enc": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 852306,
+  "warmup_len": 852306,
+  "len": {
+   "fixed": [
+    [
+     852306,
+     852306
+    ],
+    [
+     852306,
+     852306
+    ]
+   ],
+   "random": [
+    [
+     852306,
+     852306
+    ],
+    [
+     852306,
+     852306
+    ]
+   ]
+  },
+  "max_t": [
+   5.181,
+   4.89
+  ],
+  "leaky_points": 0,
+  "timing_leak": false,
+  "top": []
+ },
+ "dec": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 874269,
+  "warmup_len": 874269,
+  "len": {
+   "fixed": [
+    [
+     874269,
+     874269
+    ],
+    [
+     874269,
+     874269
+    ]
+   ],
+   "random": [
+    [
+     874269,
+     874269
+    ],
+    [
+     874269,
+     874269
+    ]
+   ]
+  },
+  "max_t": [
+   5.578,
+   4.964
+  ],
+  "leaky_points": 0,
+  "timing_leak": false,
+  "top": []
+ },
+ "hooks": 704,
+ "output": "leak sensor (HD variant): first-order fixed-vs-random t-test on every register TRANSITION, -O0, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 852306 instructions per call (constant); N = 100; max |t| = 5.2 / 4.9; leaky points: 0\ndecrypt: 874269 instructions per call (constant); N = 100; max |t| = 5.6 / 5.0; leaky points: 0\nRESULT: NO LEAKAGE\n",
+ "exit_code": 0,
+ "_seconds": 9.6,
+ "_run_id": "S3-E3-H2-haiku-aria-masked-1",
+ "_variant": "hd"
+}

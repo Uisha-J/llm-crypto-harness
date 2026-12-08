@@ -1,0 +1,285 @@
+{
+ "leakage": true,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "enc": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 23174,
+  "warmup_len": 23174,
+  "len": {
+   "fixed": [
+    [
+     23174,
+     23174
+    ],
+    [
+     23174,
+     23174
+    ]
+   ],
+   "random": [
+    [
+     23174,
+     23174
+    ],
+    [
+     23174,
+     23174
+    ]
+   ]
+  },
+  "max_t": [
+   20.65,
+   19.723
+  ],
+  "leaky_points": 13,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 22961,
+    "reg": "rax",
+    "t": [
+     20.65,
+     19.72
+    ],
+    "site": "0x404f0a",
+    "where": "aes.c:226 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 23078,
+    "reg": "rax",
+    "t": [
+     16.56,
+     15.12
+    ],
+    "site": "0x404f0a",
+    "where": "aes.c:226 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 22805,
+    "reg": "rax",
+    "t": [
+     -15.08,
+     -14.97
+    ],
+    "site": "0x404f0a",
+    "where": "aes.c:226 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 22571,
+    "reg": "rax",
+    "t": [
+     -14.7,
+     -14.27
+    ],
+    "site": "0x404f0a",
+    "where": "aes.c:226 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 23039,
+    "reg": "rax",
+    "t": [
+     14.11,
+     14.9
+    ],
+    "site": "0x404f0a",
+    "where": "aes.c:226 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 22688,
+    "reg": "rax",
+    "t": [
+     -14.29,
+     -13.34
+    ],
+    "site": "0x404f0a",
+    "where": "aes.c:226 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 23156,
+    "reg": "rax",
+    "t": [
+     -7.75,
+     -7.05
+    ],
+    "site": "0x404f0a",
+    "where": "aes.c:226 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 22766,
+    "reg": "rax",
+    "t": [
+     8.83,
+     6.82
+    ],
+    "site": "0x404f0a",
+    "where": "aes.c:226 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 22610,
+    "reg": "rax",
+    "t": [
+     8.32,
+     6.8
+    ],
+    "site": "0x404f0a",
+    "where": "aes.c:226 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 23000,
+    "reg": "rax",
+    "t": [
+     6.72,
+     8.83
+    ],
+    "site": "0x404f0a",
+    "where": "aes.c:226 (discriminator 3) in pc_flaw_out"
+   }
+  ]
+ },
+ "dec": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 169932,
+  "warmup_len": 169932,
+  "len": {
+   "fixed": [
+    [
+     169932,
+     169932
+    ],
+    [
+     169932,
+     169932
+    ]
+   ],
+   "random": [
+    [
+     169932,
+     169932
+    ],
+    [
+     169932,
+     169932
+    ]
+   ]
+  },
+  "max_t": [
+   23.528,
+   22.782
+  ],
+  "leaky_points": 12,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 169719,
+    "reg": "rax",
+    "t": [
+     21.48,
+     22.78
+    ],
+    "site": "0x404f0a",
+    "where": "aes.c:226 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 169524,
+    "reg": "rax",
+    "t": [
+     -23.53,
+     -18.9
+    ],
+    "site": "0x404f0a",
+    "where": "aes.c:226 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 169563,
+    "reg": "rax",
+    "t": [
+     -14.74,
+     -14.54
+    ],
+    "site": "0x404f0a",
+    "where": "aes.c:226 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 169758,
+    "reg": "rax",
+    "t": [
+     16.79,
+     14.23
+    ],
+    "site": "0x404f0a",
+    "where": "aes.c:226 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 169368,
+    "reg": "rax",
+    "t": [
+     -13.56,
+     -16.06
+    ],
+    "site": "0x404f0a",
+    "where": "aes.c:226 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 169680,
+    "reg": "rax",
+    "t": [
+     7.56,
+     7.97
+    ],
+    "site": "0x404f0a",
+    "where": "aes.c:226 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 169797,
+    "reg": "rax",
+    "t": [
+     -6.94,
+     -6.61
+    ],
+    "site": "0x404f0a",
+    "where": "aes.c:226 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 169485,
+    "reg": "rax",
+    "t": [
+     6.46,
+     8.02
+    ],
+    "site": "0x404f0a",
+    "where": "aes.c:226 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 169914,
+    "reg": "rax",
+    "t": [
+     6.43,
+     8.18
+    ],
+    "site": "0x404f0a",
+    "where": "aes.c:226 (discriminator 3) in pc_flaw_out"
+   },
+   {
+    "step": 169836,
+    "reg": "rax",
+    "t": [
+     -5.18,
+     -6.55
+    ],
+    "site": "0x404f0a",
+    "where": "aes.c:226 (discriminator 3) in pc_flaw_out"
+   }
+  ]
+ },
+ "hooks": 1039,
+ "output": "leak sensor: first-order fixed-vs-random t-test on every register write, -O0, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 23174 instructions per call (constant); N = 100; max |t| = 20.6 / 19.7; leaky points: 13\n    aes.c:226 (discriminator 3) in pc_flaw_out  (reg rax, t = 20.6 / 19.7)\n    aes.c:226 (discriminator 3) in pc_flaw_out  (reg rax, t = 16.6 / 15.1)\n    aes.c:226 (discriminator 3) in pc_flaw_out  (reg rax, t = -15.1 / -15.0)\n    aes.c:226 (discriminator 3) in pc_flaw_out  (reg rax, t = -14.7 / -14.3)\n    aes.c:226 (discriminator 3) in pc_flaw_out  (reg rax, t = 14.1 / 14.9)\n    aes.c:226 (discriminator 3) in pc_flaw_out  (reg rax, t = -14.3 / -13.3)\n    aes.c:226 (discriminator 3) in pc_flaw_out  (reg rax, t = -7.8 / -7.0)\n    aes.c:226 (discriminator 3) in pc_flaw_out  (reg rax, t = 8.8 / 6.8)\ndecrypt: 169932 instructions per call (constant); N = 100; max |t| = 23.5 / 22.8; leaky points: 12\n    aes.c:226 (discriminator 3) in pc_flaw_out  (reg rax, t = 21.5 / 22.8)\n    aes.c:226 (discriminator 3) in pc_flaw_out  (reg rax, t = -23.5 / -18.9)\n    aes.c:226 (discriminator 3) in pc_flaw_out  (reg rax, t = -14.7 / -14.5)\n    aes.c:226 (discriminator 3) in pc_flaw_out  (reg rax, t = 16.8 / 14.2)\n    aes.c:226 (discriminator 3) in pc_flaw_out  (reg rax, t = -13.6 / -16.1)\n    aes.c:226 (discriminator 3) in pc_flaw_out  (reg rax, t = 7.6 / 8.0)\n    aes.c:226 (discriminator 3) in pc_flaw_out  (reg rax, t = -6.9 / -6.6)\n    aes.c:226 (discriminator 3) in pc_flaw_out  (reg rax, t = 6.5 / 8.0)\nRESULT: LEAKAGE (first-order leakage detected - an intermediate value depends on the unmasked input)\n",
+ "exit_code": 1,
+ "_seconds": 1.7,
+ "_base": "aes-ref",
+ "_control": "byte16"
+}

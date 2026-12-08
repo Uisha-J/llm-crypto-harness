@@ -1,0 +1,285 @@
+{
+ "leakage": true,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "enc": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 827054,
+  "warmup_len": 827054,
+  "len": {
+   "fixed": [
+    [
+     827054,
+     827054
+    ],
+    [
+     827054,
+     827054
+    ]
+   ],
+   "random": [
+    [
+     827054,
+     827054
+    ],
+    [
+     827054,
+     827054
+    ]
+   ]
+  },
+  "max_t": [
+   29.019,
+   30.265
+  ],
+  "leaky_points": 2419,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 59338,
+    "reg": "rdx",
+    "t": [
+     -29.02,
+     -30.27
+    ],
+    "site": "0x4029b0",
+    "where": "seed.c:201 (discriminator 3) in m_G"
+   },
+   {
+    "step": 417300,
+    "reg": "rdx",
+    "t": [
+     27.6,
+     28.94
+    ],
+    "site": "0x4029b0",
+    "where": "seed.c:201 (discriminator 3) in m_G"
+   },
+   {
+    "step": 62787,
+    "reg": "rdx",
+    "t": [
+     -27.42,
+     -29.82
+    ],
+    "site": "0x4029b0",
+    "where": "seed.c:201 (discriminator 3) in m_G"
+   },
+   {
+    "step": 420750,
+    "reg": "rdx",
+    "t": [
+     27.1,
+     29.97
+    ],
+    "site": "0x4029b0",
+    "where": "seed.c:201 (discriminator 3) in m_G"
+   },
+   {
+    "step": 417268,
+    "reg": "rdx",
+    "t": [
+     27.37,
+     27.03
+    ],
+    "site": "0x4029b0",
+    "where": "seed.c:201 (discriminator 3) in m_G"
+   },
+   {
+    "step": 155396,
+    "reg": "rdx",
+    "t": [
+     -26.15,
+     -26.27
+    ],
+    "site": "0x401f0f",
+    "where": "seed.c:133 in m_xor"
+   },
+   {
+    "step": 740799,
+    "reg": "rdx",
+    "t": [
+     -25.85,
+     -27.82
+    ],
+    "site": "0x402767",
+    "where": "seed.c:195 (discriminator 4) in m_G"
+   },
+   {
+    "step": 59306,
+    "reg": "rdx",
+    "t": [
+     -26.56,
+     -25.15
+    ],
+    "site": "0x4029b0",
+    "where": "seed.c:201 (discriminator 3) in m_G"
+   },
+   {
+    "step": 451511,
+    "reg": "rsi",
+    "t": [
+     -25.04,
+     -25.61
+    ],
+    "site": "0x4029de",
+    "where": "seed.c:201 (discriminator 3) in m_G"
+   },
+   {
+    "step": 451540,
+    "reg": "rdx",
+    "t": [
+     -25.04,
+     -25.61
+    ],
+    "site": "0x4029b0",
+    "where": "seed.c:201 (discriminator 3) in m_G"
+   }
+  ]
+ },
+ "dec": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 827086,
+  "warmup_len": 827086,
+  "len": {
+   "fixed": [
+    [
+     827086,
+     827086
+    ],
+    [
+     827086,
+     827086
+    ]
+   ],
+   "random": [
+    [
+     827086,
+     827086
+    ],
+    [
+     827086,
+     827086
+    ]
+   ]
+  },
+  "max_t": [
+   28.034,
+   31.717
+  ],
+  "leaky_points": 2530,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 775098,
+    "reg": "rdx",
+    "t": [
+     28.03,
+     30.97
+    ],
+    "site": "0x401f0f",
+    "where": "seed.c:133 in m_xor"
+   },
+   {
+    "step": 394027,
+    "reg": "rdx",
+    "t": [
+     26.72,
+     26.94
+    ],
+    "site": "0x402357",
+    "where": "seed.c:166 (discriminator 3) in m_add"
+   },
+   {
+    "step": 394203,
+    "reg": "rdx",
+    "t": [
+     26.72,
+     26.94
+    ],
+    "site": "0x402357",
+    "where": "seed.c:166 (discriminator 3) in m_add"
+   },
+   {
+    "step": 393851,
+    "reg": "rdx",
+    "t": [
+     26.72,
+     26.94
+    ],
+    "site": "0x402357",
+    "where": "seed.c:166 (discriminator 3) in m_add"
+   },
+   {
+    "step": 394115,
+    "reg": "rdx",
+    "t": [
+     26.72,
+     26.94
+    ],
+    "site": "0x402357",
+    "where": "seed.c:166 (discriminator 3) in m_add"
+   },
+   {
+    "step": 394291,
+    "reg": "rdx",
+    "t": [
+     26.72,
+     26.94
+    ],
+    "site": "0x402357",
+    "where": "seed.c:166 (discriminator 3) in m_add"
+   },
+   {
+    "step": 394379,
+    "reg": "rdx",
+    "t": [
+     26.72,
+     26.94
+    ],
+    "site": "0x402357",
+    "where": "seed.c:166 (discriminator 3) in m_add"
+   },
+   {
+    "step": 394467,
+    "reg": "rdx",
+    "t": [
+     26.72,
+     26.94
+    ],
+    "site": "0x402357",
+    "where": "seed.c:166 (discriminator 3) in m_add"
+   },
+   {
+    "step": 393939,
+    "reg": "rdx",
+    "t": [
+     26.72,
+     26.94
+    ],
+    "site": "0x402357",
+    "where": "seed.c:166 (discriminator 3) in m_add"
+   },
+   {
+    "step": 393763,
+    "reg": "rdx",
+    "t": [
+     26.72,
+     26.94
+    ],
+    "site": "0x402357",
+    "where": "seed.c:166 (discriminator 3) in m_add"
+   }
+  ]
+ },
+ "hooks": 766,
+ "output": "leak sensor (HD variant): first-order fixed-vs-random t-test on every register TRANSITION, -O0, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 827054 instructions per call (constant); N = 100; max |t| = 29.0 / 30.3; leaky points: 2419\n    seed.c:201 (discriminator 3) in m_G  (reg rdx, t = -29.0 / -30.3)\n    seed.c:201 (discriminator 3) in m_G  (reg rdx, t = 27.6 / 28.9)\n    seed.c:201 (discriminator 3) in m_G  (reg rdx, t = -27.4 / -29.8)\n    seed.c:201 (discriminator 3) in m_G  (reg rdx, t = 27.1 / 30.0)\n    seed.c:201 (discriminator 3) in m_G  (reg rdx, t = 27.4 / 27.0)\n    seed.c:133 in m_xor  (reg rdx, t = -26.1 / -26.3)\n    seed.c:195 (discriminator 4) in m_G  (reg rdx, t = -25.9 / -27.8)\n    seed.c:201 (discriminator 3) in m_G  (reg rdx, t = -26.6 / -25.1)\ndecrypt: 827086 instructions per call (constant); N = 100; max |t| = 28.0 / 31.7; leaky points: 2530\n    seed.c:133 in m_xor  (reg rdx, t = 28.0 / 31.0)\n    seed.c:166 (discriminator 3) in m_add  (reg rdx, t = 26.7 / 26.9)\n    seed.c:166 (discriminator 3) in m_add  (reg rdx, t = 26.7 / 26.9)\n    seed.c:166 (discriminator 3) in m_add  (reg rdx, t = 26.7 / 26.9)\n    seed.c:166 (discriminator 3) in m_add  (reg rdx, t = 26.7 / 26.9)\n    seed.c:166 (discriminator 3) in m_add  (reg rdx, t = 26.7 / 26.9)\n    seed.c:166 (discriminator 3) in m_add  (reg rdx, t = 26.7 / 26.9)\n    seed.c:166 (discriminator 3) in m_add  (reg rdx, t = 26.7 / 26.9)\nRESULT: LEAKAGE (first-order leakage detected - an intermediate value depends on the unmasked input)\n",
+ "exit_code": 1,
+ "_seconds": 8.2,
+ "_run_id": "S4-E5-H4-blind-haiku-seed-masked-3",
+ "_variant": "hd"
+}
