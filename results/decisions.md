@@ -781,16 +781,5 @@ reporting rules are fixed here first so that the numbers cannot steer how they a
   - Abstract rewritten to 311 words so the Use-of-AI designation stays on page 1 (the first pass at
     350 words pushed it to page 2); AI block shortened to three lines. 35 pages, 0 undefined refs,
     49 bib entries all cited.
-  - TCHES plan (deferred by the authors until the TCHES submission; recorded here so the list
-    survives the review files on the desktop). Target: body 26.5 pp LNCS -> about 20 pp iacrtrans,
-    roughly 2.4k words and one figure. Must: 2.1 duplicate harness definition (-120); 2.5 six 2026
-    arXiv summaries to two sentences (-250); 2.3 first paragraph halved (-200); 2.4 first paragraph
-    (-150); 3.3 detection-power derivation to App. D (-200); 5.4 second paragraph (parity lattice,
-    chi-square, aligned controls) to App. C (-400); 5.5 blind reports 2 and 3 to one sentence each
-    plus footnote, rest to the appendix (-200); 6 intro N list to App. D (-80); 6.1 (-150); 6.2
-    memory-destination analysis to 150 words (-300); 6.3 per-cipher -O2 breakdown and Opus
-    speculation (-200); 7.1 Validity to the four-requirement list (-150); Fig. 2 removed (duplicates
-    Table 3, -0.3 p). Could: 5.1 E4 to the appendix (-90); 5.5 Cost to a table row (-70); 6.5 ISW
-    example to App. D (-120); 4 power paragraph (-100); Fig. 4 right panel (-0.4 p); 2.2 cipher
-    descriptions (-80); Table 7 caption 120 -> 40 words. Also then: sentences over 60 words (7) and
-    paragraphs over 25 lines (abstract, 5.4 second, 6.5, 7.1 Validity).
+  - TCHES: no submission is planned (author decision, 2026-12-09). The review's TCHES cut list is
+    therefore not to be applied; the paper stays at its ePrint length.
