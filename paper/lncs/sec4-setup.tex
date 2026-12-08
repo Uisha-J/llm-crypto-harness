@@ -56,7 +56,12 @@ within each stratum). Throughput ratios use the Mann--Whitney $U$ test per ciphe
 the three ciphers sit at very different ratios. The design has three primary contrasts:
 \Hz\ against \Ht\ on pass rate, \Ht\ against \Hth\ on the ratio per cipher, and \Ht\
 against \Hf\ on the leak rate; every other $p$-value in this paper is descriptive and
-unadjusted for multiplicity. With five seeds per cell the study is powered for large
+unadjusted for multiplicity. The leak rate is counted on the \emph{first draft} of each
+session, at \Ht\ the final code and at \Hf\ and \Hb\ the code the sensor saw on its first
+run, since the final code at \Hf\ and \Hb\ has by construction passed the sensor. It is
+reported on two criteria, recombination of shares alone and recombination or
+share-dependent control flow; the second was fixed after the analysis of
+Sect.~\ref{sec:audit}. With five seeds per cell the study is powered for large
 effects only: with 0 of 45 failures in the sensor arm, a one-sided Fisher test reaches
 $p < 0.05$ only if at least 5 of 45 KAT-only candidates fail, so the leakage contrast can
 detect base rates above about 11\,\% and no smaller.

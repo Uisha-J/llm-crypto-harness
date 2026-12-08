@@ -735,3 +735,49 @@ reporting rules are fixed here first so that the numbers cannot steer how they a
     to the appendices; 6.5 and the 7 validity paragraph merged. Total still 35 pages (LNCS); the
     review's deeper cut (2.3+2.4 to one page, 5.5 items to one sentence each, body ~22 pp) was NOT
     done - it removes content and is left for the authors to decide. TCHES would need iacrtrans.
+
+- v0.8h (2026-12-09): third-round final check (two fresh reviewers + arithmetic/cross-reference pass)
+  applied before ePrint submission. All nine blocking items fixed; polish items applied where they
+  were factual corrections, not length cuts.
+  - Blocking: Conclusion aligned with the unified count (three recombinations + four share-dependent
+    branches or loops; "only the leakage test, or the audit of its traces, saw them; the test itself
+    passed one"; "wrong instructions in three of its seven reports"). The one-byte planted error is
+    now described as measured at N = 25 and predicted by the power model below about 40 (abstract,
+    6 intro, 6.4, 7.1) - Table 7 shows the one-output-byte error IS caught at N = 25; what is missed
+    is the Delta = 1 shared-mask error. Abstract no longer claims every text is identical: the guides
+    differ in one rule line, the sensor source is readable at the top level and hidden in the blind
+    arm. 6.4 "eight of them Haiku" -> "ten of them Haiku and two Sonnet" (verified from the leak
+    records: 12 reduced-N candidates with N <= 40 = H2 haiku aes-1, aria-2, seed-1, seed-4, seed-5;
+    H4 haiku aria-2, seed-2, seed-4, sonnet seed-1, seed-5; blind haiku seed-2, seed-5; the 13th is
+    Opus SEED-5 at N = 72; a 14th at N = 25 is the S0 pilot haiku-seed-0, excluded as before).
+    "as its first action" -> "before writing any cipher code" (7). Contribution 2: "three post-hoc
+    variants, one of which implements the address-alignment requirement". "the regrade's own line
+    134" -> "compiler flags, 134" (6.3, App. D).
+  - Verified, no change needed: Contribution 3 "passed the KAT including 1600 checks" - in all five
+    blind Sonnet/AES sessions the agent ran make test (PASS, masks 1600/1600) and make leak in the
+    same command, so the first-run code had passed the KAT (sessions 2 = branchy doubling, 4 =
+    bit-serial multiplication, variable-length); the H2 first drafts are the final code, graded as
+    passing. [19] 2612.05468 opened directly: Kundu & Kompella, "Generation of Cryptography
+    Algorithms Using AI Agents", v1 3 Dec 2026, conceptual, no implementation - citation stands.
+  - Polish applied: "any current model tier" -> "the three tiers tested ... for these ciphers" (7, 8);
+    Conclusion "earns it at the first step only, the shell"; "only defence the harness offers"; the
+    Opus trace-length argument rephrased in 5.5 and 7 (blind arm keeps both rule line and sensor runs,
+    so it is consistent with either; it separates only readable from hidden source); 4 Statistics
+    states the first-draft basis and that the combined criterion was fixed after 5.4; abstract "clean
+    on the general-purpose registers"; 7 "will cost / will read" -> past tense, this study; 5.1 "four
+    of the five failures"; 3.3 null tail 1.5e-4 at N = 25 (df = 24); "twofold" -> "more than twofold"
+    (Table 4: 2.3-2.4); Table 6 caption "median trace length"; 6.1 "set maxima that vary from run to
+    run" (App. D gives 3.31 in 23 runs, 3.37-4.24 in 7); 7 "in the one blind-arm case of that kind";
+    App. A -> Sect. 7.1; "table use" removed from the covariate list (never reported); Sect. 1
+    Barbaste definition cut to one sentence pointing at 2.1; abstract names "workspace layer" once;
+    "sensor seed" defined at first use; 7.1 one sentence on the grader (written by the product under
+    study, checked against references, independent vectors and template copies); Sects. in 3.3;
+    Fig. 4 labels "H4-blind". Bib: ding2017 author order corrected to Ding, Zhang, Durvaux, Standaert,
+    Fei (ePrint 2017/287 and Crossref both list Ding first - the v0.8f note "Zhang first author" was
+    wrong), LNCS 10728, pp. 105-122, 2018; ICLR entries harmonised; agentless note as URL.
+  - Not applied (TCHES pass, by the review's own verdict): sentences over 60 words, paragraphs over
+    25 lines, the ~2.4k-word body cut, Fig. 2 removal, App. A model version list (needs the first
+    author; "Opus and Fable tiers" stays as flagged in v0.8g).
+  - Abstract rewritten to 311 words so the Use-of-AI designation stays on page 1 (the first pass at
+    350 words pushed it to page 2); AI block shortened to three lines. 35 pages, 0 undefined refs,
+    49 bib entries all cited.

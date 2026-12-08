@@ -80,7 +80,7 @@ for i in x:
     ax1.text(i - 0.18, first[i] + 0.08, str(first[i]), ha="center", fontsize=7)
     ax1.text(i + 0.18, final[i] + 0.08, str(final[i]), ha="center", fontsize=7)
 ax1.set_xticks(list(x))
-ax1.set_xticklabels(["H2", "H4", "blind"], fontsize=8)
+ax1.set_xticklabels(["H2", "H4", "H4-blind"], fontsize=8)
 ax1.set_ylabel("first drafts reported leaking (of 45)")
 ax1.set_yticks([0, 1, 2, 3, 4])
 ax1.set_ylim(0, 4.8)
@@ -99,7 +99,7 @@ for mi, (mid, mname) in enumerate(MODELS):
                     facecolors="none" if h == "H2" else GREY[mi])
         ax2.hlines(statistics.median(xs), pos - 0.2, pos + 0.2, color="black", linewidth=1.2, zorder=4)
         ticks.append(pos)
-        labels.append(h.replace("H4-blind", "blind"))
+        labels.append(h.replace("H4-blind", "H4-\nblind"))
         pos += 1
     ax2.text(pos - 2, 3.2e7, mname, ha="center", fontsize=8)
     pos += 0.6

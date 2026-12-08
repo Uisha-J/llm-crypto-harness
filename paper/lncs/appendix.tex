@@ -39,7 +39,7 @@ register-transition), the planted-error wrappers and the per-block environment r
 It also holds one row of graded results per session and the scripts that reproduce every
 table and figure of this paper. The sensor is released as graded, defects included, because the verdicts
 of this paper are its verdicts; anyone deploying it should apply the requirements of
-Sect.~\ref{sec:discussion} first.
+Sect.~\ref{sec:limitations} first.
 
 \paragraph{Use of AI.} The experiment pipeline (session launcher, grader, result tables)
 and the analysis scripts were written by Claude Code, the agent product under study,
@@ -187,8 +187,8 @@ largest two-set score (the smaller of the two $\abst$ when the signs agree, else
 about 6\,\% of the variant's hook records in every arm are memory-destination results,
 mostly loop counters.
 
-Table~\ref{tab:blind} is compiled at \texttt{-O0}, the sensor's own line. Compiled at
-\texttt{-O2} with the regrade's line, 134 of the 135 candidates use \texttt{xmm}
+Table~\ref{tab:blind} is compiled at \texttt{-O0} with the sensor's own compiler flags.
+Compiled at \texttt{-O2} with the regrade's flags, 134 of the 135 candidates use \texttt{xmm}
 registers (45, 44 and 45 per arm; median 43 such instructions per candidate; 132
 candidates with SIMD arithmetic or logic). None calls \texttt{memcpy}/\texttt{memset}
 more often than at \texttt{-O0} (5, 2 and 1 candidates per arm), and the median static

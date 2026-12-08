@@ -20,14 +20,15 @@ of the 13 shows an isolated leaky instruction; the one that leaks, the Haiku SEE
 recombination, does so at 622/470 instructions with $\abst$ up to 19 at $N = 25$. The
 planted errors of Sect.~\ref{sec:controls} show that at $N = 25$ a recombination of every
 output byte is still caught, while a one-byte error whose fixed Hamming weight lies one
-unit from the mean stays below the threshold at every $N \le 40$. Twelve of the 13 ran
-in that range (25, 25, 37, 25, 25 and 72 at \Ht; 25, 25, 36, 34 and 34 at \Hf; 25 and 25
+unit from the mean stays below the threshold at $N = 25$ and, by the power model of
+Sect.~\ref{sec:sensors}, at every $N$ below about 40. Twelve of the 13 ran in that range (25, 25, 37, 25, 25 and 72 at \Ht; 25, 25, 36, 34 and 34 at \Hf; 25 and 25
 at \Hb).
 
 \subsection{Repeatability and the address layout}
 \label{sec:repeat}
 
-Across 10 further sensor seeds and 10 repetitions at the original sensor seed on the two
+Across 10 further sensor seeds (the seed that fixes the sensor's inputs and masks) and 10
+repetitions at the original seed on the two
 patched \Ht\ candidates (40 runs), no leaky point appears and every trace is
 constant-length; single-set maxima never coincide across the two sets. The patched \Hb\
 copy is likewise ``clean'' in 10 of 10 runs at new sensor seeds, but variable-length in
@@ -35,7 +36,7 @@ every one, so it stays not assessable.
 
 Sub-threshold maxima are, however, not reproducible across processes even at a fixed
 sensor seed. Thirty runs on a non-leaking Opus/AES candidate with constant trace length
-give no leaky point every time but two distinct maxima in one set, while fifteen runs
+give no leaky point every time but set maxima that vary from run to run, while fifteen runs
 with address-space layout randomisation disabled are identical (Appendix~\ref{app:blind}
 gives the values). The run-dependent instructions are two \texttt{add}s in the
 candidate's masked table lookup that form the address of a stack-resident table from its
@@ -91,8 +92,8 @@ Compilers are known to fold shares back together~\cite{balasch2014,ascold,coco};
 Appendix~\ref{app:blind} shows one such fold instruction by instruction. Table~\ref{tab:o2} regrades all 135
 candidates with the identical sensor at \texttt{-O2}; the \texttt{-O0} verdict remains the
 primary endpoint because it is what the agents' sensor measured. One blind spot grows at
-\texttt{-O2}: gcc~12 vectorises at that level, and compiled with the regrade's own line
-134 of the 135 candidates use \texttt{xmm} registers (median 43 such instructions per
+\texttt{-O2}: gcc~12 vectorises at that level, and compiled with the regrade's compiler
+flags, 134 of the 135 candidates use \texttt{xmm} registers (median 43 such instructions per
 candidate, 132 of them with SIMD arithmetic or logic rather than moves alone, against none
 at \texttt{-O0}), which the sensor does not record. The \texttt{-O2} leak counts are
 therefore lower bounds, and a clean \texttt{-O2} verdict says only that the
@@ -103,7 +104,7 @@ properties of the candidates and not of the compiler alone.
 \begin{table}[t]
 \centering
 \caption{The 135 masked candidates regraded at \texttt{-O2} (15 per cell; none
-timing-flag only; median instruction count 2.3 times lower than at \texttt{-O0}). Exactly
+timing-flag only; median trace length 2.3 times shorter than at \texttt{-O0}). Exactly
 one candidate has a variable-length trace at \texttt{-O2}, the \Hb\ Sonnet/AES candidate
 of Sect.~\ref{sec:audit}; its verdict (no leak) is likewise not assessable.}
 \label{tab:o2}
@@ -202,7 +203,8 @@ one set in both bases and the verdict is ``no leakage''. The two confirmed
 recombinations of the study were caught at $\abst$ 19--27 because they touch many
 intermediates (622/470 and 37/31 instructions), but a single-instruction shared-mask
 error of the Opus kind in any of the twelve reduced-$N$ candidates graded at $N \le 40$,
-eight of them Haiku, would have been missed. The errors the sensor catches do not depend on the base
+ten of them Haiku and two Sonnet, would have been missed: at $N = 25$ by measurement, at
+$N = 34$ to 37 by the power model. The errors the sensor catches do not depend on the base
 implementation: for a given cipher and error the statistics are identical across the
 three model tiers, because the sensor's inputs are seeded and the planted value is a
 function of the input alone.

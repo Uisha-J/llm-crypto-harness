@@ -8,11 +8,9 @@ properties also has a cheap, mechanical check: test vectors, a cycle counter, a 
 test. An operator who sets up a coding agent can hand it any subset of these checks as
 build targets. We call that setup the \emph{harness}; Sect.~\ref{sec:agents}
 separates the text the agent reads in it (the \emph{guides}) from the programs it can run
-(the \emph{sensors}). In the vocabulary of Barbaste et al.~\cite{harnessanatomy} an
-agent is a model plus a harness, everything except the model; the harness has a runtime
-layer, the agent product with its loop, tools and context management, and a workspace
-layer, what the operator leaves in the working directory. This paper fixes the former
-and varies the latter. The question of this paper is how much of the final quality of
+(the \emph{sensors}). In the vocabulary of Barbaste et al.~\cite{harnessanatomy} that
+setup is the workspace layer of the agent's harness; the runtime layer, the agent product
+itself, is held fixed (Sect.~\ref{sec:agents}). The question of this paper is how much of the final quality of
 agent-written cipher code is attributable to the sensors when the guides are held fixed.
 An operator wants to know what to put in a repository before delegating to an agent, and
 what it costs. An evaluator wants to know whether a benchmark that lets the agent run the
@@ -49,7 +47,8 @@ container; the agent's own test files are never trusted and are checked for tamp
     blind spots, the defects a post-hoc audit identified (Sects.~\ref{sec:audit}
     and~\ref{sec:validity}), the requirements the audit derives and the dependence of
     its statistics on the address layout are reported. The sensor is released as graded,
-    with the variants that implement two of the requirements. Regraded at
+    with three post-hoc variants, one of which implements the address-alignment
+    requirement. Regraded at
     \texttt{-O2}, about half of the implementations at every level leak, so its verdict
     certifies the \texttt{-O0} build only.
   \item The results of 419 sessions (Sect.~\ref{sec:results}). For these ciphers a

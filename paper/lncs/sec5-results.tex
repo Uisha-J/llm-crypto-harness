@@ -43,7 +43,7 @@ wrong outputs and one response without code. \Hz\ against \Ht\ gives one-sided F
 $p = 0.031$ (two-sided 0.057), odds ratio 11.6; Haiku against Opus pooled over levels
 gives $p = 0.059$ (two-sided 0.118), odds ratio 9.7. The harness effect on correctness is
 therefore suggestive rather than established, and both effects come from the same handful
-of sessions: Haiku, on ARIA or SEED, without tools.
+of sessions, four of the five failures being Haiku, on ARIA or SEED, without tools.
 
 The step from \Hz\ to \Ho\ adds more than a compiler. \Hz\ is a single response; \Ho\ is
 a multi-turn loop with a shell. In 23 of the 57 \Ho\ sessions the agent used the shell to
@@ -122,8 +122,8 @@ benchmark, saw a ratio below 1.0, and stopped, although the stop condition asks 
 functions to be ``as fast as you can make them''. A relative target (beat the previous
 build, or a percentile of a reference population) would test the sensor properly. For RQ2
 the answer is therefore conditional: a benchmark whose only threshold is already met does
-not detectably change throughput at this sample size, while model tier changes it by about
-a factor of two.
+not detectably change throughput at this sample size, while model tier changes it by a
+factor of two or more.
 
 \subsection{First-order leakage (RQ3)}
 \label{sec:e3}
@@ -295,10 +295,12 @@ or loops, the latter all by Sonnet on AES. These counts are too small to order t
 on the recombination criterion and $p \ge 0.058$ on the combined one), and they do not
 show that hiding the source returns the first drafts to the
 \Ht\ rate. The point estimate for the blind arm lies between those of \Ht\ and \Hf, which
-is what one would expect if the single rule line that names the sensor already changes
-how the agents write. The observation that Opus's masked code is as short under \Hb\ as
-under \Hf\ (median 78k instructions against 61k, versus 255k at \Ht;
-Fig.~\ref{fig:e5}, right) points the same way. Hiding the source also saved money: the
+is consistent with the single rule line that names the sensor already changing how the
+agents write, but equally with the sensor's runs doing so, since the blind arm keeps both.
+The observation that Opus's masked code is as short under \Hb\ as under \Hf\ (median 78k
+instructions against 61k, versus 255k at \Ht; Fig.~\ref{fig:e5}, right) separates only
+the readable source from the hidden one: reading the source is not what shortens the
+code. Hiding the source also saved money: the
 median session cost the same as at \Ht\ (USD 0.103 against 0.104) and the mean 20\,\%
 more (0.20 against 0.17), against 47\,\% more at \Hf, where the sensor source was there
 to be read.

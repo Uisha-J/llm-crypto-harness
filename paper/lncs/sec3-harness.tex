@@ -178,7 +178,7 @@ constant in the fixed group; a partial one, such as the ISW ordering error of
 Sect.~\ref{sec:e3}, varies in the fixed group too and gives a lower $\abst$ per
 instruction. Under the null hypothesis, with Welch's degrees of freedom at their minimum
 $N - 1$, the two-sided tail of $t$ at 4.5 is about $2 \times 10^{-5}$ at $N = 100$ and
-$1.6 \times 10^{-4}$ at $N = 25$. Over
+$1.5 \times 10^{-4}$ at $N = 25$. Over
 $2 \times 10^{7}$ positions the expected number of same-index, same-sign coincidences
 across the two sets is therefore below 0.01 at $N = 100$ but about 0.25 at $N = 25$: the
 fixed threshold does not scale with the trace length, as a sound procedure
@@ -207,7 +207,7 @@ of timing defect that occurs in code that passes the mask checks; a distribution
 the count~\cite{chi2test} would. The self-test's negative control covers AES only; no
 masked ARIA or SEED reference exists, so the false-positive rate on those ciphers is not
 measured, and the smallest error the sensor catches is measured post hoc with planted
-errors (Sect.~\ref{sec:controls}). Sections~\ref{sec:audit} and~\ref{sec:validity}
+errors (Sect.~\ref{sec:controls}). Sects.~\ref{sec:audit} and~\ref{sec:validity}
 quantify the effect of these limitations on the verdicts.
 
 \paragraph{The blind level.} At \Hf\ the sensor's two source files (about 600 lines) are
@@ -233,7 +233,6 @@ test program and sensor. The session's copies are compared with the template. Th
 candidate is compiled and run against the full vector set, and the benchmark and the
 leakage test are re-run by the grader, so every ratio and verdict reported here is the
 grader's measurement, not the agent's. Static covariates are extracted (whether the agent
-wrote its own test vectors, how often it ran each target, table use, intrinsics
-violations), and tokens and cost are taken from the agent's event stream at list price. For \Hz\ the answer is a single message: a fenced code block is graded, and if
+wrote its own test vectors, how often it ran each target, intrinsics violations), and tokens and cost are taken from the agent's event stream at list price. For \Hz\ the answer is a single message: a fenced code block is graded, and if
 none defines the three interface functions, the content of a write call the model emitted
 as text is taken; the strict fenced-only count is reported alongside.

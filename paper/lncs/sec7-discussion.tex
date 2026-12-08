@@ -1,8 +1,8 @@
 \section{Discussion}
 \label{sec:discussion}
 
-\paragraph{Where sensors matter.} For bit-exact correctness of these three ciphers a
-current model tier does not need a known-answer test; tool access is enough, and when no
+\paragraph{Where sensors matter.} For bit-exact correctness of these three ciphers none
+of the three tiers tested needs a known-answer test; tool access is enough, and when no
 test is offered the agents write their own from memory 40\,\% of the time. For throughput
 the benchmark acts only as a stopping criterion once its threshold is met. For masking the
 check the agent has by default cannot see the property of interest: the known-answer test
@@ -10,8 +10,8 @@ passed all seven leaking first drafts of this study, three recombinations and fo
 share-dependent branches or loops (one recombination was detected by the sensor in the
 tool invocation immediately following the checks). Two of the recombinations were the same
 error made by the same model in 2 of its 15 masked ARIA sessions. In a harness whose other
-check is a correctness test, a sensor for the property is the only defence against an
-error a model repeats; a masking verifier or a formal check~\cite{maskverif,coco,scverif}
+check is a correctness test, a sensor for the property is the only defence the harness
+offers against an error a model repeats; a masking verifier or a formal check~\cite{maskverif,coco,scverif}
 would be another, outside this study. Whether the sensor \emph{lowers the rate} of such
 errors the study cannot show ($p = 0.058$ on the combined criterion, 0.25 on
 recombination alone), and the \texttt{-O2} regrade (Sect.~\ref{sec:o2}) bounds what it
@@ -27,21 +27,23 @@ multiplication, written by Sonnet in all four cases. The recombinations came fro
 cheapest model (Haiku, once) and the most expensive (Opus, twice, the same error in two
 sessions), and the sensor's source-line output was precise enough that the repair in the
 blind arm was a single edit. The sensor named the control-flow leaks at the wrong
-instructions, yet in both blind-arm cases the agent's repair was the right one, because
-the reported lines sat next to the branch.
+instructions, yet in the one blind-arm case of that kind the agent's repair was the right
+one, because the reported lines sat next to the branch.
 
 \paragraph{Guides versus sensors.} The design kept the guides fixed except for one line,
 yet the agents turned the sensor into a guide whenever they could: in every \Hf\ session
-the agent read the sensor's implementation as its first action. The blind arm removed that
-channel, and its first drafts leaked in 1 of 45 against 2 of 45 at \Ht, not a return to
-the \Ht\ rate but, at five seeds per cell, not distinguishable from one either. The single
-rule line that names the sensor may carry part of the effect on its own; the Opus trace
-lengths are the clearest sign. A harness that exposes its sensor source is a different
+the agent read the sensor's implementation before writing any cipher code. The blind arm
+removed that channel, and its first drafts leaked in 1 of 45 against 2 of 45 at \Ht, not a
+return to the \Ht\ rate but, at five seeds per cell, not distinguishable from one either.
+The single rule line that names the sensor may carry part of the effect on its own; the
+Opus trace lengths, as short with the source hidden as with it readable, are consistent
+with either the rule line or the sensor's runs, since the blind arm removes neither. A
+harness that exposes its sensor source is a different
 treatment from one that does not, and a rule line without a sensor behind it is a third
 treatment; a placebo arm of that kind would separate the two, and this study did not run
 it. For an operator the practical reading is unchanged. Add a sensor for every property
-the agent cannot verify by reading its own code. It will cost 20--47\,\% more per session,
-and the agent will read the sensor's source if it is there.
+the agent cannot verify by reading its own code. In this study it cost 20--47\,\% more per
+session, and the agent read the sensor's source whenever it was there.
 
 \subsection{Limitations}
 \label{sec:limitations}
@@ -74,11 +76,15 @@ register-value leakage at \texttt{-O0}, not a power measurement, with the blind 
 Sects.~\ref{sec:sensors} and~\ref{sec:blind} and no view of SIMD registers at
 \texttt{-O2} (Sect.~\ref{sec:o2}). Its negative control covers AES only; planted errors
 (Sect.~\ref{sec:controls}) put its resolution at one bit at $N = 100$ and show that a
-one-byte error one unit from the mean weight escapes it at $N \le 40$, the trace count of
-twelve candidates; and under a register-transition model (Sect.~\ref{sec:hd}) 107 of the
+one-byte error one unit from the mean weight escapes it at $N = 25$ and, by its own power
+model, at any $N$ below about 40, the range in which twelve candidates were graded; and
+under a register-transition model (Sect.~\ref{sec:hd}) 107 of the
 135 candidates leak, as does the masked reference. The \Hf\ verdict ``no leakage''
 therefore certifies the value model of the \texttt{-O0} build and nothing stronger; the
 final-code verdicts at \Hf\ and \Hb\ come from the sensor the agents iterated against.
+The grader, too, was written by the product under study (Appendix~\ref{app:repro}); its
+correctness verdicts were checked against the reference implementations and the
+independently generated vectors, and its tamper check against the template copies.
 The benchmark has a built-in ceiling (Sect.~\ref{sec:e2}).
 
 \paragraph{External validity.} The study uses a single vendor, a single agent product
@@ -94,15 +100,18 @@ data.
 
 We changed nothing the agents read except one line, and varied only what they could run.
 For these three ciphers that was enough to see where a harness earns its keep and where it
-does not. It does not earn it on correctness: give any current model tier a shell and the
-vectors pass. It does not earn it on speed once the benchmark's threshold is met; the gap
-between Haiku and Opus stayed at about a factor of two with or without it. On masking the
-picture is different in kind. The known-answer test passed every leaking implementation we
-found, three recombinations and three branches on a share, including the same mask-sharing
-mistake made twice by the same model, and only the leakage test saw them. Whether the
-leakage test lowers their rate the study cannot say: four against zero is not a significant
-difference at five seeds per cell. And the sensor that found them named the wrong
-instructions in half of its reports, has a timing flag that cannot see a branch on a share,
+does not. On correctness it earns it at the first step only, the shell: give any of the
+three tiers tested a shell and, for these ciphers, the vectors pass; beyond that the
+known-answer test adds nothing measurable. It does not earn it on speed once the
+benchmark's threshold is met; the gap between Haiku and Opus stayed above a factor of two
+with or without it. On masking the picture is different in kind. The known-answer test
+passed every leaking implementation we found, three recombinations and four
+share-dependent branches or loops, including the same mask-sharing mistake made twice by
+the same model, and only the leakage test, or the audit of its traces, saw them; the test
+itself passed one. Whether the leakage test lowers their rate the study cannot say: four
+against zero is not a significant difference at five seeds per cell. And the sensor that
+found them named the wrong instructions in three of its seven reports, has a timing flag
+that cannot see a branch on a share,
 and certifies only the value model of the \texttt{-O0} build. At \texttt{-O2}, where it
 is also blind to the vector registers, about half of the implementations at every level
 leak regardless, and under a register-transition model four fifths do, the masked
