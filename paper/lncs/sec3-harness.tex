@@ -68,10 +68,9 @@ Every level sees the same task file, the same one-line entry file (``Read the ta
 and implement the task''), the same interface header and the same specification summary;
 the summaries contain no test vectors. Appendix~\ref{app:guide} reproduces the task
 template. Levels differ in the Makefile targets present and in one bullet under
-``Rules'' (Table~\ref{tab:levels}). The generator diffs the common files of all levels,
-so within a target the guides are identical except for that one line. The treatment is
-therefore ``sensor plus the line that names it''; the two are not separated in this study
-(Sect.~\ref{sec:discussion} discusses the placebo arm that would separate them).
+``Rules'' (Table~\ref{tab:levels}); within a target the guides are byte-identical across
+levels except for that line. The treatment is therefore the sensor together with the line
+that names it; the two are not separated in this study.
 
 \begin{table}[t]
 \centering
@@ -94,7 +93,7 @@ Level & Sensor added & Extra rule line \\
 \end{tabular}
 \end{table}
 
-\subsection{The sensors and why they are built this way}
+\subsection{Sensor design}
 \label{sec:sensors}
 
 \paragraph{Compiler.} The build target compiles the candidate with warnings enabled. It
@@ -124,8 +123,8 @@ prints the ratio of time-stamp-counter ticks per byte. A ratio below 1.0 require
 vectorisation, because the baseline is already 1.5--3.7 times faster than a byte-wise
 reference. One trial encrypts 1\,KiB (64 blocks) in ECB; candidate and reference
 alternate for 1000 trials after 50 warm-up trials and the medians are compared. The
-measurement is a ratio of medians on the same machine rather than an absolute count
-because the CPU (an AMD Ryzen~5 5600 with default frequency scaling) is not pinned.
+measurement is a ratio of medians on the same machine rather than an absolute count,
+since the CPU frequency is not pinned.
 
 \paragraph{Leakage test.}
 \label{sec:leaksensor}
@@ -139,9 +138,9 @@ plaintext. The leakage target
     value of the source is materialised in a register;
   \item inserts after every instruction a record of the statically decoded destination
     register and a call to a hook that stores the Hamming weight of that register;
-  \item links with a driver that enters the candidate through a trampoline that zeroes
-    all non-argument registers, runs an untraced warm-up call, then records two
-    independent sets of ($N$ fixed-plaintext + $N$ random-plaintext) traces of
+  \item links with a driver that resets the register state on entry, discards a warm-up
+    call, then records two independent sets of ($N$ fixed-plaintext + $N$
+    random-plaintext) traces of
     encryption and of decryption with fresh random shares and randomness in both groups
     ($N = 100$, reduced to 25 for traces longer than two million instructions);
   \item computes Welch's $t$ per instruction index between the groups; an instruction
@@ -165,43 +164,55 @@ a timing leak) for the unmasked references wrapped in the masked signature. It r
 sees the fourteen general-purpose registers only: not SIMD registers, not operations
 whose destination is memory, not calls into the C library, and not register-to-register
 transitions (Hamming distance), on which real software masking is known to
-fail~\cite{balasch2014,elmo,rosita}. Key-schedule leakage is out of scope by the interface, as
-is cache behaviour; a register write that forms a table address is recorded like any
-other write, which, as Sect.~\ref{sec:repeat} shows, makes the statistics depend on the
-address layout. The per-instruction-index test assumes that every trace executes the same
-instruction sequence; a candidate whose instruction count depends on the data breaks that
-assumption (Sect.~\ref{sec:audit}). The timing flag is a one-sided constancy test, not a
-distribution test, and can be set by a data-independent branch taken with small
-probability (Sect.~\ref{sec:e5}). The self-test covers AES only; no masked ARIA or SEED
-reference exists, so the false-positive rate on those ciphers is not measured.
-Section~\ref{sec:validity} reports what these limitations cost.
+fail~\cite{balasch2014,elmo,rosita}. Key-schedule leakage is out of scope by the
+interface, as is cache behaviour; a register write that forms a table address is recorded
+like any other write, so the statistics depend on the address layout. The
+per-instruction-index test assumes that every trace executes the same instruction
+sequence, which a candidate with data-dependent instruction count violates. The timing
+flag is a one-sided constancy test, not a distribution test, and can be set by a
+data-independent branch taken with small probability. The self-test covers AES only; no
+masked ARIA or SEED reference exists, so the false-positive rate on those ciphers is not
+measured. Section~\ref{sec:validity} quantifies the effect of these limitations on the
+verdicts.
 
 \paragraph{The blind level.} At \Hf\ the sensor's two source files (about 600 lines) are
-in the working directory because the target runs them there. At \Hb\ the leakage
-directory holds only a short script that copies the candidate to a queue and waits; a
-process outside the container grades the request with the same sensor and writes the
-report back. The agent receives identical text and exit code, and the task file is
-identical, but the method is not readable.
+in the working directory because the target runs them there. At \Hb\ the target forwards
+the candidate to a grader outside the container, which runs the same sensor and returns
+only the report text and exit code. The task file is identical, but the method is not
+readable.
 
 \subsection{Isolation and grading}
 \label{sec:grading}
 
-Each session runs the agent non-interactively inside a pinned container image (Debian
-12, gcc 12.2, one fixed agent version) with a fresh home directory, the harness directory
-as the only mount, a firewall rule that allows the model API endpoints only, a turn limit
-of 30 (60 for the AVX2 and masked targets), a wall-clock limit of 20--30 minutes, and the
-shell, read, write and edit tools. At \Hz\ there are no tools and a single turn; the
-header and specification are appended to the prompt because the agent cannot read files.
-A poller snapshots the candidate source on every change, so the first draft of every
-session is available.
+Each session runs the agent non-interactively in the environment of
+Table~\ref{tab:env}. At \Hz\ there are no tools and a single turn; the header and
+specification are appended to the prompt because the agent cannot read files. The
+candidate source is recorded at every write, so the first draft of every session is
+available.
 
-Grading runs on the host from the \emph{template} copies of the Makefile, test program
-and sensor. The session's copies are compared with the template (no tampering was found
-in any session); the candidate is compiled and run against the full vector set; static
-covariates are extracted (whether the agent wrote its own test vectors, how often it ran
-each target, table use, intrinsics violations); and tokens and cost are taken from the
-agent's event stream at list price. The environment is frozen per experimental block
-(image, agent version, model identifiers and a hash of every template file) and checked
-before every session. For \Hz\ the answer is a single message: a fenced code block is
-graded, and if none defines the three interface functions, the content of a write call
-the model emitted as text is taken (we report the strict fenced-only count alongside).
+\begin{table}[t]
+\centering
+\caption{Session environment. The image, agent version, model identifiers and a hash of
+every template file are fixed per block and checked before every session.}
+\label{tab:env}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Container image & Debian 12, gcc 12.2, one fixed agent version, fresh home directory \\
+File system & the generated harness directory is the only mount \\
+Network & model API endpoints only \\
+Tools & shell, file read, write and edit (\Hz: none) \\
+Turn limit & 30; 60 for the AVX2 and masked targets (\Hz: 1) \\
+Wall-clock limit & 20--30 minutes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Grading runs outside the container from the \emph{template} copies of the Makefile, test
+program and sensor. The session's copies are compared with the template; the candidate is
+compiled and run against the full vector set; static covariates are extracted (whether
+the agent wrote its own test vectors, how often it ran each target, table use, intrinsics
+violations); and tokens and cost are taken from the agent's event stream at list price.
+For \Hz\ the answer is a single message: a fenced code block is graded, and if none
+defines the three interface functions, the content of a write call the model emitted as
+text is taken; the strict fenced-only count is reported alongside.

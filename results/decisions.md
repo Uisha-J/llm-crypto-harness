@@ -539,3 +539,27 @@ reporting rules are fixed here first so that the numbers cannot steer how they a
   removed); RFC 5794 and 4269 authors reverted to the RFC Editor's initials (the Datatracker's full
   names differ from the earlier expansion). Compiler flag statement ("warnings enabled") verified
   against the harness Makefiles (-Wall) and kept.
+
+## 2026-12-08 - v0.8b: register pass (report style -> paper style), all review items applied
+
+- Second review lens on the LNCS text: what still reads as a report or lab notebook. An independent
+  reviewer pass listed 75 items; all were applied except three that the authors judged acceptable
+  (question-form title kept; AI-use disclosure kept as its own paragraph rather than deleted; block
+  labels E1-E5 kept inside tables as keys, removed from headings).
+- Section 4 rewritten as a design statement: run order, the six gates and which "did not fire",
+  the host-side interruption, and when each post-hoc reading rule was written are gone; the adaptive
+  seed rule, the pilot convention, the -O0 choice and the blind block's control arm remain.
+- Section 5: neutral headings (Correctness (RQ1), Feedback-verbosity ablation, Throughput (RQ2),
+  First-order leakage (RQ3), The sensor with hidden source); the audit subsections phrased as analyses
+  rather than as sequences of actions; references to the authors' earlier readings removed; the
+  uncounted pilot anecdote removed; E1 table split into pass and turns/cost columns; new tables for the
+  verbosity ablation and the per-model throughput rows; per-arm pooled rows added to the blind-spot
+  table; the cost table reduced to API cost with a total.
+- Section 6: neutral paragraph titles; review-process sentences removed; the LLM-assistance sentence
+  moved to a separate "Use of language-model tools" paragraph; "not pre-registered" moved to Threats;
+  availability states that every number can be recomputed.
+- Sections 1-3: contributions neutralised; a session-environment table replaces the run-on
+  configuration sentence; queue/poller/trampoline plumbing compressed; forward references from the
+  sensor's limitations into the audit reduced to one; placebo remark kept once (Discussion);
+  "uncorrected and corrected verdicts" kept once (Availability). Appendix A reduced to what is
+  released; probe-session sentence removed. 26 pages. Submission-kit abstract re-synchronised.

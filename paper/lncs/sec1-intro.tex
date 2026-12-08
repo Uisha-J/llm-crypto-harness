@@ -17,7 +17,8 @@ two kinds of content in it:
 \end{itemize}
 The question of this paper is how much of the final quality of agent-written cipher code
 is attributable to the sensors, holding the guides fixed. The answer matters for practice
-(what to put in a repository before letting an agent loose, and what it costs) and for
+(what an operator should place in a repository before delegating to an agent, and what it
+costs) and for
 evaluation (a benchmark that lets the agent run the test suite measures a different thing
 from one that does not). We ask three questions.
 \begin{description}
@@ -49,17 +50,15 @@ tampering.
   \item An instruction-level first-order leakage sensor that runs in a container in
     under a minute and needs no board or simulator: the candidate's own unoptimised assembly is
     instrumented so that every register write is $t$-tested fixed-versus-random
-    (Sect.~\ref{sec:leaksensor}). We state its scope, the blind spots it has, the two
-    defects our own audit found in it and the dependence of its sub-threshold statistics
-    on the address layout (Sect.~\ref{sec:validity}).
+    (Sect.~\ref{sec:leaksensor}), together with its scope, its blind spots, two defects
+    identified in a post-hoc audit, and the dependence of its sub-threshold statistics on
+    the address layout (Sect.~\ref{sec:validity}).
   \item The results of 419 sessions (Sect.~\ref{sec:results}): correctness is at the
-    ceiling with any tool access, the benchmark sensor could only act as a stopping
-    criterion in our design while model tier dominated, and the leakage sensor is the
-    one sensor that sees an outcome the correctness oracle cannot---the three genuine
-    first-order leaks of the study all pass 1600 random-share checks.
-  \item An account of how a sensor acts, obtained by running the same sensor with its
-    source readable and as a black box (Sects.~\ref{sec:e3}
-    and~\ref{sec:e5}): every agent read the readable sensor before coding and never saw it
-    fire; the black box caught the one genuine first-draft error put in front of it; and
-    uncorrected and corrected verdicts are reported side by side.
+    ceiling with any tool access; a benchmark whose threshold is already met does not
+    move throughput, while model tier moves it by a factor of two; and the leakage sensor
+    is the one sensor that sees an outcome the correctness oracle cannot---the three
+    genuine first-order leaks of the study all pass 1600 random-share checks.
+  \item A comparison of the same sensor with readable and with hidden source
+    (Sects.~\ref{sec:e3} and~\ref{sec:e5}), which separates the effect of reading the
+    sensor from the effect of running it.
 \end{enumerate}

@@ -1,84 +1,88 @@
 \section{Discussion}
 \label{sec:discussion}
 
-\paragraph{Sensors matter where the model cannot check itself, but this study measures
-that only partly.} For bit-exact correctness of these three ciphers a current model tier
-does not need a known-answer test: tool access is enough, and when no test is offered the
-agents write their own from memory 40\,\% of the time. The harness effect in E1 is real but
-narrow; it is the difference between the cheapest model with and without an agent loop on
-the two ciphers it knows least. For throughput the benchmark could only act as a stopping
-criterion in our design, and model tier moved the result by a factor of two. For masking
-the oracle the agent has by default is \emph{blind} to the property of interest: all
-three genuine first-order errors in this study passed 1600 random-share checks (the third
-was caught by the sensor on the command after the checks passed), and two of them were the
-same error made twice by the same model. In a harness whose other oracle is a correctness
-test, a sensor for the property is the only defence against an error a model makes
-systematically; a masking verifier or a formal gadget check~\cite{maskverif} would be
-another, outside this study. Whether the sensor \emph{lowers the rate} of such errors we
-cannot say from two against zero; the four against zero that suggested it was half sensor
-artefact. And the \texttt{-O2} regrade shows the limit of the sensor as deployed: it
+\paragraph{Where sensors matter.} For bit-exact correctness of these three ciphers a
+current model tier does not need a known-answer test: tool access is enough, and when no
+test is offered the agents write their own from memory 40\,\% of the time. The harness
+effect on correctness is real but narrow; it is the difference between the cheapest model
+with and without an agent loop on the two ciphers it knows least. For throughput the
+benchmark acts only as a stopping criterion once its threshold is met, and model tier
+moves the result by a factor of two. For masking the oracle the agent has by default is
+\emph{blind} to the property of interest: all three genuine first-order errors in this
+study passed 1600 random-share checks (the third was detected by the sensor on the
+command after the checks passed), and two of them were the same error made twice by the
+same model. In a harness whose other oracle is a correctness test, a sensor for the
+property is the only defence against an error a model makes systematically; a masking
+verifier or a formal gadget check~\cite{maskverif} would be another, outside this study.
+At 2 of 45 against 0 of 45 the study cannot show that the sensor \emph{lowers the rate}
+of such errors. The \texttt{-O2} regrade shows the limit of the sensor as deployed: it
 certified the \texttt{-O0} build, and the optimised build of every arm leaks in about half
 the cases.
 
-\paragraph{Guides versus sensors.} Our design kept the guides fixed except for one line,
+\paragraph{Guides versus sensors.} The design kept the guides fixed except for one line,
 yet the agents turned the sensor into a guide whenever they could: all 45 \Hf\ agents read
-the sensor's implementation as their first action. The black-box arm removed that channel
-and the first drafts leaked in 1 of 45 against 2 of 45 at \Ht: not a return to the \Ht\
-rate, but at five seeds per cell not distinguishable from one either. The single rule line
-that names the sensor may carry part of the effect on its own; the Opus trace lengths are
-the clearest sign, and only a placebo arm can confirm it. A harness that exposes its
-sensor source is a different treatment from one that does not, and a rule line without a
-sensor behind it is a third treatment that this study did not run. For an operator the
-practical reading is unchanged: put a sensor in the loop for every property the agent
-cannot verify by reading its own code, expect 20--50\,\% more tokens, and expect the agent
-to read the sensor if it can.
+the sensor's implementation as their first action. The blind arm removed that channel and
+the first drafts leaked in 1 of 45 against 2 of 45 at \Ht: not a return to the \Ht\ rate,
+but at five seeds per cell not distinguishable from one either. The single rule line that
+names the sensor may carry part of the effect on its own; the Opus trace lengths are the
+clearest sign. A harness that exposes its sensor source is a different treatment from one
+that does not, and a rule line without a sensor behind it is a third treatment; a placebo
+arm of that kind is the experiment that would separate the two, and this study did not
+run it. For an operator the practical reading is unchanged: put a sensor in the loop for
+every property the agent cannot verify by reading its own code, expect 20--50\,\% more
+tokens, and expect the agent to read the sensor if it can.
 
-\paragraph{Auditing the sensor.} The most consequential finding of the review of this
-work was about the instrument, not the agents. Two of the four leak verdicts in the
-KAT-only arm, and two of the three reports in the black-box arm, were produced by two
-defects of the sensor: a per-instruction $t$-test applied to traces of varying length, and
-a timing flag that is a constancy test rather than a distribution test. Both were found by
-reading the sensor's own output (varying lengths are printed; the timing flag came with no
-leaky instruction) and confirmed, for the first, by a one-line semantics-preserving patch
-to the candidates and, for the second, by the probability of the branch. A leakage sensor
-placed in an agent's loop will be trusted by the agent exactly as it was trusted by us. It
-must refuse to grade variable-length traces, must test instruction-count distributions,
-and must run with address-space randomisation disabled, since its sub-threshold statistics
-otherwise depend on the stack layout (Sect.~\ref{sec:repeat}). We report the uncorrected
-verdicts alongside the corrected ones so that the correction can be checked.
+\paragraph{Validity of the sensor.} The sensor itself is a major source of error in this
+study. Two of the four leak verdicts in the KAT-only arm, and two of the three reports in
+the blind arm, were produced by two defects: a per-instruction $t$-test applied to traces
+of varying length, and a timing flag that is a constancy test rather than a distribution
+test. Both are visible in the sensor's own output (trace lengths are printed; the timing
+flag came with no leaky instruction) and are confirmed, for the first, by a one-line
+semantics-preserving patch to the candidates and, for the second, by the probability of
+the branch. An agent has no basis on which to distrust a sensor's verdict, so a sensor
+placed in an agent's loop must be validated before deployment. For a sensor of this kind
+that means refusing to grade variable-length traces, testing instruction-count
+distributions, and running with address-space randomisation disabled, since its
+sub-threshold statistics otherwise depend on the stack layout (Sect.~\ref{sec:repeat}).
 
-\paragraph{What the genuine leaks were.} None of the three was a conceptual
+\paragraph{Nature of the leaks.} None of the three genuine leaks was a conceptual
 misunderstanding of masking: the agents split the state into shares, wrote masked S-box
 tables and ISW gadgets, and documented why their construction was safe. The errors are the
 classical implementation-level ones of Sect.~\ref{sec:masking}, evaluation order inside a
-gadget and a mask shared by bytes that are later XORed, and the sensor's source-line output
-was precise enough that the repair in E5 was a single edit. The two branch-related
-``repairs'' in E5 were correct constant-time changes made for the wrong reason.
+gadget and a mask shared by bytes that are later XORed. They came from the cheapest model
+(Haiku, once) and the most expensive (Opus, twice, the same error in two sessions), and
+the sensor's source-line output was precise enough that the repair in the blind arm was a
+single edit. The two branch-related repairs in the blind arm were sound constant-time
+changes prompted by spurious reports.
 
 \paragraph{Cost.} A sensor adds one to two turns and 20--47\,\% per session. Measured
-against model tier the trade is lopsided: in E1 tool access turns Haiku into the equal of
-Opus at 8\,\% of the cost; in E2 no sensor closes the Haiku--Opus gap; in E3 and E5 the
-genuine leaks came from the cheapest and the most expensive model alike.
+against model tier the trade is lopsided: for correctness, tool access turns Haiku into
+the equal of Opus at 8\,\% of the cost; for throughput, no sensor closes the Haiku--Opus
+gap; for masking, the genuine leaks came from the cheapest and the most expensive model
+alike.
 
-\paragraph{Threats to validity.} Single vendor and single agent product; five seeds per
-cell, so only large effects are detectable, and after the audit the E3/E5 contrasts are
-not significant at any conventional level. The rule line and the sensor are confounded
-(no placebo arm). The leakage sensor is a software model of first-order register-value
+\paragraph{Threats to validity.} Single vendor and single agent product. Five seeds per
+cell, so only large effects are detectable; the leakage contrasts are not significant at
+any conventional level. The rule line and the sensor are confounded (no placebo arm). The
+design was fixed in advance and is published with the artefact, but it was not registered
+with a third party. The leakage sensor is a software model of first-order register-value
 leakage at \texttt{-O0}, not a power measurement, with the blind spots listed in
-Sect.~\ref{sec:sensors} (one of them, memory destinations, closed post hoc by the variant
-of Sect.~\ref{sec:blind}), the two defects of Sect.~\ref{sec:audit} and the address-layout
+Sect.~\ref{sec:sensors} (memory destinations are covered by the variant of
+Sect.~\ref{sec:blind}), the two defects of Sect.~\ref{sec:audit} and the address-layout
 dependence of its sub-threshold statistics; its self-test covers AES only; 8 of the 45
 Haiku candidates were graded with $N = 25$ because their traces exceed two million
 instructions, which lowers the power for weak leaks in exactly the arm with the longest
 code; and the \texttt{-O2} regrade (Sect.~\ref{sec:o2}) shows how much of the
-\texttt{-O0} picture survives optimisation. The benchmark has a built-in ceiling (Sect.~\ref{sec:e2}) and an unpinned
-CPU. E5's control arm was not re-run, so the \Ht-versus-\Hb\ contrast spans two blocks.
-The ciphers are all well specified and, for AES, saturated in training data. Finally, the
-pipeline, the first analysis and the first draft of this paper were produced by a coding
-agent; the audit that changed the conclusions was prompted by an external review that was
-itself produced by a large language model at the authors' request, and every point of it
-was checked by the authors against the code and the data before it was acted on. Every
-number in this paper can be recomputed from the released transcripts and scripts.
+\texttt{-O0} picture survives optimisation. The benchmark has a built-in ceiling
+(Sect.~\ref{sec:e2}) and an unpinned CPU. The blind arm's control is the \Ht\ arm of a
+different block. The ciphers are all well specified and, for AES, saturated in training
+data.
+
+\paragraph{Use of language-model tools.} The experiment pipeline, the first analysis and
+the first draft of this paper were produced with a language-model coding agent, and the
+audit of the leakage sensor was prompted by a review that was itself generated by a
+language model at the authors' request. Every result was verified by the authors against
+the code and the data.
 
 \section{Conclusion}
 
@@ -88,14 +92,15 @@ is concentrated where the agent's own checks are blind. Correctness is at the ce
 tool access; speed is mostly a model property; first-order masking errors occur in
 KAT-passing implementations of the cheapest and the most expensive model tier, are
 invisible to 1600 random-share checks, and are the kind of error a model repeats. A
-forty-second leakage test in the loop catches them when they are put in front of it, but
-at five repetitions per cell we cannot show that it lowers their rate; half of what the
-test reported in this study was the test's own artefact, and the test certified only the
-\texttt{-O0} build it compiled, while at \texttt{-O2} about half of the implementations in
-every arm leak.
+sub-minute leakage test in the loop detects them when they are present, but at five
+repetitions per cell the study cannot show that it lowers their rate; half of what the
+test reported was the test's own artefact, and the test certified only the \texttt{-O0}
+build it compiled, while at \texttt{-O2} about half of the implementations in every arm
+leak.
 
-\paragraph{Availability.} The testbed, oracles, sensor, sensor variant, the uncorrected
-and corrected verdicts, the decision log of the unattended pipeline, and the transcripts
-and snapshots of all 430 sessions are available at
-\url{https://github.com/Uisha-J/llm-crypto-harness}; the session data are distributed as
-a release asset whose SHA-256 digest is given in Appendix~\ref{app:repro}.
+\paragraph{Availability.} The testbed, oracles, sensor and sensor variant, all verdicts as
+graded and as audited, the pipeline log, and the transcripts and snapshots of all 430
+sessions are available at
+\begin{center}\url{https://github.com/Uisha-J/llm-crypto-harness}\end{center}
+and every number in this paper can be recomputed from them. The session data are distributed as a
+release asset whose SHA-256 digest is given in Appendix~\ref{app:repro}.

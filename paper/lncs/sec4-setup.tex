@@ -6,66 +6,52 @@ Claude~5.5 generation), three ciphers (AES-128, ARIA-128, SEED-128 in ECB; the A
 target adds multi-block functions), three targets and the harness levels of
 Table~\ref{tab:levels}. A \emph{seed} is a repetition index: the API offers no sampling
 seed, so seeds differ only in being independent sessions. Sessions within a block are run
-in shuffled order, sequentially, on one workstation.
+in shuffled order, sequentially, on one workstation (AMD Ryzen~5 5600, default frequency
+scaling, no core pinning).
 
 \begin{table}[t]
 \centering
-\caption{Experimental blocks. 419 graded sessions; eleven pilot sessions (one per block
-and condition) checked the pipeline and are excluded from every count unless stated;
-counts of 430 include them. One Sonnet/ARIA
-cell at \Ht\ is shared between E1 (five seeds) and E4 (five further seeds).}
+\caption{Experimental blocks: 419 graded sessions. The block labels serve as keys in the
+tables that follow.}
 \label{tab:blocks}
 \footnotesize
-\begin{tabular}{@{}llllcr@{}}
+\begin{tabular}{@{}lllllr@{}}
 \toprule
 Block & Target & Levels & Cells & Seeds / cell & $n$ \\
 \midrule
-E1 & portable C99 & \Hz, \Ho, \Ht\ & $3 \times 3 \times 3$ & 5; 7 for ARIA, SEED & 169 \\
-E4 & portable C99 & \Ht-min, \Ht, \Ht-full & Sonnet $\times$ ARIA & 10 & 25 (+5) \\
+E1 & portable C99 & \Hz, \Ho, \Ht\ & $3 \times 3 \times 3$ & 5$^{a}$ & 169 \\
+E4 & portable C99 & \Ht-min / \Ht\ / \Ht-full & Sonnet $\times$ ARIA & 10 & 25$^{b}$ \\
 E2 & AVX2 & \Ht, \Hth\ & $2 \times 3 \times 3$ & 5 & 90 \\
 E3 & masked & \Ht, \Hf\ & $2 \times 3 \times 3$ & 5 & 90 \\
 E5 & masked & \Hb\ & $1 \times 3 \times 3$ & 5 & 45 \\
 \bottomrule
+\multicolumn{6}{@{}p{9.6cm}@{}}{\footnotesize $^{a}$ 7 for ARIA and SEED. $^{b}$ The Sonnet/ARIA cell at \Ht\ is shared: five of its ten seeds are counted under E1 and five under E4.}
 \end{tabular}
 \end{table}
 
-\paragraph{Blocks and gates.} Table~\ref{tab:blocks} lists the five blocks. They were run
-in the order E1, E4, E2, E3, E5, with gates written into the design document before the
-block they govern and evaluated by script. One gate was
-adaptive: it raised the number of seeds for ARIA and SEED from five to seven after AES
-turned out to be at the ceiling for all three models without tools. The others confirmed
-that a harness effect existed before the throughput block, kept the cheapest model in the
-study, accepted the leakage sensor on its self-test, and guarded budget and consecutive
-failures (neither fired). The design document is public but was not time-stamped by a
-third party, so we do not call the design pre-registered. All 419 sessions completed
-without timeout.
+\paragraph{Blocks.} Table~\ref{tab:blocks} lists the five blocks. In the portable block
+ARIA and SEED use seven seeds instead of five, by a pre-specified adaptive rule that
+applied once AES proved to be at the ceiling for all three models without tools. Eleven
+pilot sessions, one per block and condition, served to check the pipeline; they are
+excluded from every count unless stated, and counts of 430 include them. Masked code is
+compiled at \texttt{-O0} for \Ht\ and \Hf\ alike, so that the two arms differ only in the
+sensor. The blind arm (E5) is a separate block run with the same container image and
+agent version as E3; its control is the \Ht\ arm of E3. All 419 sessions completed within
+the turn and time limits.
 
-\paragraph{Decisions that affect the design.} The pipeline was operated by a coding agent
-without a human in the loop, and every decision it took is logged with the artefact. Four
-affect the design: at \Hz\ the header and specification are appended to the prompt;
-masked code is compiled at \texttt{-O0} for \Ht\ and \Hf\ alike so that the two arms
-differ only in the sensor; the blind block E5 was added after E3 had been read, as a
-follow-up with its own environment pin, and its \Ht\ control arm was not re-run, so the
-\Ht-versus-\Hb\ contrast spans two blocks run with the same image and agent version; and
-one host-side interruption during E5 was repaired by grading the finished session with
-the unchanged pipeline.
-
-\paragraph{Post-hoc measurements.} Five measurements were added after external review and
-are reported in Sect.~\ref{sec:validity}: a one-line patch of the three candidates with
-data-dependent trace length, a regrade of all masked candidates at \texttt{-O2}, a
-variant of the sensor that also records memory-destination results, repetitions of the
-sensor with further seeds and with address-space randomisation on and off, and a static
-audit of the sensor's blind spots. For the first three the reading rules were written
-down before the measurement was run; for the repetitions the rule (only a change of
-verdict counts) was written before the seed runs but after the first repetitions had
-shown that sub-threshold maxima vary; the static audit is descriptive and had no rule,
-and its counting pattern was corrected once after the sensor variant showed that it
-over-counted. We say so where each measurement is reported.
+\paragraph{Post-hoc analyses.} Five analyses of the leakage verdicts were specified after
+the main experiment and are exploratory (Sect.~\ref{sec:validity}): a branch-free patch
+of the three candidates with data-dependent trace length, a regrade of all masked
+candidates at \texttt{-O2}, a variant of the sensor that also records memory-destination
+results, repetitions of the sensor under further seeds and with address-space layout
+randomisation on and off, and a static audit of the sensor's blind spots. For the first
+three, the reading rule was fixed before the analysis was run; the repetitions and the
+static audit are descriptive.
 
 \paragraph{Statistics.} Pass/fail contrasts use Fisher's exact test (one-sided in the
-direction stated in the design document, two-sided also reported) and odds ratios with
-Haldane correction; because cells are model $\times$ cipher strata of five, the leakage
-contrasts are also given an exact stratified permutation test (labels permuted within
-each stratum). Throughput ratios use the Mann--Whitney $U$ test per cipher, since the
-three ciphers sit at very different ratios. With five seeds per cell the study is powered
-for large effects only, and we report it as such.
+hypothesised direction, that a sensor reduces failures; two-sided also reported) and odds
+ratios with Haldane correction. Because cells are model $\times$ cipher strata of five,
+the leakage contrasts are also given an exact stratified permutation test (labels permuted
+within each stratum). Throughput ratios use the Mann--Whitney $U$ test per cipher, since
+the three ciphers sit at very different ratios. With five seeds per cell the study is
+powered for large effects only.

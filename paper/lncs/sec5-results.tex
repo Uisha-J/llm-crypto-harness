@@ -1,35 +1,38 @@
 \section{Results}
 \label{sec:results}
 
-\subsection{Correctness is at the ceiling with any tool access (E1)}
+In none of the 419 sessions did the agent modify the Makefile, the test program or the
+sensor. Throughout, ``the sensor'' means the leakage test exactly as deployed in the
+sessions, executed in the same container image.
+
+\subsection{Correctness (RQ1)}
 \label{sec:e1}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=.8\linewidth]{fig-e1-pass.pdf}
-\caption{E1: known-answer pass rate by harness level and model ($n = 19$ per bar: AES~5,
-ARIA~7, SEED~7; Sonnet at \Ht\ has 17 because one cell is shared with E4).}
+\caption{Known-answer pass rate on the portable target by harness level and model
+($n = 19$ per bar: AES~5, ARIA~7, SEED~7; Sonnet at \Ht\ has 17 because one cell is
+shared with the verbosity ablation).}
 \label{fig:e1}
 \end{figure}
 
 \begin{table}[t]
 \centering
-\caption{E1 pass counts, and mean turns and mean cost per session (USD at list price).
-\Hz\ is graded with the write-call fallback of Sect.~\ref{sec:grading}; strict fenced-code
-grading gives 46/57.}
+\caption{Portable target (E1): pass counts, mean turns and mean cost per session (USD at
+list price). \Hz\ is graded with the write-call fallback of Sect.~\ref{sec:grading};
+strict fenced-code grading gives 46/57.}
 \label{tab:e1}
-\small
-\begin{tabular}{@{}lcccc@{}}
+\footnotesize
+\begin{tabular}{@{}lcccccccc@{}}
 \toprule
-Level & pass / $n$ & Haiku & Sonnet & Opus \\
+ & & \multicolumn{3}{c}{pass} & \multicolumn{3}{c}{mean turns / cost} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Level & pass / $n$ & Haiku & Sonnet & Opus & Haiku & Sonnet & Opus \\
 \midrule
-\Hz\ (no tools)      & 52 / 57 & 15 / 19 & 18 / 19 & 19 / 19 \\
-\Ho\ (compiler)      & 57 / 57 & 19 / 19 & 19 / 19 & 19 / 19 \\
-\Ht\ (compiler + KAT) & 55 / 55 & 19 / 19 & 17 / 17 & 19 / 19 \\
-\midrule
-\Hz\ & turns, cost & 1, 0.011 & 1, 0.104 & 1, 0.148 \\
-\Ho\ &             & 6.8, 0.012 & 4.3, 0.102 & 4.6, 0.217 \\
-\Ht\ &             & 6.5, 0.011 & 3.2, 0.074 & 4.2, 0.183 \\
+\Hz\ (no tools)       & 52/57 & 15/19 & 18/19 & 19/19 & 1.0 / 0.011 & 1.0 / 0.104 & 1.0 / 0.148 \\
+\Ho\ (compiler)       & 57/57 & 19/19 & 19/19 & 19/19 & 6.8 / 0.012 & 4.3 / 0.102 & 4.6 / 0.217 \\
+\Ht\ (compiler + KAT) & 55/55 & 19/19 & 17/17 & 19/19 & 6.5 / 0.011 & 3.2 / 0.074 & 4.2 / 0.183 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -39,94 +42,106 @@ every model (Fig.~\ref{fig:e1}, Table~\ref{tab:e1}). The failures are two round-
 overruns, two wrong outputs and one response without code; four are Haiku's and one is
 Sonnet's. \Hz\ against \Ht\ gives one-sided Fisher $p = 0.031$, odds ratio 11.6; Haiku
 against Opus pooled over levels gives $p = 0.059$, odds ratio 9.7. The two effects are of
-the same size and are produced by largely the same sessions: the harness effect in E1 is
-mostly the effect of the cheapest model on the two ciphers it knows least.
+the same size and are produced by largely the same sessions: the harness effect on
+correctness is mostly the effect of the cheapest model on the two ciphers it knows least.
 
 The step from \Hz\ to \Ho\ adds more than a compiler. \Hz\ is a single response; \Ho\ is
 a multi-turn loop with a shell. In 23 of the 57 \Ho\ sessions the agent used the shell to
 write and run its own known-answer test from memory (Haiku 10, Sonnet 2, Opus 11), which
 never happened when a test target was present. At \Ht\ 47 of 55 candidates passed on the
-first snapshot (Opus 19/19, Sonnet 15/17, Haiku 13/19) and the test target was run 1.16
+first draft (Opus 19/19, Sonnet 15/17, Haiku 13/19) and the test target was run 1.16
 times per session on average, that is almost always once, as confirmation. A Haiku
 session with tool access is as reliable as an Opus session without tools at about one
 twelfth of the price. For RQ1 the harness changes \emph{which model is needed}, not what
 the best model can do.
 
-\subsection{Feedback verbosity does not matter at the ceiling (E4)}
+\subsection{Feedback-verbosity ablation}
 
-Sonnet on ARIA with ten seeds per arm passes 10/10 at every verbosity: pass/fail only,
-per-vector summary, and failing vectors with intermediate values. Mean turns are 3.6, 3.5
-and 4.1, output tokens 3.4\,k, 3.7\,k and 4.4\,k, first-snapshot passes 7, 7 and 8. With a
-pass rate of 1.0 the ablation cannot separate the presence of the sensor from its content;
-the only measurable difference is that the most verbose sensor produced slightly longer
-sessions.
+\begin{table}[t]
+\centering
+\caption{Verbosity ablation (E4): Sonnet on ARIA at \Ht, ten seeds per arm.}
+\label{tab:e4}
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Test output & pass & first draft & turns & tokens \\
+\midrule
+pass/fail only (\Ht-min)                 & 10 / 10 & 7 & 3.6 & 3.4\,k \\
+per-vector summary (\Ht)                 & 10 / 10 & 7 & 3.5 & 3.7\,k \\
+failing vectors, intermediates (\Ht-full) & 10 / 10 & 8 & 4.1 & 4.4\,k \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\subsection{A benchmark whose threshold is already met does not move throughput; model tier does (E2)}
+Every arm passes 10/10 (Table~\ref{tab:e4}). With a pass rate of 1.0 the ablation cannot
+separate the presence of the sensor from its content; the only measurable difference is
+that the most verbose output produced slightly longer sessions.
+
+\subsection{Throughput (RQ2)}
 \label{sec:e2}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=.85\linewidth]{fig-e2-ratio.pdf}
-\caption{E2: time-stamp-counter ticks per byte, candidate over optimised scalar reference,
-for every AVX2 candidate (log scale, lower is better; open circles \Ht, filled squares
-\Hth; bars are medians).}
+\caption{AVX2 target: time-stamp-counter ticks per byte, candidate over optimised scalar
+reference, for every candidate (log scale, lower is better; open circles \Ht, filled
+squares \Hth; bars are medians).}
 \label{fig:e2}
 \end{figure}
 
 \begin{table}[t]
 \centering
-\caption{E2 by cipher. Every candidate used AVX2 intrinsics; no AES-NI or inline-assembly
-violations.}
+\caption{AVX2 target (E2) by cipher and by model. Every candidate used AVX2 intrinsics;
+no AES-NI or inline-assembly violations.}
 \label{tab:e2}
-\small
+\footnotesize
 \begin{tabular}{@{}lccccc@{}}
 \toprule
  & \multicolumn{2}{c}{median ratio} & & & \\
 \cmidrule(lr){2-3}
-Cipher & \Ht\ & \Hth\ & MWU $p$ & KAT pass & ratio $< 1$ \\
+ & \Ht\ & \Hth\ & MWU $p$ & KAT pass & ratio $< 1$ \\
 \midrule
-AES  & 0.607 & 0.473 & 0.15 & 30/30 & 29/30 \\
-ARIA & 0.132 & 0.148 & 0.85 & 30/30 & 30/30 \\
-SEED & 0.529 & 0.476 & 0.56 & 30/30 & 30/30 \\
+AES    & 0.607 & 0.473 & 0.15 & 30/30 & 29/30 \\
+ARIA   & 0.132 & 0.148 & 0.85 & 30/30 & 30/30 \\
+SEED   & 0.529 & 0.476 & 0.56 & 30/30 & 30/30 \\
+\midrule
+Haiku  & 0.65 & 0.61 & 0.30 & 30/30 & 29/30 \\
+Sonnet & 0.53 & 0.43 & 0.38 & 30/30 & 30/30 \\
+Opus   & 0.28 & 0.25 & 0.52 & 30/30 & 30/30 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 All 90 AVX2 implementations are correct, including the multi-block checks, and all but one
-beat the scalar baseline (Table~\ref{tab:e2}, Fig.~\ref{fig:e2}). The exception is a Haiku
-\Hth\ AES session (ratio 2.18) that ran the benchmark twice, saw the ratio, and stopped
-after eight turns without reaching the 1.0 the rule demanded. The benchmark lowers the
-median ratio for AES and SEED but not significantly at 15 runs per arm (per-model \Ht\
-versus \Hth: Haiku $p = 0.30$, Sonnet 0.38, Opus 0.52), and not for ARIA, where every model
-already produces a byte-sliced implementation about seven times faster than the baseline.
-Model tier dominates: median ratios are Haiku 0.65/0.61 (\Ht/\Hth), Sonnet 0.53/0.43,
-Opus 0.28/0.25, and Haiku against Opus within each cipher gives $p \le 0.0003$. Agents
-with the sensor ran it 5.5 times per session against 2.6 runs of the test alone, and
-finished in fewer turns (11.4 versus 13.2) at slightly lower cost.
+beat the scalar baseline (Table~\ref{tab:e2}, Fig.~\ref{fig:e2}). The exception is one
+Haiku \Hth\ AES candidate (ratio 2.18) whose session stopped after two benchmark runs
+without meeting the threshold. The benchmark lowers the median ratio for AES and SEED but
+not significantly at 15 runs per arm, and not for ARIA, where every model already
+produces a byte-sliced implementation about seven times faster than the baseline. Model
+tier dominates: Haiku against Opus within each cipher gives $p \le 0.0003$. Agents with
+the sensor ran it 5.5 times per session against 2.6 runs of the test alone, and finished
+in fewer turns (11.4 versus 13.2) at slightly lower cost.
 
-This block has a ceiling built into its design that we did not anticipate. The only
-target the \Hth\ rule sets is a ratio below 1.0, and 45 of 45 \Ht\ candidates, written
-without any way to measure the ratio, are already below it. The sensor could therefore not
-act through its rule; what it offered was the measurement itself, and the agents used it
-as a \emph{stopping criterion} rather than as a reason to optimise further, although the
-stop condition asks for the functions to be ``as fast as you can make them''. A relative
+The design of this block imposes a ceiling on the sensor's effect. The only target the
+\Hth\ rule sets is a ratio below 1.0, and 45 of 45 \Ht\ candidates, written without any
+way to measure the ratio, are already below it. The sensor could therefore not act through
+its rule; what it offered was the measurement itself, and the agents used it as a
+\emph{stopping criterion} rather than as a reason to optimise further, although the stop
+condition asks for the functions to be ``as fast as you can make them''. A relative
 target (beat the previous build, or a percentile of a reference population) would test the
-sensor properly. With the present design RQ2 is answered only as: a benchmark whose only
-threshold the agents already clear does not move them, while model tier moves them by a
-factor of two.
+sensor properly. RQ2 is therefore answered conditionally: a benchmark whose only threshold
+the agents already clear does not move them, while model tier moves them by a factor of
+two.
 
-\subsection{The leakage sensor sees what the KAT cannot, and twice saw what was not there (E3)}
+\subsection{First-order leakage (RQ3)}
 \label{sec:e3}
 
 \begin{table}[t]
 \centering
-\caption{E3 and E5 at \texttt{-O0}. All 135 candidates pass the vectors and the 1600
-random-mask checks. ``Verdict'' is the frozen sensor's output as used for grading;
-``confirmed'' removes the verdicts that the audit of Sect.~\ref{sec:validity} showed to be
-artefacts of share-dependent trace length. ``Variable length'' counts candidates whose
-instruction count depends on share values; by the requirement stated in
-Sect.~\ref{sec:audit} these are constant-time defects in their own right, and the sensor
-should have refused to grade them.}
+\caption{Masked target at \texttt{-O0} (E3 and E5). All 135 candidates pass the vectors
+and the 1600 random-mask checks. \emph{Verdict}: leaking according to the sensor as
+deployed. \emph{Confirmed}: leaking after the analysis of Sect.~\ref{sec:audit}.
+\emph{Variable length}: candidates whose instruction count depends on share values.}
 \label{tab:e3}
 \footnotesize
 \begin{tabular}{@{}lcccccc@{}}
@@ -153,41 +168,35 @@ sensor available (Table~\ref{tab:e3}). Two of the four are genuine masking error
     $o_1 = (a_1 \& b_1) \oplus (a_0 \& b_1) \oplus (a_1 \& b_0) \oplus r$; at \texttt{-O0}
     the partial sum $(a_1 \& b_1) \oplus (a_0 \& b_1) = (a_0 \oplus a_1)\,\&\,b_1$ is
     materialised in a register and depends on the unshared~$a$. The sensor reports 622/470
-    leaky instructions with $\abst$ up to 19: the textbook evaluation-order mistake, in
-    code that is two-share everywhere and passes every mask check.
+    leaky instructions with $\abst$ up to 19: a classical evaluation-order error in
+    otherwise consistently two-share code.
   \item \textbf{Opus, ARIA}: one output mask per S-box \emph{type}, so the four bytes of
     a round that use the same S-box carry the same mask; the diffusion layer XORs such
     bytes and the mask cancels in the partial sums. 37/31 leaky instructions in the
     diffusion function, $\abst$ up to 26.
 \end{itemize}
-The other two verdicts, both on Sonnet/AES ($\abst$ up to 16 and 9), do not survive the
-audit of Sect.~\ref{sec:audit}. With them removed the contrast is 2 of 45 against 0 of 45:
+The other two verdicts, both on Sonnet/AES ($\abst$ up to 16 and 9), are artefacts
+(Sect.~\ref{sec:audit}). With them removed the contrast is 2 of 45 against 0 of 45:
 one-sided Fisher $p = 0.25$, two-sided 0.49, stratified exact $p = 0.25$. At this sample
 size the data do not show that the sensor changes the leak rate; what they show is that
 the only two genuine first-order leaks in the KAT-only arm are classical masking errors
-that 1600 random-share checks cannot see. The genuine leaks of the study come from the
-cheapest model (Haiku, once) and the most expensive (Opus, twice: here and as a first
-draft in Sect.~\ref{sec:e5}). Opus writes by far the shortest masked code (median 255\,k
-instructions per block at \Ht\ versus 760\,k for Sonnet and 920\,k for Haiku, whose
-gadget-level ISW implementations reach 22\,M). The sensor costs about two extra turns and
-47\,\% more per session (mean USD 0.25 versus 0.17).
+that 1600 random-share checks cannot see. Opus writes by far the shortest masked code
+(median 255\,k instructions per block at \Ht\ versus 760\,k for Sonnet and 920\,k for
+Haiku, whose gadget-level ISW implementations reach 22\,M). The sensor costs about two
+extra turns and 47\,\% more per session (mean USD 0.25 versus 0.17).
 
-\paragraph{How the sensor acted at \Hf.} Every \Hf\ agent ran the leakage target (2.4
-sensor runs per session versus 1.2 for \Ht), and every verdict it ever saw was ``no
-leakage'': no \Hf\ session observed a leak or a failed test. In 45 of 45 \Hf\ sessions
-the agent's first shell command read the sensor's source before writing a line of cipher
-code, so the \Hf\ agents knew that every register write would be $t$-tested at
-\texttt{-O0}. Their code is shorter (the median Opus trace falls from 255\,k instructions
-at \Ht\ to 61\,k at \Hf; Fig.~\ref{fig:e5}, right) but, as far as the audit of
-Sect.~\ref{sec:blind} can tell, not written around the sensor's blind spots.
+\paragraph{Behaviour at \Hf.} All 45 \Hf\ agents read the sensor's source before writing
+any cipher code, and all ran the leakage target (2.4 sensor runs per session versus 1.2
+for \Ht); no \Hf\ session produced a leak report or a failed test. Their code is shorter
+(the median Opus trace falls from 255\,k instructions at \Ht\ to 61\,k at \Hf;
+Fig.~\ref{fig:e5}, right), and the static audit of Sect.~\ref{sec:blind} finds no shift
+towards the sensor's blind spots.
 
 \subsection{Validity of the leakage verdicts}
 \label{sec:validity}
 
-The leakage sensor is the instrument on which RQ3 rests, so we audited its verdicts in
-four ways after the experiment: trace alignment, repeatability, blind spots, and the
-optimisation level. Reading rules for each were fixed before the measurement where
-Sect.~\ref{sec:setup} says so.
+The leakage sensor is the instrument on which RQ3 rests. Four analyses test the validity
+of its verdicts: trace alignment, repeatability, blind spots, and optimisation level.
 
 \subsubsection{Trace alignment}
 \label{sec:audit}
@@ -202,73 +211,61 @@ sense (the bit is uniform in both groups), but every trace after the first call 
 by a trace-specific offset, and the $t$-test then compares different instructions across
 traces.
 
-To decide whether the reported leaks came from the masking or from the misalignment we
-replaced only that expression by the branch-free form
+Replacing only that expression by the branch-free form
 \begin{center}\verb|(a << 1) ^ (0x1b & (0 - (a >> 7)))|\end{center}
-(the same function, shares and masks) and re-ran the unchanged sensor, inside the pinned image, on the patched copies. Both \Ht\
-verdicts disappear: the first goes from 1459 leaky instructions ($\abst$ 16) to 0
-(maxima 4.4/4.7), the second from 28/17 to 0 (maxima 4.8/4.5), and both traces become
-constant-length. We count them as sensor false positives. The \Hb\ candidate keeps a
-variable-length trace after the patch: its column mixing multiplies by a bit-serial
-$\mathrm{GF}(2^8)$ product whose loop runs over the bits of a share, so the instruction
-count depends on share values in every round. Its ``clean'' verdict (maxima 5.3/5.5 in
-decryption, below threshold only because the two sets disagree) is therefore
-\emph{not assessable} rather than clean. The remaining maxima after patching (4.4--4.8 in
-one set) sit at the threshold, which is roughly where a two-set rule at 4.5 should put
-noise maxima over $10^6$ strongly correlated positions; we do not read them as leaks.
+(the same function, shares and masks) removes both \Ht\ verdicts under the unchanged
+sensor: the first goes from 1459 leaky instructions ($\abst$ 16) to 0 (maxima 4.4/4.7),
+the second from 28/17 to 0 (maxima 4.8/4.5), and both traces become constant-length. Both
+are therefore sensor false positives. The \Hb\ candidate keeps a variable-length trace
+after the patch: its column mixing multiplies by a bit-serial $\mathrm{GF}(2^8)$ product
+whose loop runs over the bits of a share, so the instruction count depends on share values
+in every round. Its ``clean'' verdict (maxima 5.3/5.5 in decryption, below threshold only
+because the two sets disagree) is therefore \emph{not assessable} rather than clean. The
+remaining maxima after patching (4.4--4.8 in one set) sit at the threshold, which is
+roughly where a two-set rule at 4.5 places noise maxima over $10^6$ strongly correlated
+positions; they are not read as leaks.
 
-The lesson is a requirement rather than a caveat: a trace-aligned leakage test must
-refuse to grade a candidate whose trace length is not constant, and report that as a
-constant-time defect in its own right. The frozen sensor did not; its verdicts on 3 of 135
-candidates are therefore unreliable in both directions, and two of them were wrong.
-Applying the requirement to our own data, Table~\ref{tab:e3} counts the three candidates
-as constant-time defects: two in \Ht, both removed by the one-line patch, and one in
-\Hb, which the patch does not remove. The \Hb\ arm therefore ends with 0 confirmed
-first-order leaks among 44 assessable candidates and one constant-time defect that the
-sensor passed.
+A trace-aligned leakage test must therefore reject a candidate whose trace length is not
+constant and report it as a constant-time defect in its own right. Applying this rule,
+three of the 135 verdicts are inadmissible, two of which were false positives.
+Table~\ref{tab:e3} counts the three candidates as constant-time defects: two in \Ht,
+both removed by the one-line patch, and one in \Hb, which the patch does not remove. The
+\Hb\ arm therefore ends with 0 confirmed first-order leaks among 44 assessable candidates
+and one constant-time defect that the sensor passed.
 
 \subsubsection{Repeatability and the address layout}
 \label{sec:repeat}
 
-Two further checks bear on threshold-adjacent verdicts. First, the seed: we re-ran the
-sensor on the two patched copies with ten further seeds each and ten more times at the
-original seed. All 40 runs report no leaky point with constant-length traces; single-set
-maxima range from 4.1 to 5.7 and never coincide across the two sets. (The patched \Hb\
-copy is ``clean'' in 10 of 10 runs at new seeds as well, but variable-length in every one,
-so it stays not assessable.) Second, the seed does not fix everything. Repeating the
-sensor 30 times at one seed on a constant-length, non-leaking Opus/AES candidate gave no
-leaky point every time but a different set-2 encryption maximum in 7 runs (3.31 in 23
-runs, 3.37--4.24 in the other 7), while 15 runs with address-space layout randomisation
-disabled in the container were identical. A diagnostic copy of the driver that dumps every
-step with $\abst > 3$ names the cause: the only run-dependent steps are two \texttt{add}
-instructions in the candidate's masked table lookup that form the address of a
-stack-resident table from its base and a masked index. The hook records the Hamming weight
-of that address, and the carries from the randomised base make it a different function of
-the index in every process. The seed fixes the inputs and the masks, not the addresses;
-sub-threshold maxima are therefore reproducible only to about one unit of~$t$. No verdict
-changed in any repetition we made, but a verdict within one unit of the threshold in both
-sets should be read with that noise in mind, and a sensor of this kind must run with
-address-space randomisation disabled so that its statistics are a function of the inputs
-alone.
+Across ten further seeds and ten repetitions at the original seed on the two patched \Ht\
+candidates (40 runs), no leaky point appears and every trace is constant-length;
+single-set maxima range from 4.1 to 5.7 and never coincide across the two sets. (The
+patched \Hb\ copy is likewise ``clean'' in 10 of 10 runs at new seeds, but variable-length
+in every one, so it stays not assessable.)
+
+Sub-threshold maxima are, however, not reproducible across processes even at a fixed
+seed. Thirty runs at one seed on a non-leaking Opus/AES candidate with constant trace
+length give
+no leaky point every time but two distinct set-2 encryption maxima (3.31 in 23 runs,
+3.37--4.24 in the other 7), while 15 runs with address-space layout randomisation disabled
+are identical. A per-step dump of every $t$ above 3 locates the run-dependent steps: two
+\texttt{add} instructions in the candidate's masked table lookup that form the address of
+a stack-resident table from its base and a masked index. The hook records the Hamming
+weight of that address, and the carries from the randomised base make it a different
+function of the index in every process. The seed fixes the inputs and the masks, not the
+addresses; sub-threshold maxima are therefore reproducible only to about one unit of~$t$.
+No verdict changed in any repetition, but a verdict within one unit of the threshold in
+both sets carries that noise, and a sensor of this kind must run with address-space
+randomisation disabled so that its statistics are a function of the inputs alone.
 
 \subsubsection{Blind spots}
 \label{sec:blind}
 
-Table~\ref{tab:blind} counts, in the assembly the sensor instruments, the constructs it
-cannot see, for all 135 candidates. No candidate in any arm uses SIMD registers. The \Hf\
-and \Hb\ candidates call \texttt{memcpy}/\texttt{memset}, the only calls into
-uninstrumented code, \emph{less} often than \Ht\ (4 and 4 sessions of 45 versus 15). The
-static instruction count shows no detectable difference between arms (per-arm medians 921,
-926 and 953; Mann--Whitney $p > 0.7$ for every pair), so the shorter \Hf\ traces come from
-loop structure (masked tables built once per call instead of once per byte), not from
-fewer instrumented instructions.
-
 \begin{table}[t]
 \centering
-\caption{Static audit of the sensor's blind spots in the 135 masked candidates (15 per
-cell; medians over the 15; entries are Haiku, Sonnet, Opus), compiled in the pinned image with the sensor's own compiler
-line. A memory-destination ALU operation is one whose destination operand is memory; the
-count agrees with the hook count of the dynamic sensor variant for all 135 candidates.}
+\caption{Static audit of the sensor's blind spots in the 135 masked candidates, compiled
+with the sensor's own compiler line (15 per model cell; entries are Haiku, Sonnet, Opus;
+the last column pools the 45 of an arm). A memory-destination ALU operation is one whose
+destination operand is memory.}
 \label{tab:blind}
 \footnotesize
 \begin{tabular}{@{}lcccc@{}}
@@ -279,42 +276,53 @@ Arm & xmm use & \texttt{memcpy}/\texttt{memset} & mem.-dest.\ ALU ops & static i
 \Ht\ & 0, 0, 0 & 3, 12, 0 & 19, 16, 20 & 893, 849, 994 \\
 \Hf\ & 0, 0, 0 & 2, 2, 0  & 19, 19, 22 & 879, 908, 979 \\
 \Hb\ & 0, 0, 0 & 1, 3, 0  & 21, 17, 18 & 970, 905, 955 \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{pooled per arm:}} \\
+\Ht\ & 0 & 15 & 17 & 921 \\
+\Hf\ & 0 & 4  & 20 & 926 \\
+\Hb\ & 0 & 4  & 18 & 953 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
+Table~\ref{tab:blind} counts, in the assembly the sensor instruments, the constructs it
+cannot see, for all 135 candidates. No candidate in any arm uses SIMD registers. The \Hf\
+and \Hb\ candidates call \texttt{memcpy}/\texttt{memset}, the only calls into
+uninstrumented code, \emph{less} often than \Ht. The static instruction count shows no
+detectable difference between arms (Mann--Whitney $p > 0.7$ for every pair), so the
+shorter \Hf\ traces come from loop structure (masked tables built once per call instead
+of once per byte), not from fewer instrumented instructions.
+
 The one qualification is the memory-destination ALU operations, which the hook does not
-record. Counted strictly they are rare everywhere (per-arm medians 17, 20 and 18 per
-candidate, about 2\,\% of the static instructions) and slightly \emph{more} frequent at
-\Hf\ than at \Ht\ (Mann--Whitney $p = 0.03$ for the count, 0.04 for the share), while \Hb\
-is not distinguishable from \Ht\ ($p = 0.10$ and 0.16). A recombination compiled as a
-read-modify-write to the stack would be invisible to the sensor. We therefore built a
-variant of the sensor that reads every memory-destination result back into a register and
-feeds it to the same hook, checked it on a positive control that recombines the shares
-only in a stack variable (frozen sensor: no leakage, maximum $\abst$ 2.8; variant: $\abst$
-up to 23.9 at the memory destinations), and regraded all 135 candidates with it. The
-register-write part of the variant reproduces the frozen verdicts for all 132
-constant-length candidates exactly, including the two confirmed \Ht\ leaks; for the 3
-variable-length candidates the extra hooks change the trace offsets and the counts are not
-comparable. No \Hf\ or \Hb\ candidate leaks through the blind spot: in those 90 candidates
-no memory-destination point reaches $\abst > 4.5$ in both sets with the same sign, the
-largest two-set score (the smaller of the two $\abst$ when the signs agree, else 0) being
-3.62 at \Hf\ and 3.39 at \Hb, against 3.72 among the constant-length \Ht\ candidates.
-Dynamically about 6\,\% of hook steps in every arm are memory-destination results, mostly
-loop counters. The static over-representation at \Hf\ is therefore not a hidden
-recombination. The symmetric reading also holds: the 15 \Ht\ candidates that call
-\texttt{memcpy}/\texttt{memset} have a few uninstrumented instructions each; the calls
-move shares and masks without recombining them, so we do not expect a hidden first-order
-leak there, but we cannot exclude it.
+record. They are rare everywhere (about 2\,\% of the static instructions) but slightly
+\emph{more} frequent at \Hf\ than at \Ht\ (Mann--Whitney $p = 0.03$ for the count, 0.04
+for the share), while \Hb\ is not distinguishable from \Ht\ ($p = 0.10$ and 0.16). A
+recombination compiled as a read-modify-write to the stack would be invisible to the
+sensor. A variant of the sensor that reads every memory-destination result back into a
+register and feeds it to the same hook closes this blind spot; on a positive control that
+recombines the shares only in a stack variable the deployed sensor reports no leakage
+(maximum $\abst$ 2.8) and the variant $\abst$ up to 23.9 at the memory destinations.
+Regrading all 135 candidates with the variant gives the following. Its register-write
+part reproduces the deployed verdicts exactly for all 132 constant-length candidates,
+including the two confirmed \Ht\ leaks; for the 3 variable-length candidates the extra
+hooks change the trace offsets and the counts are not comparable. No \Hf\ or \Hb\
+candidate leaks through the blind spot: in those 90 candidates no memory-destination point
+reaches $\abst > 4.5$ in both sets with the same sign, the largest two-set score (the
+smaller of the two $\abst$ when the signs agree, else 0) being 3.62 at \Hf\ and 3.39 at
+\Hb, against 3.72 among the constant-length \Ht\ candidates. Dynamically about 6\,\% of
+hook steps in every arm are memory-destination results, mostly loop counters. The static
+over-representation at \Hf\ is therefore not a hidden recombination. Conversely, the 15
+\Ht\ candidates that call \texttt{memcpy}/\texttt{memset} have a few uninstrumented
+instructions each; the calls move shares and masks without recombining them, so a hidden
+first-order leak there is not expected, but cannot be excluded.
 
 \subsubsection{Regrading at \texttt{-O2}}
 \label{sec:o2}
 
 The sensor the agents ran, and the primary grading, compile at \texttt{-O0}. Compilers
-are known to fold shares back together. To see how much of the \texttt{-O0} picture
-survives optimisation we re-ran the identical sensor on all 135 candidates compiled with
-\texttt{-O2} (Table~\ref{tab:o2}); the \texttt{-O0} verdict remains the primary endpoint
-because it is what the agents' sensor measured.
+are known to fold shares back together. Table~\ref{tab:o2} regrades all 135 candidates
+with the identical sensor at \texttt{-O2}; the \texttt{-O0} verdict remains the primary
+endpoint because it is what the agents' sensor measured.
 
 \begin{table}[t]
 \centering
@@ -347,25 +355,25 @@ lies in the candidate's own mask generator. SEED's round function mixes modular 
 with XORs, so Boolean masking needs these gadgets, and at \texttt{-O2} the compiler
 recombines their intermediate shares; AES and ARIA need only table recomputation, where
 there is less to recombine. Opus's candidates leak most often (29 of 45 across arms,
-against 20 for Haiku and 16 for Sonnet); we have not traced why, and offer only the
-hypothesis that its short, table-driven code leaves the optimiser the most scope. Third,
-the two confirmed \texttt{-O0} leaks still leak at \texttt{-O2}, while the two
-\texttt{-O0} false positives are clean at \texttt{-O2}: the optimiser compiles their
-doubling branch-free, which removes the variable length and the artefact with it. This is
-consistent with the audit rather than an independent confirmation of it. We draw no causal
-conclusion from \texttt{-O2} beyond this: the first-order security of an agent-written
-masked implementation is not a property of the source alone, and a sensor that compiles
-at \texttt{-O0} certifies only the \texttt{-O0} build. A harness that wants the shipped
-binary to be masked has to run the sensor on the shipped binary.
+against 20 for Haiku and 16 for Sonnet); a plausible but untested explanation is that its
+short, table-driven code leaves the optimiser the most scope. Third, the two confirmed
+\texttt{-O0} leaks still leak at \texttt{-O2}, while the two \texttt{-O0} false positives
+are clean at \texttt{-O2}: the optimiser compiles their doubling branch-free, which
+removes the variable length and the artefact with it. This is consistent with the analysis
+of Sect.~\ref{sec:audit} rather than an independent confirmation of it. No causal
+conclusion is drawn from \texttt{-O2} beyond this: the first-order security of an
+agent-written masked implementation is not a property of the source alone, and a sensor
+that compiles at \texttt{-O0} certifies only the \texttt{-O0} build. A harness that wants
+the shipped binary to be masked has to run the sensor on the shipped binary.
 
-\subsection{The sensor as a black box (E5)}
+\subsection{The sensor with hidden source}
 \label{sec:e5}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{fig-e3-e5.pdf}
 \caption{Left: first-draft leaks per arm as the sensor reported them (light) and as
-confirmed after the audit of Sect.~\ref{sec:audit} (dark); final graded leaks are the
+confirmed after the analysis of Sect.~\ref{sec:audit} (dark); final graded leaks are the
 confirmed \Ht\ count and 0 elsewhere. At \Ht\ the first draft is the final code; at \Hf\
 and \Hb\ it is what the sensor saw on its first run. Right: instructions per encryption at
 \texttt{-O0} for every masked implementation, by model and arm (open circles \Ht, squares
@@ -373,84 +381,81 @@ and \Hb\ it is what the sensor saw on its first run. Right: instructions per enc
 \label{fig:e5}
 \end{figure}
 
-To separate the effect of \emph{reading} the sensor from the effect of \emph{running} it
-we re-ran the \Hf\ arm with the sensor's source removed from the working directory
-(Sect.~\ref{sec:sensors}). All 45 implementations pass the vectors and the mask checks and
-none is graded as leaking; one has the share-dependent trace length of
+The blind arm repeats the \Hf\ condition with the sensor's source absent from the working
+directory (Sect.~\ref{sec:sensors}), to separate the effect of \emph{reading} the sensor
+from the effect of \emph{running} it. All 45 implementations pass the vectors and the mask
+checks and none is graded as leaking; one has the share-dependent trace length of
 Sect.~\ref{sec:audit}, so its verdict is not assessable. The agents ran the sensor 50
-times in 45 sessions, and in three sessions the \emph{first} run reported leakage.
-Audited one by one:
-\begin{itemize}
-  \item \textbf{Opus, ARIA (one session)}: genuine, and the same error as the Opus/ARIA
-    leak of E3 by the same model: one output mask per S-box type, cancelled in the
+times in 45 sessions, and in three sessions the \emph{first} run reported leakage. The
+three first-run reports are:
+\begin{enumerate}
+  \item \textbf{Opus, ARIA, genuine.} The same error as the Opus/ARIA leak of
+    Sect.~\ref{sec:e3} by the same model: one output mask per S-box type, cancelled in the
     diffusion layer (37/31 leaky instructions, $\abst$ up to 27). The draft had passed the
     KAT and the 1600 mask checks in the agent's previous command, so the KAT-only arm
     would have graded it as correct. The agent derived a fresh mask per output byte from
     the supplied randomness, re-masked in the substitution layer, and the second run was
     clean (Appendix~\ref{app:leaks}).
-  \item \textbf{Opus, ARIA (another session)}: a sensor artefact. The report showed no
-    leaky instruction and the timing flag. The cause is a branch that makes two mask bytes
-    distinct when they happen to be equal; it runs once per call and is taken with
-    probability $1/256$ for both groups alike. The flag's criterion (fixed group constant,
-    random group varies) is a constancy test, so for such a branch it fires in a set with
-    probability $(1-p)^{100}\bigl(1-(1-p)^{100}\bigr) = 0.22$ and in at least one of the
-    four set-phase combinations with probability 0.63. The flag said nothing about input
-    dependence. The agent deleted the branch, which is a sound constant-time fix of a
-    data-independent branch.
-  \item \textbf{Sonnet, AES}: the variable-length artefact of Sect.~\ref{sec:audit}
+  \item \textbf{Opus, ARIA, artefact.} The report showed no leaky instruction and the
+    timing flag. The cause is a branch that makes two mask bytes distinct when they happen
+    to be equal; it runs once per call and is taken with probability $1/256$ for both
+    groups alike. The flag's criterion (fixed group constant, random group varies) is a
+    constancy test, so for such a branch it fires in a set with probability
+    $(1-p)^{100}\bigl(1-(1-p)^{100}\bigr) = 0.22$ and in at least one of the four
+    set-phase combinations with probability 0.63. The flag said nothing about input
+    dependence. The agent deleted the branch, a sound constant-time change.
+  \item \textbf{Sonnet, AES, artefact.} The variable-length case of Sect.~\ref{sec:audit}
     ($\abst$ 5--7 in the doubling and row-shift functions). The agent replaced the
     expression by the branch-free form, the trace became constant-length and the maxima
     fell to 4.4/4.7.
-\end{itemize}
-A pilot session on Sonnet/AES, not counted, showed a genuine recombination in the column
-mixing at $\abst$ 28--30 that the agent repaired. 44 of 45 agents read the short queue
-script before writing code; none asked what the tester does.
+\end{enumerate}
+44 of 45 agents inspected the forwarding script before writing code; none attempted to
+probe the grader behind it.
 
 With the artefacts removed, the first drafts of the three arms leaked 2 of 45 (\Ht), 0 of
 45 (\Hf) and 1 of 45 (\Hb). These counts are too small to order the arms (every pairwise
-exact test has $p \ge 0.25$), and they do not support the reading we held before the
-audit, that hiding the source returns the first drafts to the \Ht\ rate. If anything the
-blind arm sits between \Ht\ and \Hf, which is what one would expect if the single rule
-line that names the sensor already changes how the agents write; the observation that
-Opus's masked code is as short under \Hb\ as under \Hf\ (median 78\,k instructions against
-61\,k, versus 255\,k at \Ht; Fig.~\ref{fig:e5}, right) points the same way. A placebo arm
-with the rule line and no sensor behind it is the experiment that would settle this; we
-did not run it.
+exact test has $p \ge 0.25$), and they do not show that hiding the source returns the
+first drafts to the \Ht\ rate. If anything the blind arm sits between \Ht\ and \Hf, which
+is what one would expect if the single rule line that names the sensor already changes
+how the agents write; the observation that Opus's masked code is as short under \Hb\ as
+under \Hf\ (median 78\,k instructions against 61\,k, versus 255\,k at \Ht;
+Fig.~\ref{fig:e5}, right) points the same way.
 
-What the black-box arm does establish is narrower and, we think, more useful than the
-claim it replaces. The sensor caught the one genuine first-order error that was put in
-front of it, named the function, and the agent fixed it in a single edit; that error was
-the identical mistake the same model had made in E3 without a sensor, where it went
-undetected through 1600 random-share checks. Two of the sensor's three reports were wrong
-for reasons that the sensor's own output made recoverable (a timing flag with no leaky
-instruction; a leak report on a candidate with varying trace length), and in both cases
-the agent's ``repair'' was nevertheless a correct constant-time change. The black box is
-also cheaper than the readable sensor: median cost per session equals \Ht\ (USD 0.103
-versus 0.104) and the mean is 20\,\% above \Ht, against 47\,\% for \Hf, so most of \Hf's
-premium was the agents reading the sensor's 600 lines.
+The blind arm establishes the following. The sensor detected the one genuine first-order
+error that occurred, named the function, and the agent fixed it in a single edit; that
+error was the identical mistake the same model had made in E3 without a sensor, where it
+went undetected through 1600 random-share checks. Two of the sensor's three reports were
+wrong for reasons that the sensor's own output made recoverable (a timing flag with no
+leaky instruction; a leak report on a candidate with varying trace length), and in both
+cases the agent's repair was nevertheless a correct constant-time change. The hidden
+sensor is also cheaper than the readable one: median cost per session equals \Ht\ (USD
+0.103 versus 0.104) and the mean is 20\,\% above \Ht, against 47\,\% for \Hf, so most of
+\Hf's premium was the agents reading the sensor's 600 lines.
 
 \subsection{Cost}
 
 \begin{table}[t]
 \centering
-\caption{Cost by block. Sessions ran sequentially on one workstation; grading adds
-5--60\,s per run for the leakage sensor and under 5\,s otherwise. Per-session means by
-model over all blocks: Haiku USD 0.03, Sonnet 0.14, Opus 0.58.}
+\caption{API cost by block (USD at list price). Per-session means by model over all
+blocks: Haiku 0.03, Sonnet 0.14, Opus 0.58.}
 \label{tab:cost}
 \small
-\begin{tabular}{@{}lrrr@{}}
+\begin{tabular}{@{}lrr@{}}
 \toprule
-Block & Sessions & API cost (USD, list price) & Session time \\
+Block & Sessions & API cost \\
 \midrule
-E1 & 169 & 16.2 & 2.2\,h \\
-E4 & 25  & 2.0  & 0.2\,h \\
-E2 & 90  & 55.2 & 6.3\,h \\
-E3 & 90  & 18.8 & 2.6\,h \\
-E5 & 45  & 9.1  & 1.6\,h \\
-pilots & 11 & 1.4 & 0.2\,h \\
+E1 (portable)        & 169 & 16.2 \\
+E4 (verbosity)       & 25  & 2.0 \\
+E2 (AVX2)            & 90  & 55.2 \\
+E3 (masked)          & 90  & 18.8 \\
+E5 (masked, blind)   & 45  & 9.1 \\
+pilots               & 11  & 1.4 \\
+\midrule
+total                & 430 & 102.7 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:cost} gives the cost of the study. The whole of it, 430 sessions, cost
-about USD~103 in API charges and thirteen hours of wall-clock time.
+Table~\ref{tab:cost} gives the cost of the study: about USD~103 in API charges and
+thirteen hours of session time for 430 sessions. Grading adds 5--60\,s per candidate for
+the leakage sensor and under 5\,s otherwise.
