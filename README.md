@@ -8,7 +8,7 @@ implementations? Design: `experiment-design-v2.md`; task list:
 ## Paper
 
 *Sensors in the Loop: What a Harness Changes When LLM Coding Agents Implement
-AES, ARIA and SEED.* Uijae Kim (chrisvt424@gmail.com), Siwoo Eom (shuraatum@gmail.com)
+AES, ARIA and SEED.* Uijae Kim (chrisvt424@gmail.com), Siwoo Eum (shuraatum@gmail.com)
 and Hwajeong Seo (corresponding author, hwajeong84@gmail.com), Hansung University.
 Paper (LNCS format, v0.8): `paper/lncs/main.pdf`, sources in `paper/lncs/` (build:
 `docker build -t llncs-build paper/lncs` then `latexmk -pdf main.tex` inside it);

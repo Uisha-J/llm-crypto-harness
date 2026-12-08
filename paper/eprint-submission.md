@@ -9,13 +9,13 @@ Sensors in the Loop: What a Harness Changes When LLM Coding Agents Implement AES
 
 ## 2. Authors (논문 순서대로 "Add another author"로 한 명씩)
 
-| # | Name | E-mail | Affiliation (폼에 칸이 있으면) |
-|---|---|---|---|
-| 1 | Uijae Kim | chrisvt424@gmail.com | Hansung University |
-| 2 | Siwoo Eom | shuraatum@gmail.com | Hansung University |
-| 3 | Hwajeong Seo | hwajeong84@gmail.com | Hansung University |
+| # | Name | E-mail | Affiliation (폼에 칸이 있으면) | ORCID |
+|---|---|---|---|---|
+| 1 | Uijae Kim | chrisvt424@gmail.com | Hansung University | 0009-0004-2617-9659 (등록부에 한성대 소속으로 있으나 본인 확인 필요) |
+| 2 | Siwoo Eum | shuraatum@gmail.com | Hansung University | 0000-0002-9583-5427 |
+| 3 | Hwajeong Seo | hwajeong84@gmail.com | Hansung University | 0000-0003-0069-9061 |
 
-ORCID는 선택 사항. 있으면 넣는다.
+ORCID는 선택 사항이지만 위 값을 넣는다. Seo·Eum은 ORCID 공개 등록부에서 소속·논문 목록으로 확인했고, Kim은 1저자가 본인 것인지 확인해야 한다.
 
 ## 3. Abstract (64자 이상, LaTeX 명령 금지, 수식 없음 - 아래는 그대로 통과한다)
 

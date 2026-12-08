@@ -489,7 +489,7 @@ reporting rules are fixed here first so that the numbers cannot steer how they a
 - Also added: ASLR requirement in Discussion and Threats; definition of "two-set score" (min of the two
   |t| when signs agree, else 0) at its first use.
 
-## 2026-12-08 - v0.8: rewrite as an LNCS-format paper (lab review by Siwoo Eom)
+## 2026-12-08 - v0.8: rewrite as an LNCS-format paper (lab review by Siwoo Eum)
 
 - Review points (KakaoTalk, 2026-12-08): the draft reads as a report, not a paper; margins and
   format should be LNCS; experiment-log content (dates, "three days later", "run between ... and ...")
@@ -509,7 +509,7 @@ reporting rules are fixed here first so that the numbers cannot steer how they a
 - Two references added and verified online: Schneider and Moradi, CHES 2015, LNCS 9293, 495-513
   (DOI 10.1007/978-3-662-48324-4_25); Balasch, Gierlichs, Grosso, Reparaz, Standaert, CARDIS 2014,
   LNCS 8968, 64-81 (DOI 10.1007/978-3-319-16763-3_5).
-- Co-author added at the author's request: Siwoo Eom (Hansung University, shuraatum@gmail.com), second
+- Co-author added at the author's request: Siwoo Eum (Hansung University, shuraatum@gmail.com), second
   author. Romanisation of the name to be confirmed by the author.
 - Build: Docker image `llncs-build` (pandoc/latex + tlmgr llncs, aliascnt), `latexmk -pdf main.tex`.
   draft.md / draft.pdf (v0.7a) are kept unchanged as the record of the report-style version.
@@ -563,7 +563,7 @@ reporting rules are fixed here first so that the numbers cannot steer how they a
   sensor's limitations into the audit reduced to one; placebo remark kept once (Discussion);
   "uncorrected and corrected verdicts" kept once (Availability). Appendix A reduced to what is
   released; probe-session sentence removed. 26 pages. Submission-kit abstract re-synchronised.
-- Co-author name romanisation "Siwoo Eom" confirmed by the first author (2026-12-08).
+- Co-author name romanisation "Siwoo Eum" confirmed by the first author (2026-12-08).
 - v0.8b follow-up (2026-12-08): the last tooling words in the prose replaced - "Makefile" (x4) by "build targets"/"build rules", "forwarding script" by "forwarding target". Literal rule names remain only in Fig. 1, Table 1 and Appendix B by design. Rebuilt: 26 pages, no "Makefile"/"script" in the PDF text.
 - v0.8c (2026-12-08): form pass from three independent reviews (register, structure, LLM-prose tells). Sections reordered: RQ3 results -> trace-alignment artefacts -> hidden-source arm, then a separate Section 6 "Audit of the leakage sensor" (repeatability, blind spots, -O2); Discussion reordered and stripped of restated results, Conclusion halved, cost paragraph replaces the cost table, verbosity ablation folded into 5.1, blind-spot table moved to Appendix D. Terminology fixed: level (design) vs arm (within a block), "condition" removed; "random-share" -> "random-mask checks"; "oracle" -> grader/check/reference; "agents" as a count unit -> sessions; "artefact" used only for sensor false positives. Abstract shortened (~230 words) and triplet/colon-summary constructions reduced throughout. 25 pages.
 - v0.8d (2026-12-08): content pass from three independent mock reviews (side-channel, empirical
@@ -783,3 +783,9 @@ reporting rules are fixed here first so that the numbers cannot steer how they a
     49 bib entries all cited.
   - TCHES: no submission is planned (author decision, 2026-12-09). The review's TCHES cut list is
     therefore not to be applied; the paper stays at its ePrint length.
+- Co-author name corrected to "Siwoo Eum" (2026-12-09, first author's decision). The ORCID registry
+  and the co-author's TCHES 2026 paper (ePrint 2026/1735) use "Eum"; "Eom" was used in v0.8 to
+  v0.8h in the paper, README, ePrint kit and this log, and is replaced everywhere (the commit
+  message of v0.8 keeps the old spelling, as history). ORCID iDs recorded in the ePrint kit:
+  Seo 0000-0003-0069-9061, Eum 0000-0002-9583-5427 (both verified by employment and works);
+  Kim 0009-0004-2617-9659 found under Hansung University, to be confirmed by the first author.
