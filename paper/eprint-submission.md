@@ -5,7 +5,7 @@
 
 ## 1. Title
 
-Does the Harness Matter? Sensors in the Loop of LLM Coding Agents Implementing AES, ARIA and SEED
+Sensors in the Loop: What a Harness Changes When LLM Coding Agents Implement AES, ARIA and SEED
 
 ## 2. Authors (논문 순서대로 "Add another author"로 한 명씩)
 
