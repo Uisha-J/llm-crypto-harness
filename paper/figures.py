@@ -104,7 +104,7 @@ for mi, (mid, mname) in enumerate(MODELS):
     ax2.text(pos - 2, 3.2e7, mname, ha="center", fontsize=8)
     pos += 0.6
 ax2.set_yscale("log")
-ax2.set_ylabel("instructions per encryption (-O0)")
+ax2.set_ylabel(r"instructions per encryption (-$\mathtt{O0}$)")
 ax2.set_xticks(ticks)
 ax2.set_xticklabels(labels, fontsize=7)
 ax2.set_ylim(2e4, 6e7)

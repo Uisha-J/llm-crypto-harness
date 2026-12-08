@@ -1,0 +1,282 @@
+{
+ "leakage": true,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "enc": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 6775,
+  "warmup_len": 6775,
+  "len": {
+   "fixed": [
+    [
+     6775,
+     6775
+    ],
+    [
+     6775,
+     6775
+    ]
+   ],
+   "random": [
+    [
+     6775,
+     6775
+    ],
+    [
+     6775,
+     6775
+    ]
+   ]
+  },
+  "max_t": [
+   15.549,
+   17.412
+  ],
+  "leaky_points": 12,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 6673,
+    "reg": "rdx",
+    "t": [
+     14.85,
+     15.14
+    ],
+    "site": "0x403534",
+    "where": "aes.c:168 (discriminator 3) in aes_encrypt_block_masked"
+   },
+   {
+    "step": 6689,
+    "reg": "rdx",
+    "t": [
+     14.33,
+     17.41
+    ],
+    "site": "0x403534",
+    "where": "aes.c:168 (discriminator 3) in aes_encrypt_block_masked"
+   },
+   {
+    "step": 6745,
+    "reg": "rdx",
+    "t": [
+     -15.55,
+     -14.27
+    ],
+    "site": "0x403534",
+    "where": "aes.c:168 (discriminator 3) in aes_encrypt_block_masked"
+   },
+   {
+    "step": 6713,
+    "reg": "rdx",
+    "t": [
+     -14.23,
+     -15.96
+    ],
+    "site": "0x403534",
+    "where": "aes.c:168 (discriminator 3) in aes_encrypt_block_masked"
+   },
+   {
+    "step": 6665,
+    "reg": "rdx",
+    "t": [
+     12.53,
+     12.31
+    ],
+    "site": "0x403534",
+    "where": "aes.c:168 (discriminator 3) in aes_encrypt_block_masked"
+   },
+   {
+    "step": 6721,
+    "reg": "rdx",
+    "t": [
+     -11.87,
+     -13.66
+    ],
+    "site": "0x403534",
+    "where": "aes.c:168 (discriminator 3) in aes_encrypt_block_masked"
+   },
+   {
+    "step": 6705,
+    "reg": "rdx",
+    "t": [
+     -7.41,
+     -7.62
+    ],
+    "site": "0x403534",
+    "where": "aes.c:168 (discriminator 3) in aes_encrypt_block_masked"
+   },
+   {
+    "step": 6729,
+    "reg": "rdx",
+    "t": [
+     8.79,
+     7.39
+    ],
+    "site": "0x403534",
+    "where": "aes.c:168 (discriminator 3) in aes_encrypt_block_masked"
+   },
+   {
+    "step": 6697,
+    "reg": "rdx",
+    "t": [
+     7.11,
+     8.11
+    ],
+    "site": "0x403534",
+    "where": "aes.c:168 (discriminator 3) in aes_encrypt_block_masked"
+   },
+   {
+    "step": 6649,
+    "reg": "rdx",
+    "t": [
+     6.57,
+     6.69
+    ],
+    "site": "0x403534",
+    "where": "aes.c:168 (discriminator 3) in aes_encrypt_block_masked"
+   }
+  ]
+ },
+ "dec": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 69836,
+  "warmup_len": 69836,
+  "len": {
+   "fixed": [
+    [
+     69836,
+     69836
+    ],
+    [
+     69836,
+     69836
+    ]
+   ],
+   "random": [
+    [
+     69836,
+     69836
+    ],
+    [
+     69836,
+     69836
+    ]
+   ]
+  },
+  "max_t": [
+   26.825,
+   27.376
+  ],
+  "leaky_points": 102,
+  "timing_leak": false,
+  "top": [
+   {
+    "step": 28962,
+    "reg": "rsi",
+    "t": [
+     -26.83,
+     -27.38
+    ],
+    "site": "0x4015cb",
+    "where": "aes.c:104 (discriminator 3) in inv_shift_rows"
+   },
+   {
+    "step": 56048,
+    "reg": "rsi",
+    "t": [
+     -23.54,
+     -27.15
+    ],
+    "site": "0x4015cb",
+    "where": "aes.c:104 (discriminator 3) in inv_shift_rows"
+   },
+   {
+    "step": 15456,
+    "reg": "rsi",
+    "t": [
+     23.83,
+     23.3
+    ],
+    "site": "0x4015cb",
+    "where": "aes.c:104 (discriminator 3) in inv_shift_rows"
+   },
+   {
+    "step": 8740,
+    "reg": "rsi",
+    "t": [
+     21.83,
+     23.71
+    ],
+    "site": "0x4015cb",
+    "where": "aes.c:104 (discriminator 3) in inv_shift_rows"
+   },
+   {
+    "step": 15538,
+    "reg": "rsi",
+    "t": [
+     -21.47,
+     -22.22
+    ],
+    "site": "0x4015cb",
+    "where": "aes.c:104 (discriminator 3) in inv_shift_rows"
+   },
+   {
+    "step": 35781,
+    "reg": "rsi",
+    "t": [
+     -23.16,
+     -21.13
+    ],
+    "site": "0x4015cb",
+    "where": "aes.c:104 (discriminator 3) in inv_shift_rows"
+   },
+   {
+    "step": 56093,
+    "reg": "rsi",
+    "t": [
+     -22.23,
+     -20.67
+    ],
+    "site": "0x4015cb",
+    "where": "aes.c:104 (discriminator 3) in inv_shift_rows"
+   },
+   {
+    "step": 49221,
+    "reg": "rsi",
+    "t": [
+     20.65,
+     21.87
+    ],
+    "site": "0x4015cb",
+    "where": "aes.c:104 (discriminator 3) in inv_shift_rows"
+   },
+   {
+    "step": 62772,
+    "reg": "rsi",
+    "t": [
+     21.67,
+     20.18
+    ],
+    "site": "0x4015cb",
+    "where": "aes.c:104 (discriminator 3) in inv_shift_rows"
+   },
+   {
+    "step": 69562,
+    "reg": "rsi",
+    "t": [
+     19.79,
+     21.25
+    ],
+    "site": "0x4015cb",
+    "where": "aes.c:104 (discriminator 3) in inv_shift_rows"
+   }
+  ]
+ },
+ "hooks": 677,
+ "output": "leak sensor (HD variant): first-order fixed-vs-random t-test on every register TRANSITION, -O0, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 6775 instructions per call (constant); N = 100; max |t| = 15.5 / 17.4; leaky points: 12\n    aes.c:168 (discriminator 3) in aes_encrypt_block_masked  (reg rdx, t = 14.8 / 15.1)\n    aes.c:168 (discriminator 3) in aes_encrypt_block_masked  (reg rdx, t = 14.3 / 17.4)\n    aes.c:168 (discriminator 3) in aes_encrypt_block_masked  (reg rdx, t = -15.6 / -14.3)\n    aes.c:168 (discriminator 3) in aes_encrypt_block_masked  (reg rdx, t = -14.2 / -16.0)\n    aes.c:168 (discriminator 3) in aes_encrypt_block_masked  (reg rdx, t = 12.5 / 12.3)\n    aes.c:168 (discriminator 3) in aes_encrypt_block_masked  (reg rdx, t = -11.9 / -13.7)\n    aes.c:168 (discriminator 3) in aes_encrypt_block_masked  (reg rdx, t = -7.4 / -7.6)\n    aes.c:168 (discriminator 3) in aes_encrypt_block_masked  (reg rdx, t = 8.8 / 7.4)\ndecrypt: 69836 instructions per call (constant); N = 100; max |t| = 26.8 / 27.4; leaky points: 102\n    aes.c:104 (discriminator 3) in inv_shift_rows  (reg rsi, t = -26.8 / -27.4)\n    aes.c:104 (discriminator 3) in inv_shift_rows  (reg rsi, t = -23.5 / -27.1)\n    aes.c:104 (discriminator 3) in inv_shift_rows  (reg rsi, t = 23.8 / 23.3)\n    aes.c:104 (discriminator 3) in inv_shift_rows  (reg rsi, t = 21.8 / 23.7)\n    aes.c:104 (discriminator 3) in inv_shift_rows  (reg rsi, t = -21.5 / -22.2)\n    aes.c:104 (discriminator 3) in inv_shift_rows  (reg rsi, t = -23.2 / -21.1)\n    aes.c:104 (discriminator 3) in inv_shift_rows  (reg rsi, t = -22.2 / -20.7)\n    aes.c:104 (discriminator 3) in inv_shift_rows  (reg rsi, t = 20.6 / 21.9)\nRESULT: LEAKAGE (first-order leakage detected - an intermediate value depends on the unmasked input)\n",
+ "exit_code": 1
+}

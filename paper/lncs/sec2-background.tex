@@ -13,12 +13,15 @@ summarised and when the loop stops. The third is what sits in the working direct
 the agent starts: a task file, headers, a specification, and whichever build targets the
 operator chose to leave there. Commercial agents read a project instruction file from that
 directory at start-up, so for most operators this third thing is the only lever they
-actually have, and it is the one we vary. The recent literature on coding agents uses
-\emph{harness} for the second thing, the runtime that drives the
-model~\cite{harnessanatomy,harnesstax,harnessdesign}. We use it for the third, because
-that is what an operator who adopts a commercial agent can change, and we use
-\emph{harness engineering} for its design; the runtime, one agent product at one version,
-is fixed throughout. Within the harness we separate \emph{guides}, which the agent reads,
+actually have, and it is the one we vary. Following Barbaste et al.~\cite{harnessanatomy},
+an agent is a model plus a harness, everything except the model, instruction files and
+test feedback included. The harness has a runtime layer, the agent product with its loop,
+tools and context management, which the studies of Sect.~\ref{sec:related}
+vary~\cite{harnesstax,harnessdesign,harnessbuy,harnessormodel,samemodel,beyondmodel},
+and a workspace layer, what the operator leaves in the working directory, which is all
+that an operator of a commercial agent can change. We fix the former, one agent product
+at one version, and vary the latter; \emph{harness engineering} here means the design of
+that layer. Within the harness we separate \emph{guides}, which the agent reads,
 from \emph{sensors}, which it runs. A guide can only shape the first draft. A sensor can
 tell the agent that the draft is wrong. The separation from prompt engineering is not
 complete: adding a sensor adds the one rule line that names it, so the treatment is the
@@ -115,6 +118,7 @@ scVerif~\cite{scverif} and Coco~\cite{coco} can instead prove a gadget or a prog
 against probing in a given leakage model; they are outside this study.
 
 \subsection{Related work}
+\label{sec:related}
 
 \paragraph{Execution feedback in code generation.} That a model writes better code when
 it can run tests is established. Self-Debugging~\cite{selfdebug} feeds execution results
@@ -132,28 +136,28 @@ Here the presence of a particular test in the agent's working directory is the
 independent variable, for the masked target the property at stake is one no functional
 test can see, and the tamper check of Sect.~\ref{sec:grading} guards against the bypass.
 
-\paragraph{Agentic coding evaluation.} SWE-bench~\cite{swebench} grades an agent by hidden
-tests on real repository issues; its agents (SWE-agent~\cite{sweagent}) may run the
-repository's visible tests, and the design of the agent--computer interface, which
-commands exist and what they print, was shown to change success rates.
-Agentless~\cite{agentless} showed that a fixed pipeline without an autonomous loop reaches
-comparable results.
-
-\paragraph{Harness studies.} A line of work from 2026 takes the harness, in the runtime
-sense, as the independent variable. Pan et al.~\cite{harnesstax} run eight models through
-three production harnesses on four benchmarks and find that for a fixed model the harness
-has little effect on the success rate and a much larger one on cost, up to a factor of
-5.1 between harnesses. Liu and Han~\cite{harnessbuy} and Arjmandi~\cite{harnessormodel}
-reach the same null result on pass rate, the latter within $\pm 1.25$ percentage points
-on a private suite. Fan et al.~\cite{harnessdesign} and Hu et al.~\cite{beyondmodel}
-ablate single components (planning, action space, context management) with the execution
-loop fixed, and Lewis~\cite{samemodel} shows that one change to context handling moves
-SWE-bench results. These studies vary the runtime or its components and grade by hidden
-functional tests. This paper fixes the runtime and varies what the agent can run in its
-working directory, and two of its three results agree with theirs: a sensor for a
-property the model can already check by itself, correctness or speed, moves little
-except cost. The third property, first-order leakage, is one the model cannot check by
-reading its code, and no study we know of varies a property-specific oracle of that kind.
+\paragraph{Agentic coding evaluation and harness studies.} SWE-bench~\cite{swebench}
+grades an agent by hidden tests on real repository issues; the design of the
+agent--computer interface of SWE-agent~\cite{sweagent} was shown to change success rates,
+and Agentless~\cite{agentless} showed that a fixed pipeline without an autonomous loop
+reaches comparable results. A line of work from 2026 takes the runtime layer as the
+independent variable. Pan et al.~\cite{harnesstax} run eight models through three
+production harnesses on four benchmarks and find that for a fixed model the harness has
+little effect on the success rate and a much larger one on cost, up to a factor of 5.1
+between harnesses. Liu and Han~\cite{harnessbuy} find no harness that wins consistently,
+individual model--harness pairs differing by several points, and
+Arjmandi~\cite{harnessormodel} reports point estimates within $\pm 1.25$ percentage
+points, with wide intervals, on a private suite. Fan et al.~\cite{harnessdesign} ablate
+single components (planning, action space, context management) with the execution loop
+fixed, Hu et al.~\cite{beyondmodel} ablate components that modify the loop, and
+Lewis~\cite{samemodel} shows that one change to context handling moves SWE-bench results
+under tight context budgets. These studies vary the runtime layer and grade by hidden
+functional tests. This paper fixes the runtime and varies the workspace, and two of its
+three results agree with theirs: a known-answer test or a benchmark for a property the
+model can already check by itself moves little except cost. The third property,
+first-order leakage, is one the model cannot check by reading its code. The
+verifier-driven loops above~\cite{prover,falcon} use property-specific oracles of that
+kind but do not vary their presence; no controlled study we know of does.
 
 \paragraph{Language models and cryptographic code.} Prior work has measured the security
 of generated code. Pearce et al.~\cite{pearce2022} found about 40\,\% of Copilot's

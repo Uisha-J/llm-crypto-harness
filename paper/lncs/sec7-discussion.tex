@@ -6,9 +6,9 @@ current model tier does not need a known-answer test; tool access is enough, and
 test is offered the agents write their own from memory 40\,\% of the time. For throughput
 the benchmark acts only as a stopping criterion once its threshold is met. For masking the
 check the agent has by default cannot see the property of interest: the known-answer test
-passed all six leaking implementations of this study, three recombinations and three
-share-dependent branches (one recombination was detected by the sensor in the tool
-invocation immediately following the checks). Two of the recombinations were the same
+passed all seven leaking first drafts of this study, three recombinations and four
+share-dependent branches or loops (one recombination was detected by the sensor in the
+tool invocation immediately following the checks). Two of the recombinations were the same
 error made by the same model in 2 of its 15 masked ARIA sessions. In a harness whose other
 check is a correctness test, a sensor for the property is the only defence against an
 error a model repeats; a masking verifier or a formal check~\cite{maskverif,coco,scverif}
@@ -17,13 +17,13 @@ errors the study cannot show ($p = 0.058$ on the combined criterion, 0.25 on
 recombination alone), and the \texttt{-O2} regrade (Sect.~\ref{sec:o2}) bounds what it
 certified: the \texttt{-O0} build only, which no one would ship.
 
-\paragraph{Nature of the leaks.} None of the six leaks was a conceptual misunderstanding
+\paragraph{Nature of the leaks.} None of the seven leaks was a conceptual misunderstanding
 of masking. The agents split the state into shares, wrote masked S-box tables and ISW
 gadgets, and documented why their construction was safe. The errors are the
 implementation-level ones of Sect.~\ref{sec:masking}: evaluation order inside a gadget, a
 mask shared by bytes that are later XORed, and a branch or loop on a share, the last of
 which is the ordinary C idiom for the AES doubling and for a bit-serial field
-multiplication, written by Sonnet in all three cases. The recombinations came from the
+multiplication, written by Sonnet in all four cases. The recombinations came from the
 cheapest model (Haiku, once) and the most expensive (Opus, twice, the same error in two
 sessions), and the sensor's source-line output was precise enough that the repair in the
 blind arm was a single edit. The sensor named the control-flow leaks at the wrong
@@ -43,28 +43,6 @@ it. For an operator the practical reading is unchanged. Add a sensor for every p
 the agent cannot verify by reading its own code. It will cost 20--47\,\% more per session,
 and the agent will read the sensor's source if it is there.
 
-\paragraph{Validity of the sensor.} The sensor itself is a major source of error in this
-study. Of its seven leak reports (four graded, three in-session), three named a
-recombination correctly, three reported a real control-flow leak at the wrong instructions,
-and one was an artefact of the timing flag; one further control-flow leak it passed. Both
-failure modes were visible in its own output (trace lengths are printed; the timing flag
-came with no leaky instruction) and were confirmed, for the first, by a one-line
-semantics-preserving patch to the candidates and, for the second, by the probability of
-the branch. An agent has no basis on which to distrust a sensor's verdict, so a sensor
-placed in an agent's loop must be validated before deployment, and its detection power
-stated (Sect.~\ref{sec:sensors}). For a sensor of this kind that means rejecting
-variable-length traces as control-flow defects, testing the instruction-count distribution
-rather than its constancy, aligning traces by instruction address rather than by index,
-and running with address-space randomisation disabled, since its sub-threshold statistics
-otherwise depend on the stack layout (Sect.~\ref{sec:repeat}). Three post-hoc checks
-bound what the sensor's verdict means. Planted errors (Sect.~\ref{sec:controls}) put its
-resolution at one bit at $N = 100$ and show that a one-byte shared-mask error escapes it
-at $N = 25$; aligned by address (Sect.~\ref{sec:aligned}) its three variable-length
-verdicts dissolve into a leak of the instruction count's parity and nothing else; and
-under a register-transition model (Sect.~\ref{sec:hd}) 107 of the 135 candidates leak, in
-every arm alike. The \Hf\ verdict ``no leakage'' therefore certifies the value model of
-the \texttt{-O0} build and nothing stronger.
-
 \subsection{Limitations}
 \label{sec:limitations}
 
@@ -76,16 +54,32 @@ alike: at \Ht\ the first draft is the final code, at \Hf\ and \Hb\ it is what th
 saw on its first run. The design was fixed in advance and is published with the released
 code and data, but it was not registered with a third party.
 
-\paragraph{Validity of the instrument.} The leakage sensor is a software model of
-first-order register-value leakage at \texttt{-O0}, not a power measurement. Its
-detection power and blind spots are those of Sects.~\ref{sec:sensors}
-and~\ref{sec:blind}; it misattributes instructions and its timing flag is silent on
-share-dependent branches (Sect.~\ref{sec:audit}); its sub-threshold statistics depend on
-the address layout (Sect.~\ref{sec:repeat}); and it has no view of SIMD registers at
-\texttt{-O2} (Sect.~\ref{sec:o2}). Its negative control covers AES only, and at the
-reduced trace count of 13 candidates it misses a one-byte shared-mask error
-(Sect.~\ref{sec:controls}). The final-code verdicts at \Hf\ and \Hb\ come from the sensor
-the agents iterated against. The benchmark has a built-in ceiling (Sect.~\ref{sec:e2}).
+\paragraph{Validity of the instrument.} The sensor itself is a major source of error in
+this study. Of its seven leak reports (four graded, three in-session), three named a
+recombination correctly, three reported a real control-flow leak at the wrong
+instructions, and one was an artefact of the timing flag; one further control-flow leak
+it passed. Both failure modes were visible in its own output (trace lengths are printed;
+the timing flag came with no leaky instruction) and were confirmed, for the first, by a
+one-line semantics-preserving patch to the candidates and, for the second, by the
+probability of the branch. Its self-test, moreover, approved it for the wrong reason: the
+positive control for AES scores 59--127, beyond the value model's bound, through the
+same variable-length artefact as the two \Ht\ verdicts. An agent has no basis on which to
+distrust a sensor's verdict, so a sensor placed in an agent's loop must be validated
+before deployment and its detection power stated (Sect.~\ref{sec:sensors}). For a sensor
+of this kind that means rejecting variable-length traces as control-flow defects, testing
+the instruction-count distribution rather than its constancy, aligning traces by
+instruction address rather than by index, and running with address-space randomisation
+disabled (Sect.~\ref{sec:repeat}). The sensor is a software model of first-order
+register-value leakage at \texttt{-O0}, not a power measurement, with the blind spots of
+Sects.~\ref{sec:sensors} and~\ref{sec:blind} and no view of SIMD registers at
+\texttt{-O2} (Sect.~\ref{sec:o2}). Its negative control covers AES only; planted errors
+(Sect.~\ref{sec:controls}) put its resolution at one bit at $N = 100$ and show that a
+one-byte error one unit from the mean weight escapes it at $N \le 40$, the trace count of
+twelve candidates; and under a register-transition model (Sect.~\ref{sec:hd}) 107 of the
+135 candidates leak, as does the masked reference. The \Hf\ verdict ``no leakage''
+therefore certifies the value model of the \texttt{-O0} build and nothing stronger; the
+final-code verdicts at \Hf\ and \Hb\ come from the sensor the agents iterated against.
+The benchmark has a built-in ceiling (Sect.~\ref{sec:e2}).
 
 \paragraph{External validity.} The study uses a single vendor, a single agent product
 and a single agent version; the model identifiers were pinned, but a vendor-side change
@@ -111,7 +105,8 @@ difference at five seeds per cell. And the sensor that found them named the wron
 instructions in half of its reports, has a timing flag that cannot see a branch on a share,
 and certifies only the value model of the \texttt{-O0} build. At \texttt{-O2}, where it
 is also blind to the vector registers, about half of the implementations at every level
-leak regardless, and under a register-transition model three quarters do.
+leak regardless, and under a register-transition model four fifths do, the masked
+reference among them.
 
 \paragraph{Availability.} The testbed, test programs, the sensor as graded and its three
 variants, the planted-error wrappers, all verdicts as graded and as audited, the pipeline

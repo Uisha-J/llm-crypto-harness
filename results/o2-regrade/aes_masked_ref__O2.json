@@ -1,0 +1,80 @@
+{
+ "leakage": false,
+ "status": "ok",
+ "error": null,
+ "threshold": 4.5,
+ "sets": 2,
+ "enc": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 6775,
+  "warmup_len": 6775,
+  "len": {
+   "fixed": [
+    [
+     6775,
+     6775
+    ],
+    [
+     6775,
+     6775
+    ]
+   ],
+   "random": [
+    [
+     6775,
+     6775
+    ],
+    [
+     6775,
+     6775
+    ]
+   ]
+  },
+  "max_t": [
+   3.334,
+   3.362
+  ],
+  "leaky_points": 0,
+  "timing_leak": false,
+  "top": []
+ },
+ "dec": {
+  "n_per_group": 100,
+  "too_long": false,
+  "steps_used": 69836,
+  "warmup_len": 69836,
+  "len": {
+   "fixed": [
+    [
+     69836,
+     69836
+    ],
+    [
+     69836,
+     69836
+    ]
+   ],
+   "random": [
+    [
+     69836,
+     69836
+    ],
+    [
+     69836,
+     69836
+    ]
+   ]
+  },
+  "max_t": [
+   4.076,
+   3.951
+  ],
+  "leaky_points": 0,
+  "timing_leak": false,
+  "top": []
+ },
+ "hooks": 677,
+ "output": "leak sensor: first-order fixed-vs-random t-test on every register write, -O2, 2 sets x (N fixed + N random) traces, threshold |t| > 4.5 in both sets\nencrypt: 6775 instructions per call (constant); N = 100; max |t| = 3.3 / 3.4; leaky points: 0\ndecrypt: 69836 instructions per call (constant); N = 100; max |t| = 4.1 / 4.0; leaky points: 0\nRESULT: NO LEAKAGE\n",
+ "exit_code": 0
+}

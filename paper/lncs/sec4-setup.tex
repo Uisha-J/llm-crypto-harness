@@ -18,7 +18,7 @@ in which they were run; the labels serve as keys in the tables that follow.}
 \footnotesize
 \begin{tabular}{@{}lllllr@{}}
 \toprule
-Block & Target & Levels & Cells & Seeds / cell & $n$ \\
+Block & Target & Levels & Cells & Repetitions / cell & $n$ \\
 \midrule
 E1 & portable C99 & \Hz, \Ho, \Ht\ & $3 \times 3 \times 3$ & 5$^{a}$ & 169 \\
 E4 & portable C99 & \Ht-min / \Ht\ / \Ht-full & Sonnet $\times$ ARIA & 10 & 25$^{b}$ \\
@@ -26,7 +26,7 @@ E2 & AVX2 & \Ht, \Hth\ & $2 \times 3 \times 3$ & 5 & 90 \\
 E3 & masked & \Ht, \Hf\ & $2 \times 3 \times 3$ & 5 & 90 \\
 E5 & masked & \Hb\ & $1 \times 3 \times 3$ & 5 & 45 \\
 \bottomrule
-\multicolumn{6}{@{}p{9.6cm}@{}}{\footnotesize $^{a}$ 7 for ARIA and SEED. $^{b}$ The Sonnet/ARIA cell at \Ht\ is shared: five of its ten seeds are counted under E1 and five under E4.}
+\multicolumn{6}{@{}p{9.6cm}@{}}{\footnotesize $^{a}$ 7 for ARIA and SEED. $^{b}$ The Sonnet/ARIA cell at \Ht\ is shared: five of its ten repetitions are counted under E1 and five under E4, by a run order fixed before the sessions ran.}
 \end{tabular}
 \end{table}
 
@@ -35,9 +35,8 @@ ARIA and SEED use seven seeds instead of five, by a pre-specified adaptive rule 
 applied once AES proved to be at the ceiling for all three models without tools. Eleven
 pilot sessions, one per block and level, served to check the pipeline; they are excluded
 from every count unless stated, and counts of 430 include them. The Sonnet/ARIA cell at
-\Ht\ is shared between E1 and E4: seeds 1--5 are booked under E1 and 6--10 under E4, by
-run order fixed in the pipeline before the sessions ran, so this cell has five seeds in E1
-where the other ARIA and SEED cells have seven. Masked code is compiled at \texttt{-O0}
+\Ht\ is shared between E1 and E4 (Table~\ref{tab:blocks}), so it has five repetitions in
+E1 where the other ARIA and SEED cells have seven. Masked code is compiled at \texttt{-O0}
 for \Ht\ and \Hf\ alike, so that the two arms differ only in the sensor. The blind arm
 (E5) is a separate block run after E3 with the same container image, agent version and
 model identifiers; its control is the \Ht\ arm of E3, and a vendor-side change behind a

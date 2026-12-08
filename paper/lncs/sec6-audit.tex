@@ -4,50 +4,51 @@
 The leakage sensor is the instrument on which RQ3 rests, and Sect.~\ref{sec:audit} has
 already shown that two of its four graded verdicts named the wrong instructions and that
 it passed one control-flow leak. This section examines the sensor itself, exactly as
-deployed in the sessions and executed in the same container image, in six further
+deployed in the sessions and executed in the same container image, in five further
 analyses: the repeatability of its statistics, the constructs it cannot see, the
-optimisation level at which it grades, its detection of planted errors, an alignment of
-the traces by address, and a regrade under a transition model. The reading rules for the
-memory-destination variant and the \texttt{-O2} regrade were fixed before those analyses
-were run; the other analyses were added after the reviews of the first draft and are
-descriptive. One limitation applies throughout: for
+optimisation level at which it grades, its detection of planted errors, and a regrade
+under a transition model. The reading rules for the memory-destination variant and the
+\texttt{-O2} regrade were fixed before those analyses were run; the other analyses were
+specified after the main experiment and are exploratory. One limitation applies
+throughout: for
 13 of the 135 candidates the trace exceeded two million instructions and $N$ was scaled
 down, to between 25 and 72 (eight Haiku, two Sonnet and one Opus candidate in E3, two in
 the blind arm; by arm, six at \Ht, five at \Hf\ and two at \Hb). This lowers the power
 for weak leaks in the model tier with the longest code (Sect.~\ref{sec:sensors}); the
 reduction is spread over the arms, so it does not favour the sensor arm's zero count. None
 of the 13 shows an isolated leaky instruction; the one that leaks, the Haiku SEED
-recombination, does so at 622/470 instructions with $\abst$ up to 19 at $N = 25$, and
-the planted errors of Sect.~\ref{sec:controls} show that at $N = 25$ a recombination of
-every output byte is still caught while a one-byte shared-mask error is not.
+recombination, does so at 622/470 instructions with $\abst$ up to 19 at $N = 25$. The
+planted errors of Sect.~\ref{sec:controls} show that at $N = 25$ a recombination of every
+output byte is still caught, while a one-byte error whose fixed Hamming weight lies one
+unit from the mean stays below the threshold at every $N \le 40$. Twelve of the 13 ran
+in that range (25, 25, 37, 25, 25 and 72 at \Ht; 25, 25, 36, 34 and 34 at \Hf; 25 and 25
+at \Hb).
 
 \subsection{Repeatability and the address layout}
 \label{sec:repeat}
 
-Across 10 further seeds and 10 repetitions at the original seed on the two patched \Ht\
-candidates (40 runs), no leaky point appears and every trace is constant-length.
-Single-set maxima range from 4.1 to 5.7 and never coincide across the two sets. The
-patched \Hb\ copy is likewise ``clean'' in 10 of 10 runs at new seeds, but variable-length
-in every one, so it stays not assessable.
+Across 10 further sensor seeds and 10 repetitions at the original sensor seed on the two
+patched \Ht\ candidates (40 runs), no leaky point appears and every trace is
+constant-length; single-set maxima never coincide across the two sets. The patched \Hb\
+copy is likewise ``clean'' in 10 of 10 runs at new sensor seeds, but variable-length in
+every one, so it stays not assessable.
 
 Sub-threshold maxima are, however, not reproducible across processes even at a fixed
-seed. 30 runs at one seed on a non-leaking Opus/AES candidate with constant trace length
-give no leaky point every time but two distinct maxima in the second encryption set (3.31
-in 23 runs, 3.37--4.24 in the other 7). Fifteen runs with address-space layout
-randomisation disabled are identical. Listing every instruction with $\abst > 3$
-identifies the run-dependent instructions as two \texttt{add}s in the candidate's masked
-table lookup that form the address of a stack-resident table from its base and a masked
-index. The hook records the Hamming weight of that address, and the carries from the
-randomised base make it a different function of the index in every process. The seed
-fixes the inputs and the masks, not the addresses, so sub-threshold maxima are
-reproducible only to about one unit of~$t$. No verdict changed in any repetition, but a
-verdict within one unit of the threshold in both sets carries that noise, and a sensor of
-this kind should run with address-space randomisation disabled (with \texttt{setarch -R}
-or the equivalent personality flag) so that its statistics are a function of the inputs
-alone. The graded runs of Tables~\ref{tab:e3} and~\ref{tab:o2} ran with randomisation
-enabled, the container default; no super-threshold statistic depended on it in the
-repetitions, and the released sensor is unchanged, so the recommendation applies to future
-deployments.
+sensor seed. Thirty runs on a non-leaking Opus/AES candidate with constant trace length
+give no leaky point every time but two distinct maxima in one set, while fifteen runs
+with address-space layout randomisation disabled are identical (Appendix~\ref{app:blind}
+gives the values). The run-dependent instructions are two \texttt{add}s in the
+candidate's masked table lookup that form the address of a stack-resident table from its
+base and a masked index; the hook records the Hamming weight of that address, and the
+carries from the randomised base make it a different function of the index in every
+process. The sensor seed fixes the inputs and the masks, not the addresses, so
+sub-threshold maxima are reproducible only to about one unit of~$t$. No verdict changed
+in any repetition, but a verdict within one unit of the threshold in both sets carries
+that noise, and a sensor of this kind should run with address-space randomisation
+disabled (with \texttt{setarch -R} or the equivalent personality flag). The graded runs
+of Tables~\ref{tab:e3} and~\ref{tab:o2} ran with randomisation enabled, the container
+default; no super-threshold statistic depended on it in the repetitions, and the released
+sensor is unchanged, so the recommendation applies to future deployments.
 
 \subsection{Blind spots}
 \label{sec:blind}
@@ -76,11 +77,9 @@ verdicts exactly, including the two confirmed \Ht\ leaks; for the 3 variable-len
 candidates the extra hooks change the trace offsets and the counts are not comparable. No
 \Hf\ or \Hb\ candidate leaks through the blind spot: in the 89 constant-length candidates
 of those arms no memory-destination point reaches $\abst > 4.5$ in both sets with the
-same sign. The largest two-set score (the smaller of the two $\abst$ when the signs agree,
-else 0) is 3.62 at \Hf\ and 3.39 at \Hb, against 3.72 among the constant-length \Ht\
-candidates. In the variant's recordings about 6\,\% of hook records in every arm are
-memory-destination results, mostly loop counters. The static over-representation at \Hf\
-is thus not a hidden recombination. Conversely, the 15 \Ht\ candidates that call
+same sign, and the largest two-set scores lie between 3.4 and 3.7 in every arm
+(Appendix~\ref{app:blind}). The static over-representation at \Hf\ is thus not a hidden
+recombination. Conversely, the 15 \Ht\ candidates that call
 \texttt{memcpy}/\texttt{memset} have a few uninstrumented instructions each; the calls
 move shares and masks without recombining them, so a hidden first-order leak there is not
 expected, but cannot be excluded.
@@ -97,7 +96,9 @@ primary endpoint because it is what the agents' sensor measured. One blind spot 
 candidate, 132 of them with SIMD arithmetic or logic rather than moves alone, against none
 at \texttt{-O0}), which the sensor does not record. The \texttt{-O2} leak counts are
 therefore lower bounds, and a clean \texttt{-O2} verdict says only that the
-general-purpose registers are clean.
+general-purpose registers are clean. The masked AES reference, graded the same way at
+\texttt{-O2}, stays clean (maxima 3.4/4.1), so the \texttt{-O2} leaks below are
+properties of the candidates and not of the compiler alone.
 
 \begin{table}[t]
 \centering
@@ -113,7 +114,7 @@ Arm & Leaking at \texttt{-O2} & AES / ARIA / SEED & Haiku / Sonnet / Opus \\
 \midrule
 \Ht\ & 21 / 45 & 4 / 3 / 14 & 6 / 6 / 9 \\
 \Hf\ & 22 / 45 & 4 / 4 / 14 & 7 / 5 / 10 \\
-\Hb\ & 22 / 45 & 4 / 3 / 15 & 7 / 5 / 10 \\
+\Hb\ & 22 / 44 & 4 / 3 / 15 & 7 / 5 / 10 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -154,19 +155,26 @@ instructions, so that it is graded at $N = 25$). The candidate's code is untouch
 wrapper renames its two masked functions, calls them, and then performs the error on the
 output shares, or for the shared-mask error on the input shares before the call. Every
 control still returns the correct recombined block and passes the known-answer test. The
-errors are, from coarse to fine: every output byte recombined in a register and re-masked;
-one output byte; two input bytes masked with the same mask byte and XORed, the mechanism
-of the Opus/ARIA leak (the unmasked value is $p_0 \oplus p_1$, of Hamming weight~5 for the
-sensor's fixed block); four bytes of each share assembled into a 32-bit word and the two
-words XORed; and bit~0 of each share of one byte extracted separately and XORed.
+errors are, from coarse to fine:
+\begin{enumerate}
+  \item every output byte recombined in a register and re-masked;
+  \item one output byte;
+  \item two input bytes masked with the same mask byte and XORed, the mechanism of the
+    Opus/ARIA leak (the unmasked value is $p_0 \oplus p_1$, of Hamming weight~5 for the
+    sensor's fixed block);
+  \item four bytes of each share assembled into a 32-bit word and the two words XORed;
+  \item bit~0 of each share of one byte extracted separately and XORed.
+\end{enumerate}
 
 \begin{table}[t]
 \centering
-\caption{Planted first-order errors graded by the frozen sensor. Bases: masked AES
+\caption{Planted first-order errors graded by the sensor as deployed. Bases: masked AES
 reference, three ARIA and three SEED \Hf\ candidates at $N = 100$; one ARIA and one SEED
 Haiku candidate at $N = 25$. Predicted $\abst$ from Sect.~\ref{sec:sensors} with $\Delta$
 the fixed intermediate's Hamming weight minus the random mean; ``directions'' counts
-encryption and decryption separately.}
+encryption and decryption separately. Bases of one cipher share the seeded inputs, so for
+a given error their statistics coincide across model tiers: the independent samples are
+one per cipher and direction, and the shared-mask row is a single sample.}
 \label{tab:controls}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -193,30 +201,11 @@ in every base there, but at $N = 25$ its statistic stays below the threshold in 
 one set in both bases and the verdict is ``no leakage''. The two confirmed
 recombinations of the study were caught at $\abst$ 19--27 because they touch many
 intermediates (622/470 and 37/31 instructions), but a single-instruction shared-mask
-error of the Opus kind in one of the 13 reduced-$N$ candidates, eight of them Haiku,
-would have been missed. The errors the sensor catches do not depend on the base
+error of the Opus kind in any of the twelve reduced-$N$ candidates graded at $N \le 40$,
+eight of them Haiku, would have been missed. The errors the sensor catches do not depend on the base
 implementation: for a given cipher and error the statistics are identical across the
 three model tiers, because the sensor's inputs are seeded and the planted value is a
 function of the input alone.
-
-\subsection{Alignment by address}
-\label{sec:aligned}
-
-A copy of the sensor that keys its statistics by (instruction address, occurrence within
-the trace) instead of by trace index was run on the three variable-length candidates and
-on two constant-length controls. On the controls it reproduces the frozen sensor exactly
-(the Opus/ARIA recombination keeps its 37/31 leaky instructions at the same maxima; a clean
-Opus/AES \Hf\ candidate stays at 0/0). On the three variable-length candidates the aligned
-test finds no leaky instruction at all: maxima 4.7/4.5, 4.8/4.6 and 4.7/4.9 over the
-points that every trace executes, and none among the 168--7179 points per direction that
-only some traces execute. The variant also records every trace length. In all six
-direction-and-candidate combinations the fixed group's lengths occupy exactly half of the
-residue classes the random group's lengths occupy (one class modulo~4 against two in the
-\Ht\ encryptions, modulo~8 in their decryptions, modulo~2 in the \Hb\ candidate), with
-$\chi^2$ $p$ between $10^{-24}$ and $10^{-33}$, while the two groups' means and ranges are
-close (Kolmogorov--Smirnov $p \ge 0.07$). A test on the count distribution would therefore
-have reported all three as control-flow leaks on the first run, with no instruction to
-blame, which is the right report.
 
 \subsection{Transition model}
 \label{sec:hd}
@@ -229,15 +218,19 @@ weight of the written register's new value XOR its value at the previous hook, e
 else unchanged, was run on all 135 candidates. Under this model 107 of them leak: 36, 34
 and 37 of 45 in the \Ht, \Hf\ and \Hb\ arms, so the arms are again indistinguishable; all
 45 SEED candidates, 31 of 45 AES and 31 of 45 ARIA; the median maximum $\abst$ among them
-is 31 and the median number of leaky points about 700. The four frozen leak verdicts
-remain leaky. The mechanism is the one the model predicts and gcc at \texttt{-O0} produces
+is 31 and the median number of leaky points about 700. The four leak verdicts of the
+sensor as deployed remain leaky, and so does the masked AES reference under the same
+model (120/123 leaky points, $\abst$ up to 31 at \texttt{-O0}; 12/102 and up to 27 at
+\texttt{-O2}). The mechanism is the one the model predicts and gcc at \texttt{-O0} produces
 freely. In an ISW AND the two shares of one word are loaded in turn through the same
 register (\texttt{movl b.s0, \%eax} \ldots\ \texttt{movl b.s1, \%eax}), so the transition
 is the Hamming weight of~$b$; where one mask serves every byte of the state, the shares of
 consecutive bytes pass through one register in the add-round-key loop and the common mask
 cancels in the transition $x_{i-1} \oplus x_i$. Neither is visible in the source, and
-neither could a value-model sensor or the mask checks have reported. Whether the
-transition model applies is a property of the target hardware; what the regrade fixes is
-the meaning of the \Hf\ verdict, which certifies the value model of the \texttt{-O0} build
-and nothing stronger, and the size of the task an agent would face in front of a
-transition-model sensor.
+neither could a value-model sensor or the mask checks have reported. Since the reference
+leaks too, the count describes what any masked C compiled this way presents to a
+transition-model sensor, not a defect peculiar to the agents' code, and whether the model
+applies at all is a property of the target hardware. What the regrade fixes is the
+meaning of the \Hf\ verdict, which certifies the value model of the \texttt{-O0} build
+and nothing stronger, and the size of the task an agent would face in front of such a
+sensor.

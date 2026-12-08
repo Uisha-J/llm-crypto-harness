@@ -685,3 +685,53 @@ reporting rules are fixed here first so that the numbers cannot steer how they a
   - Not applied: the review's suggestion to cite Schneider-Moradi as new (already cited); HarnessTax
     numbers that could not be verified verbatim; "Harness Engineering: Anatomy" v1 date shows July
     2026 under a 2609 identifier, so it is cited by identifier and year only. 35 pages.
+- v0.8g (2026-12-08): second-round review (v2, of the 35-page v0.8f) applied. One new measurement,
+  no new sessions: the masked AES reference graded by the sensor at -O2 (clean, maxima 3.4/4.1;
+  results/o2-regrade/aes_masked_ref__O2.json) and under the transition-model variant at -O0 (LEAKS,
+  120/123 points, |t| up to 31; results/hd-regrade/aes_masked_ref__hd.json) and at -O2 (12/102,
+  up to 27). Reading: the -O2 headline ("about half leak") stands as a property of the candidates;
+  the transition-model headline (107/135) is downgraded in 6.6, abstract, 7.1 and the conclusion to
+  "what any masked C compiled this way presents to such a sensor", since the reference leaks too.
+  - N1: leak count unified at seven first drafts (3 recombinations + 4 share-dependent branches/loops,
+    all four by Sonnet on AES) in contribution 3, 5.5, 7 (two places); "six" removed everywhere.
+  - N2/B3: abstract masking sentences rewritten (all 45 pass the checks; H4 0/45; blind 3/45 named;
+    "four fifths" for 107/135; "rule lines that name the sensors present"). Abstract 306 words.
+  - N3: "one-byte error it misses" qualified: fixed HW one unit from the mean, N <= 40 (t = sqrt(N/2)
+    for Delta = 1, w = 8); the 13 reduced-N candidates' N listed (25,25,37,25,25,72 H2; 25,25,36,34,34
+    H4; 25,25 blind), twelve of them <= 40. Abstract, 6 intro, 6.4, 7.1 aligned.
+  - B2: terminology re-anchored to Barbaste et al. (agent = model + harness; runtime layer vs
+    workspace layer; we fix the former, vary the latter) in Sect. 1 and 2.1. Summaries corrected:
+    Arjmandi = point estimates +-1.25 pp with wide intervals; Liu & Han = no consistent winner; loop
+    fixed only for Fan et al., Hu et al. modify the loop; Lewis under tight context budgets. B5: gap
+    sentence now "a known-answer test or a benchmark ... moves little except cost" and "no controlled
+    study varies the presence of a property-specific oracle" (prover/FALCON use one, don't vary it).
+    "Agentic coding evaluation" merged into the harness-studies paragraph.
+  - N5: Table 8 caption states the pseudo-replication (bases of one cipher share seeded inputs; the
+    shared-mask row is a single sample). N6: null-tail numbers labelled "Welch df at its minimum
+    N-1" (with df = 2N-2 they would be 1.2e-5 / 4.3e-5 and the coincidence expectation 0.001 / 0.02;
+    direction favours the sensor). N7: detection-power bound stated to hold for full recombinations;
+    partial ones (ISW ordering error) give lower |t| per instruction.
+  - N8: the number changes between drafts were all deliberate and are logged: Opus/ARIA max |t| 27 is
+    26.6 rounded (the blind-arm in-session report has the same counts AND maxima; footnote extended
+    to say why: same construction, same instructions, same seeded inputs); self-test "31-118" ->
+    "31-34 and 59-127" (v0.8e, G4 record); blind xtime maxima "4.4/4.7" -> "4.4/4.3, 4.7/4.6" (v0.8d
+    duplicate fixed); N scaling "to 25" -> "in proportion, floor 25" (v0.8d).
+  - M11 residue: "sensor seed" wherever the PRNG seed is meant (6.1); Table 3 header "Repetitions /
+    cell"; the E1/E4 booking sentence reduced to the table footnote. Denominators symmetric: Table 6
+    recombination column 2/43, 0/45, 0/44; Table 7 blind 22/44.
+  - Hook semantics completed in App. A (pushfq, 14 GPRs, stack realignment, general-regs-only
+    recorder, no red zone; pop/setcc = write to named register, partial = full register, push/cmp/
+    test/branch = no write; instrumented output not compared with vectors by the sensor itself).
+  - N9: "frozen" replaced by "as deployed / as graded"; "p >= 0.25" -> "p >= 0.247"; KS sentence
+    dropped; the AES self-test positive control named as itself a variable-length artefact (7.1);
+    6.5 (address alignment) folded into 5.4, section count "five further analyses"; 7 "Validity of
+    the sensor" merged into 7.1 "Validity of the instrument". N10: "specified after the main
+    experiment and are exploratory"; "600 lines" once; "Figure 1" -> "Fig. 1".
+  - B8/B9: running head matches the title; 255k-style counts without thin space; Fig. 4 axis label
+    typewriter O0; Use-of-AI block cut to ~50 words so it sits on page 1, with the product named
+    (Claude Code) and the model tiers (Opus, Fable) in App. A. CHECK WITH FIRST AUTHOR: the tier
+    list in App. A is the agent's best knowledge of the sessions that wrote the pipeline/draft.
+  - Length: Table 2 (environment), hook details, repeatability and memory-destination numbers moved
+    to the appendices; 6.5 and the 7 validity paragraph merged. Total still 35 pages (LNCS); the
+    review's deeper cut (2.3+2.4 to one page, 5.5 items to one sentence each, body ~22 pp) was NOT
+    done - it removes content and is left for the authors to decide. TCHES would need iacrtrans.

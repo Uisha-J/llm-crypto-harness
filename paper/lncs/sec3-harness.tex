@@ -3,7 +3,7 @@
 
 \subsection{Overview}
 
-Figure~\ref{fig:overview} shows the setup. The operator generates a working directory
+Fig.~\ref{fig:overview} shows the setup. The operator generates a working directory
 from one template: the guides (task file, interface header, specification summary) and
 the build targets that are the sensors of the chosen level. The agent runs inside a
 container with that directory as its only mount, reads the guides, writes the cipher
@@ -137,12 +137,8 @@ plaintext. The leakage target
     be mapped back to a source line;
   \item inserts after every instruction a record of the statically decoded destination
     register and a call to a hook that stores the Hamming weight of that register, the
-    simplest leakage model of Sect.~\ref{sec:tvla}; the hook saves and restores the
-    flags and all fourteen recorded registers, realigns the stack, touches no vector
-    state, and the candidate is compiled without a red zone, so the instrumented code
-    computes what the uninstrumented code computes (the sensor itself does not compare
-    its output with the test vectors; the test target does that on the uninstrumented
-    build);
+    simplest leakage model of Sect.~\ref{sec:tvla}; the hook preserves the flags and
+    every register and touches no vector state (Appendix~\ref{app:repro});
   \item links with a driver that resets the register state on entry, discards a warm-up
     call, then records two independent sets of ($N$ fixed-input + $N$ random-input)
     traces of encryption and of decryption with fresh random shares and randomness in
@@ -160,12 +156,12 @@ plaintext. The leakage target
 In this paper, counts of leaky instructions are given as encryption/decryption and maxima
 of $\abst$ as the values of the two sets. On its self-test the sensor reports maximum
 $\abst$ of 3.3--3.9 for a reference masked AES and 31--34 for the unmasked ARIA and SEED
-references wrapped in the masked signature (32-bit word implementations, within the bound
-of the value model below). For the unmasked AES reference it reports 59--127 with the
-timing flag, because that reference's branchy doubling makes its traces vary in length;
-the value exceeds what the value model can produce, so for AES the self-test calibrates
-the verdict and not the statistic. The sensor runs in 5--60\,s per candidate and needs no
-board or simulator.
+references wrapped in the masked signature, within the bound of the value model below.
+For the unmasked AES reference it reports 59--127 with the timing flag, because that
+reference's branchy doubling makes its traces vary in length; the value exceeds what the
+value model can produce, so for AES the self-test calibrated the verdict and not the
+statistic (Sect.~\ref{sec:limitations}). The sensor runs in 5--60\,s per candidate and
+needs no board or simulator.
 
 \paragraph{Detection power.} In the fixed group a fully recombined value is constant, so
 its Hamming weight has zero variance; in the random group a uniformly distributed $w$-bit
@@ -177,8 +173,12 @@ from $w/2$. At $N = 100$ the largest attainable $\abst$ is 28 for a byte and 80 
 by at least two (probability 0.29); a recombined 32-bit word at $N = 100$ needs
 $\lvert\Delta\rvert \ge 2$ (probability 0.60). A recombination at a single instruction
 with an unlucky fixed value is therefore missed; the leaks found in this study recur over
-tens to hundreds of instructions. Under the null hypothesis the two-sided tail of $t$ at
-4.5 is about $2 \times 10^{-5}$ at $N = 100$ and $1.6 \times 10^{-4}$ at $N = 25$. Over
+tens to hundreds of instructions. The bound is for a full recombination, whose value is
+constant in the fixed group; a partial one, such as the ISW ordering error of
+Sect.~\ref{sec:e3}, varies in the fixed group too and gives a lower $\abst$ per
+instruction. Under the null hypothesis, with Welch's degrees of freedom at their minimum
+$N - 1$, the two-sided tail of $t$ at 4.5 is about $2 \times 10^{-5}$ at $N = 100$ and
+$1.6 \times 10^{-4}$ at $N = 25$. Over
 $2 \times 10^{7}$ positions the expected number of same-index, same-sign coincidences
 across the two sets is therefore below 0.01 at $N = 100$ but about 0.25 at $N = 25$: the
 fixed threshold does not scale with the trace length, as a sound procedure
@@ -219,31 +219,14 @@ readable.
 \subsection{Isolation and grading}
 \label{sec:grading}
 
-Each session runs the agent non-interactively in the environment of
-Table~\ref{tab:env}. At \Hz\ there are no tools and a single turn; the header and
-specification are appended to the prompt because the agent cannot read files. The
-candidate source is recorded at every write, so the first draft of every session is
-available.
-
-\begin{table}[t]
-\centering
-\caption{Session environment. The image, agent version, model identifiers and a hash of
-every template file are fixed per block and checked before every session.}
-\label{tab:env}
-\footnotesize
-\begin{tabular}{@{}lp{8.4cm}@{}}
-\toprule
-Host & one workstation (AMD Ryzen~5 5600); default frequency scaling, no core pinning \\
-Container image & Debian 12, gcc 12.2, Claude Code 2.1.321, fresh home directory \\
-Models & \texttt{claude-haiku-5-5}, \texttt{claude-sonnet-5-5}, \texttt{claude-opus-5-5} (vendor-pinned identifiers; the product exposes no sampling parameters) \\
-File system & the generated harness directory is the only mount \\
-Network & model API endpoints only, enforced by an iptables allow-list applied at container start \\
-Tools & shell, file read, write and edit (\Hz: none) \\
-Turn limit & 30; 60 for the AVX2 and masked targets (\Hz: 1) \\
-Wall-clock limit & 20--30 minutes \\
-\bottomrule
-\end{tabular}
-\end{table}
+Each session runs the agent non-interactively in a container (Debian~12, gcc~12.2,
+Claude Code 2.1.321, fresh home directory) whose only mount is the generated directory
+and whose only network route is the model API. The turn limit is 30 (60 for the AVX2 and
+masked targets) and the wall-clock limit 20--30 minutes; Table~\ref{tab:env} in
+Appendix~\ref{app:repro} lists the environment in full. At \Hz\ there are no tools and a
+single turn; the header and specification are appended to the prompt because the agent
+cannot read files. The candidate source is recorded at every write, so the first draft of
+every session is available.
 
 Grading runs outside the container from the \emph{template} copies of the build rules,
 test program and sensor. The session's copies are compared with the template. The
