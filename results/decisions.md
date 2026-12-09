@@ -789,3 +789,16 @@ reporting rules are fixed here first so that the numbers cannot steer how they a
   message of v0.8 keeps the old spelling, as history). ORCID iDs recorded in the ePrint kit:
   Seo 0000-0003-0069-9061, Eum 0000-0002-9583-5427 (both verified by employment and works);
   Kim 0009-0004-2617-9659 confirmed by the first author (2026-12-09).
+
+## 2026-12-09 - ePrint submission
+
+- Submitted to the Cryptology ePrint Archive on 2026-12-09 (form filled and sent by the agent in the
+  first author's Chrome at the first author's request). Values: title as in v0.8h; authors Uijae Kim,
+  Siwoo Eum, Hwajeong Seo with emails, ORCIDs and Hansung University (ROR 048m9x696); abstract v0.8h;
+  category Implementation; keywords (120-character limit, so "constant-time code" and "Claude Code"
+  dropped): LLM coding agents, harness engineering, AES, ARIA, SEED, Boolean masking, leakage
+  assessment, side-channel analysis; published nowhere else; PDF paper/lncs/main.pdf (453,661 bytes,
+  commit 09a28e4); public note with the repository URL; license CC BY; conditions confirmed.
+- The site answered "Just one more step": a confirmation code was emailed to the three author
+  addresses; one author must enter the paper ID and the code on the confirmation page within 72 hours
+  or the submission is deleted. Then the editors review it. Pending as of this entry.
