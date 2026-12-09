@@ -802,3 +802,7 @@ reporting rules are fixed here first so that the numbers cannot steer how they a
 - The site answered "Just one more step": a confirmation code was emailed to the three author
   addresses; one author must enter the paper ID and the code on the confirmation page within 72 hours
   or the submission is deleted. Then the editors review it. Pending as of this entry.
+- Confirmed the same day: the first author forwarded the confirmation email (submission xxxx/113988)
+  and the agent entered the code; the site answered "Your paper was received" and the paper is in the
+  editors' queue. The confirmation code doubles as the revision code and stays in the authors' email,
+  not in this repository. Next: wait for the editors' decision, then record the ePrint number in README.
